@@ -1,0 +1,376 @@
+(* The handshake as it was until 20 Nov 2026: each side signed only session_id || its own ephemeral
+   key (one tag for both directions, as both were the same 64-byte form). Everything else is
+   formal/cte_protocol.pv. Expected (identity misbinding): three queries are false, the client-side
+   agreement, "the responses A receives were sent to A" and "A's packets are written under A's
+   identifier"; every other query, secrecy and forward secrecy included, is true.
+
+       proverif formal/old_handshake_misbinding.pv
+*)
+(* ============================================================================================
+   TwinGuard / Certus: the protocols of the data plane, the machine links and the sensor feed,
+   for ProVerif 2.05 (Blanchet, Cheval, Sylvestre).
+
+       proverif formal/cte_protocol.pv
+
+   Attacker: Dolev-Yao on one public channel that stands for every network in the system: the
+   Relay (a malicious relay is the attacker), the home LAN, the MQTT broker. The attacker may
+   register devices of its own (any identifier not already registered), and holds a valid
+   certificate of the home's CA for the operator role (the dashboard's certificate). In phase 1
+   it also learns every long-term identity key, which is how forward secrecy is checked.
+
+   What is modelled, and what each part stands for in the code:
+
+   1. End-to-end session (sect/connector/src/utils.rs, sect/client/src/main.rs)
+      E2E_INIT    sender, target, session_id, X25519 ephemeral e_A, and an Ed25519 signature over
+                  "certus-e2e-hs-v2" || 0x01 || client id || connector id || session_id || e_A
+      E2E_RESP    the connector's e_B and a signature over
+                  "certus-e2e-hs-v2" || 0x02 || connector id || client id || session_id || e_A || e_B;
+                  each side verifies the peer's signature against the
+                  identity key registered for that device identifier at pairing (table reg), before
+                  the Diffie-Hellman; the connector refuses an E2E_INIT whose session_id that
+                  device already used (session_id_is_fresh)
+      keys        HKDF-SHA256(salt = session_id, ikm = shared secret), labels sect-c2s / sect-s2c
+      DATA        ChaCha20-Poly1305 under the direction key, nonce from a per-direction counter;
+                  the receiver opens a frame only under the session keys of the device identifier
+                  the frame names, and refuses a counter it has seen (ReplayWindow)
+      Payload delivered to the home network is the event TunWrite. A second honest client B
+      leaks its client-to-server key, to check that the two directions are isolated.
+      Until 20 Nov 2026 each side signed only session_id || its own ephemeral key. Then the query
+      "A's packets are written under A's identifier" is false: an attacker with a paired device of
+      its own re-signs A's E2E_INIT under its own identifier, the connector derives A's session key
+      but files the session under the attacker's device (identity misbinding); and the client-side
+      agreement query is false too. Binding both identifiers and both ephemeral keys, as above,
+      makes both true; formal/old_handshake_misbinding.pv is the earlier form, and shows both attacks.
+
+   Replay: the receivers' replay checks are atomic in the code (counter checked, frame opened and
+   counter marked under one lock; a reset or a sensor counter accepted once). ProVerif's tables are
+   not atomic (two copies of a receiver can both look before either inserts), so injective agreement
+   for frames, resets and readings cannot be proved here; the queries below prove non-injective
+   agreement on fresh per-frame values, and the accept-once checks are covered by the unit tests
+   (ReplayWindow, session_id_is_fresh, the client's last reset, the twin's counter).
+
+   2. Signed session reset (MSG_E2E_RESET 0x04): the connector signs
+      "certus-e2e-reset-v1" || target || ts with its identity key; the client checks it against
+      the connector's registered key and accepts a given reset at most once (it keeps the last
+      accepted ts and needs a newer one). The 120 s clock window is not modelled: ts is a fresh
+      value per reset, so the check proves authenticity and no replay, not timeliness. In the
+      code a handshake transcript is 64 bytes and a reset message 43, so the two signed forms
+      cannot be confused; the model gives them different tags.
+
+   3. Signed sensor readings (digital-twin/backend/sensor_auth.py): HMAC-SHA256 over the reading
+      and its counter, key shared by the board's bridge and the twin; the twin accepts a counter
+      once (monotonic counter in the code).
+
+   4. Mutual TLS on the machine links (infra/pki, cte/tls.py, controller mtls.ts, connector
+      mtls.rs). TLS 1.3 with client certificates is abstracted as an ephemeral Diffie-Hellman in
+      which each side presents a certificate from the home CA, whose subject is its role, and
+      signs the transcript (CertificateVerify); application data then travels under the derived
+      key. The role checks are the code's:
+        connector -> engine      /telemetry, /decide   engine requires role connector
+        twin      -> engine      /state                engine requires role twin
+        engine    -> controller  decision (port 3443)  controller requires role cte
+        connector -> controller  WSS (revoke pushes)   controller requires role connector;
+                                                       the connector requires role controller
+      A client also checks the server's role (the certificate name it connects to).
+      The controller pushes a revocation only after accepting the engine's decision for it.
+   ============================================================================================ *)
+
+set traceDisplay = none.
+set preciseActions = true.
+
+free c: channel.
+
+(* ---- primitives ---- *)
+type skey.
+type pkey.
+fun pk(skey): pkey.
+fun sign(bitstring, skey): bitstring.
+reduc forall m: bitstring, k: skey; checksign(sign(m, k), pk(k)) = m.
+reduc forall m: bitstring, k: skey; getmess(sign(m, k)) = m.
+
+type G.
+type exponent.
+const g: G [data].
+fun exp(G, exponent): G.
+equation forall x: exponent, y: exponent; exp(exp(g, x), y) = exp(exp(g, y), x).
+
+type key.
+fun hkdf(bitstring, G, bitstring): key.          (* salt, shared secret, label *)
+const lab_c2s, lab_s2c, lab_tls: bitstring [data].
+
+fun aead(key, bitstring, bitstring): bitstring.  (* key, nonce, plaintext *)
+reduc forall k: key, n: bitstring, m: bitstring; aead_open(k, n, aead(k, n, m)) = m.
+
+fun hmac(bitstring, key): bitstring.
+
+(* frame and message tags *)
+const INIT, RESP, DATA, RESET: bitstring [data].
+const tag_hs_init, tag_hs_resp, tag_reset: bitstring [data].
+const TELEMETRY, VERDICT, STATE, DECISION, PUSH: bitstring [data].
+
+(* ---- identities ---- *)
+type id.
+free idA, idB, idC: id.                          (* two clients, the home's connector *)
+table reg(id, pkey).                             (* identifier -> identity key, at pairing *)
+table usedsid(id, bitstring).                    (* session ids a device has used, at the connector *)
+table session(id, bitstring, key, key).          (* connector: device, session_id, k_c2s, k_s2c *)
+table seenctr(id, bitstring, bitstring).         (* connector: replay window *)
+table seenctr_c(id, bitstring, bitstring).       (* client: replay window *)
+table resets(id, bitstring).                     (* client: resets accepted *)
+table readings(bitstring).                       (* twin: counters accepted *)
+
+free secretC2S_A, secretS2C_A, secretS2C_B, secretC2S_B: bitstring [private].
+
+(* ---- events ---- *)
+event ClientBegin(id, id, bitstring, G).
+event ClientAccept(id, id, bitstring, G, G).
+event ConnAccept(id, id, bitstring, G, G).
+event ClientSent(id, bitstring, bitstring, bitstring).      (* device, session, counter, payload *)
+event TunWrite(id, bitstring, bitstring, bitstring).        (* the connector writes to the home *)
+event ConnSent(id, bitstring, bitstring, bitstring).
+event ClientDeliver(id, bitstring, bitstring, bitstring).
+event ResetSent(id, id, bitstring).
+event ResetAccepted(id, id, bitstring).
+event BoardSent(bitstring, bitstring).
+event TwinAccept(bitstring, bitstring).
+event TelemetrySent(bitstring).
+event TelemetryAccepted(bitstring).
+event VerdictSent(bitstring, bitstring).
+event VerdictAccepted(bitstring, bitstring).
+event StateSent(bitstring).
+event StateAccepted(bitstring).
+event DecisionSent(bitstring).
+event DecisionAccepted(bitstring).
+event RevokeEnforced(bitstring).
+
+(* ---- queries: Table XVI ---- *)
+(* payload secrecy end to end; data frame confidentiality; forward secrecy (phase 1 leaks every
+   identity key); compromise isolation between directions (client B leaks its c2s key) *)
+query attacker(secretC2S_A).
+query attacker(secretS2C_A).
+query attacker(secretS2C_B).
+(* mutual authentication, connector side, and no unauthenticated session path *)
+query x: id, s: bitstring, ea: G, eb: G;
+  event(ConnAccept(idA, idC, s, ea, eb)) ==> event(ClientBegin(idA, idC, s, ea)).
+(* mutual authentication, client side, injective (no man in the middle on the key exchange) *)
+query s: bitstring, ea: G, eb: G;
+  inj-event(ClientAccept(idA, idC, s, ea, eb)) ==> inj-event(ConnAccept(idA, idC, s, ea, eb)).
+(* data frame integrity, sender authenticity at delivery, relay forwarding integrity, no
+   injection into the home network: every packet written to the home under A's identifier was sent
+   by A (frame replay: see the note on replay above) *)
+query s: bitstring, n: bitstring, m: bitstring;
+  event(TunWrite(idA, s, n, m)) ==> event(ClientSent(idA, s, n, m)).
+query s: bitstring, n: bitstring, m: bitstring;
+  event(ClientDeliver(idA, s, n, m)) ==> event(ConnSent(idA, s, n, m)).
+(* identity binding: A's packets are written to the home under A's identifier, never another's *)
+query x: id, s: bitstring, n: bitstring; event(TunWrite(x, s, n, secretC2S_A)) ==> x = idA.
+
+(* ---- queries: the signed reset ---- *)
+query t: bitstring; event(ResetAccepted(idA, idC, t)) ==> event(ResetSent(idC, idA, t)).
+
+(* ---- queries: signed sensor readings, and the reading reaching the engine ---- *)
+query v: bitstring, n: bitstring; event(TwinAccept(v, n)) ==> event(BoardSent(v, n)).
+query v: bitstring, n: bitstring; event(StateAccepted(v)) ==> event(BoardSent(v, n)).
+
+(* ---- queries: mutual TLS on the machine links ---- *)
+query m: bitstring; event(TelemetryAccepted(m)) ==> event(TelemetrySent(m)).
+query m: bitstring, v: bitstring; event(VerdictAccepted(m, v)) ==> event(VerdictSent(m, v)).
+query v: bitstring; event(StateAccepted(v)) ==> event(StateSent(v)).
+query d: bitstring; event(DecisionAccepted(d)) ==> event(DecisionSent(d)).
+(* revocation enforcement: the connector enforces a revocation only if the engine decided it *)
+query d: bitstring; event(RevokeEnforced(d)) ==> event(DecisionSent(d)).
+
+(* ============================== 1. end-to-end session ===================================== *)
+
+let Client(me: id, skMe: skey, idConn: id, secretUp: bitstring, leakUp: bool) =
+  get reg(=idConn, pkConn) in
+  new sid: bitstring; new a: exponent;
+  let ea = exp(g, a) in
+  event ClientBegin(me, idConn, sid, ea);
+  out(c, (INIT, me, idConn, sid, ea, sign((tag_hs_init, sid, ea), skMe)));
+  in(c, (=RESP, =idConn, =me, =sid, eb: G, sb: bitstring));
+  if checksign(sb, pkConn) = (tag_hs_init, sid, eb) then
+  let shared = exp(eb, a) in
+  let kup = hkdf(sid, shared, lab_c2s) in
+  let kdown = hkdf(sid, shared, lab_s2c) in
+  event ClientAccept(me, idConn, sid, ea, eb);
+  (if leakUp then out(c, kup)) |
+  (! new n: bitstring; event ClientSent(me, sid, n, secretUp); out(c, (DATA, me, idConn, sid, n, aead(kup, n, secretUp)))) |
+  (! in(c, (=DATA, =idConn, =me, =sid, n: bitstring, ct: bitstring));
+     let m = aead_open(kdown, n, ct) in
+     get seenctr_c(=me, =sid, =n) in 0 else
+     insert seenctr_c(me, sid, n);
+     event ClientDeliver(me, sid, n, m)).
+
+let Connector(me: id, skMe: skey) =
+  in(c, (=INIT, x: id, =me, sid: bitstring, ea: G, sa: bitstring));
+  get reg(=x, pkx) in
+  if checksign(sa, pkx) = (tag_hs_init, sid, ea) then
+  get usedsid(=x, =sid) in 0 else
+  insert usedsid(x, sid);
+  new b: exponent;
+  let eb = exp(g, b) in
+  let shared = exp(ea, b) in
+  let kup = hkdf(sid, shared, lab_c2s) in
+  let kdown = hkdf(sid, shared, lab_s2c) in
+  event ConnAccept(x, me, sid, ea, eb);
+  insert session(x, sid, kup, kdown);
+  out(c, (RESP, me, x, sid, eb, sign((tag_hs_init, sid, eb), skMe)));
+  (* responses to the device: the honest clients' are secret; an attacker device gets its own *)
+  ! new n: bitstring;
+    let m = (if x = idA then secretS2C_A else if x = idB then secretS2C_B else n) in
+    event ConnSent(x, sid, n, m);
+    out(c, (DATA, me, x, sid, n, aead(kdown, n, m))).
+
+(* a frame from the relay: opened only under the keys of the device it names; counters once *)
+let ConnRecv(me: id) =
+  ! in(c, (=DATA, x: id, =me, sid: bitstring, n: bitstring, ct: bitstring));
+    get session(=x, =sid, kup, kdown) in
+    let m = aead_open(kup, n, ct) in
+    get seenctr(=x, =sid, =n) in 0 else
+    insert seenctr(x, sid, n);
+    event TunWrite(x, sid, n, m).
+
+(* ============================== 2. signed session reset ================================== *)
+
+let ResetSender(me: id, skMe: skey) =
+  ! in(c, target: id);
+    new ts: bitstring;
+    event ResetSent(me, target, ts);
+    out(c, (RESET, me, target, ts, sign((tag_reset, target, ts), skMe))).
+
+let ResetReceiver(me: id, idConn: id) =
+  ! in(c, (=RESET, =idConn, =me, ts: bitstring, s: bitstring));
+    get reg(=idConn, pkConn) in
+    if checksign(s, pkConn) = (tag_reset, me, ts) then
+    get resets(=me, =ts) in 0 else
+    insert resets(me, ts);
+    event ResetAccepted(me, idConn, ts).
+
+(* ============================== 3. mutual TLS ============================================= *)
+
+const r_controller, r_cte, r_connector, r_twin, r_operator: bitstring [data].
+fun cert(bitstring, pkey, skey): bitstring.       (* role, subject key, CA key *)
+reduc forall r: bitstring, p: pkey, k: skey; certcheck(cert(r, p, k), pk(k)) = (r, p).
+
+(* TLS client: expects the server's role, presents its own certificate *)
+let TlsClient(myCert: bitstring, mySk: skey, pkCA: pkey, serverRole: bitstring, msg: bitstring, kind: bitstring) =
+  new x: exponent;
+  out(c, (myCert, exp(g, x)));
+  in(c, (sCert: bitstring, gy: G, sSig: bitstring));
+  let (=serverRole, sPk: pkey) = certcheck(sCert, pkCA) in
+  if checksign(sSig, sPk) = (exp(g, x), gy) then
+  let k = hkdf(lab_tls, exp(gy, x), lab_tls) in
+  out(c, (sign((gy, exp(g, x)), mySk), aead(k, kind, msg)));
+  in(c, reply: bitstring);
+  let v = aead_open(k, VERDICT, reply) in
+  if kind = TELEMETRY then event VerdictAccepted(msg, v)
+  else if kind = PUSH then event RevokeEnforced(v).
+
+(* TLS server: presents its certificate, requires the client's role *)
+let TlsServer(myCert: bitstring, mySk: skey, pkCA: pkey, clientRole: bitstring, kind: bitstring) =
+  in(c, (cCert: bitstring, gx: G));
+  let (=clientRole, cPk: pkey) = certcheck(cCert, pkCA) in
+  new y: exponent;
+  out(c, (myCert, exp(g, y), sign((gx, exp(g, y)), mySk)));
+  in(c, (cSig: bitstring, ct: bitstring));
+  if checksign(cSig, cPk) = (exp(g, y), gx) then
+  let k = hkdf(lab_tls, exp(gx, y), lab_tls) in
+  let m = aead_open(k, kind, ct) in
+  if kind = TELEMETRY then (event TelemetryAccepted(m); new v: bitstring; event VerdictSent(m, v); out(c, aead(k, VERDICT, v)))
+  else if kind = STATE then event StateAccepted(m)
+  else if kind = DECISION then event DecisionAccepted(m).
+
+(* the controller's WebSocket: the connector connects; the controller pushes a revocation it accepted *)
+table accepted_decisions(bitstring).
+let ControllerPush(myCert: bitstring, mySk: skey, pkCA: pkey) =
+  in(c, (cCert: bitstring, gx: G));
+  let (=r_connector, cPk: pkey) = certcheck(cCert, pkCA) in
+  new y: exponent;
+  out(c, (myCert, exp(g, y), sign((gx, exp(g, y)), mySk)));
+  in(c, (cSig: bitstring, ct: bitstring));
+  if checksign(cSig, cPk) = (exp(g, y), gx) then
+  let k = hkdf(lab_tls, exp(gx, y), lab_tls) in
+  get accepted_decisions(d) in
+  out(c, aead(k, VERDICT, d)).
+
+let DecisionServer(myCert: bitstring, mySk: skey, pkCA: pkey) =
+  in(c, (cCert: bitstring, gx: G));
+  let (=r_cte, cPk: pkey) = certcheck(cCert, pkCA) in
+  new y: exponent;
+  out(c, (myCert, exp(g, y), sign((gx, exp(g, y)), mySk)));
+  in(c, (cSig: bitstring, ct: bitstring));
+  if checksign(cSig, cPk) = (exp(g, y), gx) then
+  let k = hkdf(lab_tls, exp(gx, y), lab_tls) in
+  let d = aead_open(k, DECISION, ct) in
+  event DecisionAccepted(d);
+  insert accepted_decisions(d).
+
+(* ============================== 4. signed sensor readings ================================= *)
+
+let Board(ks: key) =
+  ! new v: bitstring; new n: bitstring;
+    event BoardSent(v, n);
+    out(c, (v, n, hmac((v, n), ks))).
+
+(* the twin accepts a signed reading once and posts it to the engine over mutual TLS *)
+let Twin(ks: key, myCert: bitstring, mySk: skey, pkCA: pkey) =
+  ! in(c, (v: bitstring, n: bitstring, t: bitstring));
+    if t = hmac((v, n), ks) then
+    get readings(=n) in 0 else
+    insert readings(n);
+    event TwinAccept(v, n);
+    event StateSent(v);
+    new x: exponent;
+    out(c, (myCert, exp(g, x)));
+    in(c, (sCert: bitstring, gy: G, sSig: bitstring));
+    let (=r_cte, sPk: pkey) = certcheck(sCert, pkCA) in
+    if checksign(sSig, sPk) = (exp(g, x), gy) then
+    let k = hkdf(lab_tls, exp(gy, x), lab_tls) in
+    out(c, (sign((gy, exp(g, x)), mySk), aead(k, STATE, v))).
+
+(* ============================== the system ================================================ *)
+
+process
+  new skA: skey; new skB: skey; new skC: skey;
+  new skCA: skey; new skCtl: skey; new skCte: skey; new skConnT: skey; new skTwin: skey; new skOp: skey;
+  new ksens: key;
+  let pkCA = pk(skCA) in
+  out(c, pkCA);
+  insert reg(idA, pk(skA)); insert reg(idB, pk(skB)); insert reg(idC, pk(skC));
+  out(c, (pk(skA), pk(skB), pk(skC)));
+  let certCtl = cert(r_controller, pk(skCtl), skCA) in
+  let certCte = cert(r_cte, pk(skCte), skCA) in
+  let certConn = cert(r_connector, pk(skConnT), skCA) in
+  let certTwin = cert(r_twin, pk(skTwin), skCA) in
+  let certOp = cert(r_operator, pk(skOp), skCA) in
+  out(c, (certCtl, certCte, certConn, certTwin));
+  out(c, (certOp, skOp));                         (* the attacker holds the operator's certificate *)
+  (
+    (* the attacker may pair devices of its own, under identifiers nobody holds *)
+    (! in(c, (x: id, y: pkey)); if x <> idA && x <> idB && x <> idC then insert reg(x, y))
+  | (! Client(idA, skA, idC, secretC2S_A, false))
+  | (! Client(idB, skB, idC, secretC2S_B, true))
+  | (! Connector(idC, skC))
+  | ConnRecv(idC)
+  | ResetSender(idC, skC)
+  | ResetReceiver(idA, idC)
+    (* machine links *)
+  | (! new m: bitstring; event TelemetrySent(m); TlsClient(certConn, skConnT, pkCA, r_cte, m, TELEMETRY))
+  | (! TlsServer(certCte, skCte, pkCA, r_connector, TELEMETRY))
+  | (! TlsServer(certCte, skCte, pkCA, r_twin, STATE))
+  | (! new d: bitstring; event DecisionSent(d);
+       new x: exponent;
+       out(c, (certCte, exp(g, x)));
+       in(c, (sCert: bitstring, gy: G, sSig: bitstring));
+       let (=r_controller, sPk: pkey) = certcheck(sCert, pkCA) in
+       if checksign(sSig, sPk) = (exp(g, x), gy) then
+       let k = hkdf(lab_tls, exp(gy, x), lab_tls) in
+       out(c, (sign((gy, exp(g, x)), skCte), aead(k, DECISION, d))))
+  | (! DecisionServer(certCtl, skCtl, pkCA))
+  | (! ControllerPush(certCtl, skCtl, pkCA))
+  | (! new z: bitstring; TlsClient(certConn, skConnT, pkCA, r_controller, z, PUSH))
+  | Board(ksens)
+  | Twin(ksens, certTwin, skTwin, pkCA)
+  | (phase 1; out(c, (skA, skB, skC)))
+  )
