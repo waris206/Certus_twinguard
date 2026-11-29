@@ -1,0 +1,5 @@
+# The model comparison's runtime (experiments/compare_models.py). Built and run as in README.md (model comparison)
+# Versions are the ones the script was checked with.
+FROM python:3.12-slim
+RUN pip install --no-cache-dir numpy==2.5.4 pandas==3.1.1 scikit-learn==1.9.1 river==0.26.1 pydantic==2.14.3
+WORKDIR /work
