@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 90" role="img" aria-label="Certus">
+  <g>
+    <!-- The C: an open arc, deliberately not a closed ring. Trust here is never
+         finally settled; the gap is where the next request gets re-evaluated. -->
+    <path d="M 61 16 A 26 26 0 1 0 61 58"
+      fill="none" stroke="#0da47c" stroke-width="13" stroke-linecap="round" />
+    <!-- Live-signal flourish off the upper terminal. -->
+    <circle cx="66" cy="13" r="3.2" fill="#b45309" />
+    <path d="M 74 12 C 82 11, 88 13, 93 17" stroke="#f97316" stroke-width="3"
+      stroke-linecap="round" fill="none" opacity="0.85" />
+    <path d="M 74 17 C 81 18, 85 22, 88 26" stroke="#fb923c" stroke-width="2.5"
+      stroke-linecap="round" fill="none" opacity="0.7" />
+  </g>
+  <text x="74" y="61" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif"
+    font-size="46" font-weight="600" letter-spacing="1" fill="#1a2434">ertus</text>
+</svg>
