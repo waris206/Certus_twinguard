@@ -1,0 +1,65 @@
+# Secure mode, on top of docker-compose.yml and demo/docker-compose.demo.yml. docs/RUN.md, step 8,
+# issues the certificates (infra/pki/make_home_ca.sh -> infra/pki/out), makes a sensor key, and adds
+# this file to COMPOSE_FILE. Removing it from COMPOSE_FILE turns secure mode off; nothing else changes.
+#
+#   connector -> controller   wss://172.28.0.3:3001/ws with the connector certificate
+#   cte       -> controller   https://172.28.0.3:3443/api/ai-decision, cte certificate, no shared secret
+#   connector -> cte          https://172.28.0.50:9000 /telemetry and /decide, connector certificate
+#   backend   -> cte          https://172.28.0.50:9000 /state, twin certificate
+#   bridge    -> backend      every sensor reading signed with SENSOR_HMAC_KEY
+#
+# The console stays plain http://localhost:3000 (bound to this machine): its sign-in address is fixed.
+# Paths are relative to infra/.
+
+services:
+  controller:
+    environment:
+      HTTPS_CERT_PATH: /pki/controller.crt
+      HTTPS_KEY_PATH: /pki/controller.key
+      CONTROLLER_MTLS_CA: /pki/ca.crt
+      CONTROLLER_MTLS_PORT: "3443"
+      CONSOLE_PLAIN_HTTP: "1"
+      CTE_SHARED_SECRET: ""
+      SOCKET_ADDR: wss://172.28.0.3:3001/ws
+    volumes:
+      - ./pki/out:/pki:ro
+
+  cte:
+    command: ["python", "-m", "cte.serve"]
+    environment:
+      CTE_APP: cte_demo:app
+      CTE_TLS_CERT: /pki/cte.crt
+      CTE_TLS_KEY: /pki/cte.key
+      CTE_TLS_CA: /pki/ca.crt
+      CTE_CONTROLLER_URL: ${CTE_CONTROLLER_URL-https://172.28.0.3:3443/api/ai-decision}
+      CTE_SHARED_SECRET: ""
+    volumes:
+      - ./pki/out:/pki:ro
+
+  backend:
+    environment:
+      CTE_URL: https://172.28.0.50:9000
+      TWIN_TLS_CERT: /pki/twin.crt
+      TWIN_TLS_KEY: /pki/twin.key
+      TWIN_TLS_CA: /pki/ca.crt
+      SENSOR_HMAC_KEY: ${SENSOR_HMAC_KEY:?set SENSOR_HMAC_KEY in infra/.env (docs/RUN.md, step 8)}
+      SENSOR_MAX_AGE_S: ${SENSOR_MAX_AGE_S:-60}
+    volumes:
+      - ./pki/out:/pki:ro
+
+  client:
+    environment:
+      CONTROLLER_WS_URL: wss://172.28.0.3:3001/ws
+      CERTUS_TLS_CA: /pki/ca.crt
+    volumes:
+      - ./pki/out/ca.crt:/pki/ca.crt:ro
+
+  connector:
+    environment:
+      CONTROLLER_WS_URL: wss://172.28.0.3:3001/ws
+      CTE_URL: https://172.28.0.50:9000
+      CERTUS_TLS_CA: /pki/ca.crt
+      CERTUS_TLS_CERT: /pki/connector.crt
+      CERTUS_TLS_KEY: /pki/connector.key
+    volumes:
+      - ./pki/out:/pki:ro

@@ -1,0 +1,58 @@
+# --- device state (ephemeral, not useful to commit) -----------------------
+sect/client/device_id.txt
+sect/connector/device_id.txt
+sect/client/*_tokens.json
+/opt/client_tokens.json
+
+# --- secrets ---------------------------------------------------------------
+# Controller env holds DB credentials + signing keys; never commit it.
+sect/controller/.env.local
+# T1b/T10 per-device Ed25519 identity private keys, generated at runtime by
+# load_or_create_identity_key() — never commit an actual device's key.
+**/identity_key.bin
+
+# --- build artifacts -------------------------------------------------------
+**/target/
+**/node_modules/
+**/.next/
+sect/controller/dist/
+**/__pycache__/
+*.pyc
+**/.DS_Store
+
+# --- CTE archive snapshots (source lives in continuous-trust-engine/) ------
+continuous-trust-engine*.zip
+
+# --- runtime logs ---------------------------------------------------------
+/logs/
+/.sect-pids
+
+# --- infra/demo per-machine state: gateway tokens, console admin, cookies ---
+infra/demo/.connector.env*
+infra/demo/.demo_*
+infra/demo/.guest_client.log
+infra/demo/.cookies*
+infra/demo/.gw.json
+infra/demo/cloud.yml
+
+# --- per-machine editor and tool settings -----------------------------------
+.vscode/
+.pytest_cache/
+
+# --- keys and per-machine settings: scripts/gen-keys.sh makes these ---
+/keys/
+**/.env.local
+infra/.env
+sect/relay-server/server.crt
+sect/relay-server/server.key
+sect/relay-server/private_key.pem
+sect/relay-server/public_key.pem
+sect/connector/public_key.pem
+sect/client/public_key.pem
+digital-twin/backend/backend/.env
+
+# --- experiments: recorded sessions and engine logs hold participant data, never commit ---
+experiments/data/
+
+# home PKI (infra/pki/make_home_ca.sh): private keys, never committed
+infra/pki/out/

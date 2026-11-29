@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certus Trust Engine</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --card: #ffffff; --ink: #1d2330; --muted: #6b7385; --line: #e2e5ea;
+    --allow: #1f8a4c; --step: #c27a00; --revoke: #c62f2f; --bar: #3a6fd8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: baseline;
+           padding: 18px 24px; background: var(--card); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 22px; margin: 0 12px 0 0; }
+  .stat { color: var(--muted); font-size: 14px; }
+  .stat b { color: var(--ink); font-size: 18px; margin-left: 4px; }
+  #live { font-size: 13px; color: var(--muted); margin-left: auto; }
+  #live.ok::before { content: "\25CF  "; color: var(--allow); }
+  #live.down::before { content: "\25CF  "; color: var(--revoke); }
+  main { display: grid; grid-template-columns: 1fr 1.4fr; gap: 18px; padding: 18px 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .card h2 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+  .wide { grid-column: 1 / -1; }
+  .home { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+  .pill { padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 18px; border: 2px solid; }
+  .pill.good { color: var(--allow); border-color: var(--allow); }
+  .pill.warn { color: var(--revoke); border-color: var(--revoke); }
+  .pill.none { color: var(--muted); border-color: var(--line); }
+  .sensors { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: var(--bg); border-radius: 6px; padding: 4px 10px; font-size: 14px; }
+  .decision { display: flex; align-items: center; gap: 18px; margin-bottom: 10px; }
+  .badge { font-size: 30px; font-weight: 800; padding: 6px 18px; border-radius: 8px; color: #fff; }
+  .ALLOW { background: var(--allow); } .STEP_UP { background: var(--step); } .REVOKE { background: var(--revoke); }
+  .score { font-size: 30px; font-weight: 700; }
+  .score small { font-size: 14px; color: var(--muted); font-weight: 400; display: block; }
+  .reason { color: var(--muted); font-size: 15px; word-break: break-word; }
+  .bars { display: grid; gap: 12px; }
+  .bar { display: grid; grid-template-columns: 120px 1fr 52px; align-items: center; gap: 10px; }
+  .track { height: 18px; background: var(--bg); border-radius: 9px; overflow: hidden; }
+  .fill { height: 100%; background: var(--bar); transition: width .4s; }
+  .bar.worst .fill { background: var(--revoke); }
+  .bar.worst span:first-child { color: var(--revoke); font-weight: 700; }
+  svg { width: 100%; height: 220px; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  td.tag span { color: #fff; border-radius: 4px; padding: 2px 8px; font-weight: 700; font-size: 12px; }
+  .empty { color: var(--muted); }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; padding: 12px 16px; } header { padding: 14px 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Certus Trust Engine</h1>
+  <span class="stat">events received<b id="events">0</b></span>
+  <span class="stat">home state age<b id="age">-</b></span>
+  <span class="stat">decisions sent to console<b id="sent">0</b></span>
+  <span id="live">connecting</span>
+</header>
+<main>
+  <section class="card">
+    <h2>The home right now (from the digital twin)</h2>
+    <div class="home"><span id="occ" class="pill none">occupancy unknown</span><span id="alarm" class="pill none">alarm unknown</span></div>
+    <div id="sensors" class="sensors"><span class="empty">no state from the twin yet</span></div>
+  </section>
+  <section class="card">
+    <h2>Latest decision</h2>
+    <div id="latest" class="empty">waiting for traffic through the gateway</div>
+  </section>
+  <section class="card">
+    <h2>Evidence behind the latest decision</h2>
+    <div id="bars" class="bars"></div>
+  </section>
+  <section class="card">
+    <h2>Trust score per packet (last 150)</h2>
+    <svg id="chart" viewBox="0 0 600 220" preserveAspectRatio="none" aria-label="trust score timeline"></svg>
+  </section>
+  <section class="card wide">
+    <h2>Decision log (repeats collapsed)</h2>
+    <table><thead><tr><th>Time</th><th>Decision</th><th>Trust</th><th>Device</th><th>Driven by</th><th>Reason</th></tr></thead>
+      <tbody id="log"><tr><td colspan="6" class="empty">no decisions yet</td></tr></tbody></table>
+  </section>
+</main>
+<script>
+const WORLDS = ["identity", "device", "behavior", "environment"];
+const COLOR = { ALLOW: "#1f8a4c", STEP_UP: "#c27a00", REVOKE: "#c62f2f" };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const hhmmss = ts => new Date(ts * 1000).toLocaleTimeString();
+const short = id => (id || "").slice(0, 8);
+
+function renderHome(s) {
+  const st = s.state;
+  $("age").textContent = s.age_s == null ? "-" : s.age_s.toFixed(1) + " s";
+  if (!st) return;
+  const occ = $("occ"), al = $("alarm");
+  occ.className = "pill " + (st.occupancy === true ? "good" : st.occupancy === false ? "warn" : "none");
+  occ.textContent = st.occupancy === true ? "Someone is home" : st.occupancy === false ? "Nobody home" : "occupancy unknown";
+  al.className = "pill " + (st.alarm_armed === true ? "warn" : st.alarm_armed === false ? "good" : "none");
+  al.textContent = st.alarm_armed === true ? "Alarm armed" : st.alarm_armed === false ? "Alarm disarmed" : "alarm unknown";
+  const keys = Object.keys(st.sensors || {});
+  $("sensors").innerHTML = keys.length ? keys.map(k => `<span class="chip">${esc(k)}: <b>${esc(st.sensors[k])}</b></span>`).join("") : '<span class="empty">no sensor readings</span>';
+}
+
+function renderLatest(d) {
+  if (!d) return;
+  $("latest").className = "";
+  $("latest").innerHTML = `<div class="decision"><span class="badge ${d.decision}">${d.decision.replace("_", " ")}</span>
+    <span class="score">${d.t_score.toFixed(3)}<small>trust score</small></span></div>
+    <div class="reason">device ${esc(short(d.sender_device_id))} &middot; user ${esc(d.user_id)} &middot; resource ${esc(short(d.resource_id))} &middot; ${hhmmss(d.ts)}</div>
+    <div class="reason" style="margin-top:6px">${esc(d.reason)}</div>`;
+  $("bars").innerHTML = WORLDS.map(w => {
+    const v = d.evidence?.[w] ?? 1;
+    return `<div class="bar ${d.worst_world === w && d.decision !== "ALLOW" ? "worst" : ""}"><span>${w}</span>
+      <div class="track"><div class="fill" style="width:${(v * 100).toFixed(1)}%"></div></div><span>${v.toFixed(2)}</span></div>`;
+  }).join("");
+}
+
+function renderChart(list) {
+  const pts = list.slice(-150), W = 600, H = 220, pad = 18;
+  if (!pts.length) { $("chart").innerHTML = ""; return; }
+  const x = i => pad + (pts.length < 2 ? 0 : i * (W - 2 * pad) / (pts.length - 1));
+  const y = v => H - pad - v * (H - 2 * pad);
+  let g = [0, 0.5, 1].map(v => `<line x1="${pad}" x2="${W - pad}" y1="${y(v)}" y2="${y(v)}" stroke="#e2e5ea"/><text x="2" y="${y(v) + 4}" font-size="11" fill="#6b7385">${v}</text>`).join("");
+  g += `<polyline fill="none" stroke="#3a6fd8" stroke-width="2" points="${pts.map((d, i) => x(i) + "," + y(d.t_score)).join(" ")}"/>`;
+  g += pts.map((d, i) => `<circle cx="${x(i)}" cy="${y(d.t_score)}" r="${d.decision === "ALLOW" ? 2.5 : 5}" fill="${COLOR[d.decision]}"><title>${d.decision} ${d.t_score.toFixed(3)} ${esc(d.reason)}</title></circle>`).join("");
+  $("chart").innerHTML = g;
+}
+
+function renderLog(list) {
+  const rows = [];
+  for (const d of list) {
+    const last = rows[rows.length - 1];
+    if (last && last.d.decision === d.decision && last.d.sender_device_id === d.sender_device_id && last.d.resource_id === d.resource_id && last.d.reason === d.reason) { last.n++; last.d = d; }
+    else rows.push({ d, n: 1 });
+  }
+  const recent = rows.slice(-14).reverse();
+  $("log").innerHTML = recent.length ? recent.map(({ d, n }) => `<tr><td>${hhmmss(d.ts)}</td>
+    <td class="tag"><span class="${d.decision}">${d.decision}</span>${n > 1 ? " &times;" + n : ""}</td>
+    <td>${d.t_score.toFixed(3)}</td><td>${esc(short(d.sender_device_id))}</td><td>${esc(d.worst_world || "-")}</td><td>${esc(d.reason)}</td></tr>`).join("")
+    : '<tr><td colspan="6" class="empty">no decisions yet</td></tr>';
+}
+
+async function tick() {
+  try {
+    const [stats, state, dec] = await Promise.all(["stats", "debug/state", "debug/decisions"].map(p => fetch(p).then(r => r.json())));
+    $("events").textContent = stats.events_ingested;
+    $("sent").textContent = stats.decisions.sent ?? 0;
+    renderHome(state);
+    renderLatest(dec[dec.length - 1]);
+    renderChart(dec);
+    renderLog(dec);
+    $("live").className = "ok"; $("live").textContent = "live";
+  } catch (e) {
+    $("live").className = "down"; $("live").textContent = "engine not reachable";
+  }
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

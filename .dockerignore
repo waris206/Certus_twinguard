@@ -1,0 +1,8 @@
+# Only the demo trust-engine image builds from the repository root (infra/demo/cte.Dockerfile).
+# Send it the few files it needs instead of the whole repository.
+*
+!continuous-trust-engine/requirements.txt
+!continuous-trust-engine/cte
+!infra/demo/cte_demo.py
+!infra/demo/dashboard.html
+**/__pycache__

@@ -1,0 +1,8 @@
+# Who may do what on the home's topics (mosquitto.conf, acl_file). Anything not listed is denied.
+
+user bridge
+topic write home/sensor/data
+
+user twin
+topic read home/sensor/data
+topic readwrite home/device/control

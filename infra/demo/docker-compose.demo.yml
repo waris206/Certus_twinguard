@@ -1,0 +1,151 @@
+# Additions on top of infra/docker-compose.yml. COMPOSE_FILE in infra/.env merges the two.
+# Paths are relative to infra/.
+#
+#   backend         the digital twin, now with its MQTT broker inside (172.28.0.10:8000)
+#   twin3d          the 3D digital twin, its own resource "home-view" (172.28.0.11:8090, host 127.0.0.1:8090)
+#   cte             the trust engine + live dashboard (172.28.0.50:9000, host 127.0.0.1:19000)
+#   connector       sends telemetry to the engine; reaches relay and console by IP, because
+#                   name lookups stop working once the gateway rewrites iptables
+#   client          same IP-based addresses
+#   mongo-express   http://localhost:8081   (profile ui)
+#   etcd-workbench  http://localhost:8002   (profile ui)
+# Every container's log is capped (3 files of 10 MB). Docker keeps logs without a limit by
+# default, and a client stuck in an error loop once wrote 58 GB of log and filled the disk.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  etcd:
+    logging: *logging
+
+  mongo:
+    logging: *logging
+
+  controller:
+    logging: *logging
+    environment:
+      CTE_SHARED_SECRET: ${CTE_SHARED_SECRET:-}
+    volumes:
+      # seed-admin.js and mint_client_token.js read this file from the app directory
+      - ../sect/controller/.env.local:/app/.env.local:ro
+
+  backend:
+    logging: *logging
+    build:
+      context: ../digital-twin/backend
+      dockerfile: ../../infra/demo/twin.Dockerfile
+    image: certus-twin
+    environment:
+      CTE_URL: http://172.28.0.50:9000
+      PYTHONUNBUFFERED: "1"
+      # Experiments with real sensors: set both in infra/.env (README.md). 0 = off.
+      SENSOR_STALE_S: ${SENSOR_STALE_S:-0}
+      OCCUPANCY_HOLD_S: ${OCCUPANCY_HOLD_S:-0}
+
+  # The 3D digital twin (3D-Model/): the visual half of the twin, at its own address so that it
+  # is its own resource ("home-view") with its own policies: someone may view the home without
+  # being allowed to use the lock. The backend still publishes POST /state; this one only reads
+  # the engine (CTE_PUBLISH_STATE 0), so the engine gets one feed.
+  twin3d:
+    logging: *logging
+    build:
+      context: ../3D-Model
+    image: certus-twin3d
+    networks:
+      sectnet:
+        ipv4_address: 172.28.0.11
+    ports: ["127.0.0.1:${SECT_TWIN3D_PORT:-8090}:8090"]
+    depends_on: [backend]
+    restart: unless-stopped
+    environment:
+      PORT: "8090"
+      HOST: 0.0.0.0
+      TWIN_ADMIN_TOKEN: ${TWIN_ADMIN_TOKEN:-}
+      TWIN_INGEST_TOKEN: ${TWIN_INGEST_TOKEN:-}
+      TWIN_ADMISSION: ${TWIN_ADMISSION:-auto}
+      MQTT_URL: mqtt://172.28.0.10:1883
+      CTE_URL: http://172.28.0.50:9000
+      CTE_PUBLISH_STATE: "0"
+    volumes:
+      - twin3d-data:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+
+  cte:
+    logging: *logging
+    build:
+      context: ..
+      dockerfile: infra/demo/cte.Dockerfile
+    image: certus-cte
+    environment:
+      # Set to empty (CTE_CONTROLLER_URL= ...) to run the engine observe-only: it scores and logs
+      # every request but sends no decision. Use it to test policies alone.
+      CTE_CONTROLLER_URL: ${CTE_CONTROLLER_URL-http://172.28.0.3:3000/api/ai-decision}
+      CTE_SHARED_SECRET: ${CTE_SHARED_SECRET:-}
+      CTE_UNLOCK_RESOURCES: ${CTE_UNLOCK_RESOURCES:-}
+      CTE_HOME_ID: demo-home
+      PYTHONUNBUFFERED: "1"
+      # Everything the engine receives and decides, one JSONL file per UTC day.
+      CTE_RECORD_DIR: /data/engine
+    volumes:
+      - ../experiments/data:/data
+    ports: ["127.0.0.1:${SECT_CTE_PORT:-19000}:9000"]
+    networks:
+      sectnet:
+        ipv4_address: 172.28.0.50
+    restart: unless-stopped
+
+  relay:
+    logging: *logging
+    environment:
+      RELAY_SESSION_IDLE_TIMEOUT_S: ${RELAY_SESSION_IDLE_TIMEOUT_S:-300}
+
+  connector:
+    logging: *logging
+    env_file:
+      - demo/.connector.env    # ACCESS_TOKEN, REFRESH_TOKEN, CONNECTOR_IP from the console
+    environment:
+      RELAY_IP: 172.28.0.4
+      CONTROLLER_WS_URL: ws://172.28.0.3:3001/ws
+      CTE_URL: http://172.28.0.50:9000
+      RUST_LOG: warn
+
+  client:
+    logging: *logging
+    environment:
+      CONTROLLER_WS_URL: ws://172.28.0.3:3001/ws
+      RELAY_SERVER: 172.28.0.4:4242
+
+  mongo-express:
+    logging: *logging
+    image: mongo-express:1.0.2-20-alpine3.19
+    profiles: ["ui"]
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://mongo:27017/?replicaSet=rs0
+      ME_CONFIG_BASICAUTH: "false"
+    ports: ["127.0.0.1:8081:8081"]
+    networks:
+      sectnet:
+        ipv4_address: 172.28.0.41
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: unless-stopped
+
+  etcd-workbench:
+    logging: *logging
+    image: tzfun/etcd-workbench:1.1.4
+    profiles: ["ui"]
+    ports: ["127.0.0.1:8002:8002"]
+    networks:
+      sectnet:
+        ipv4_address: 172.28.0.42
+    restart: unless-stopped
+
+volumes:
+  twin3d-data:    # the 3D twin's registry: which sensors exist and where they are mounted

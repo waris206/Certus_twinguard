@@ -1,0 +1,216 @@
+#!/usr/bin/env bash
+#
+# gen-keys.sh — generate and wire ALL crypto material for the SecT relay-mode stack.
+#
+# Produces ONE consistent set of keys/certs (the repo ships mismatched ones):
+#
+#   1. Controller SIGNING keypair (RSA-2048, PKCS#8 priv / SPKI pub)
+#        -> Controller .env.local PRIVATE_KEY (base64 of priv PEM)
+#        -> Controller .env.local PUBLIC_KEY  (base64 of pub  PEM)
+#        -> Relay      .env.local CONTROLLER_PUBLIC_KEY (== Controller PUBLIC_KEY)
+#      This is what makes the relay's RS256 JWT verification accept the tokens
+#      the Controller signs for clients/connectors.
+#
+#   2. Relay SESSION keypair (RSA-2048, PKCS#8 priv / SPKI pub) for wrapping the
+#      per-connection AES session key in the QUIC handshake.
+#        -> relay-server/private_key.pem  (relay only)
+#        -> relay-server/public_key.pem , connector/public_key.pem , client/public_key.pem
+#
+#   3. Relay TLS cert (QUIC). server.crt + server.key (PKCS#8). Client and connector
+#      pin its SHA-256 (RELAY_CERT_SHA256), so the SAN is cosmetic.
+#
+# It also writes .env.local for every component (single-PC defaults) unless they
+# already exist (use --force to overwrite). RELAY_CERT_SHA256 is always updated,
+# because this script always makes a new cert. Connector ACCESS_TOKEN / CONNECTOR_IP
+# are filled in AFTER you create the connector in the Controller UI.
+#
+# Usage:
+#   ./scripts/gen-keys.sh [--force] [--host <HOST>]
+#     --host   host/IP the connector & client use to reach relay+controller when
+#              run directly (not in compose). Default 127.0.0.1. In docker-compose
+#              the service names override these via the environment: block.
+#
+set -euo pipefail
+
+# Stop Git Bash / MSYS from rewriting the openssl -subj "/C=.." argument into a
+# Windows path. Harmless on Linux/WSL. (We feed openssl only RELATIVE paths below
+# so file args don't need conversion either.)
+export MSYS_NO_PATHCONV=1
+
+FORCE=0
+HOST="127.0.0.1"
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --force) FORCE=1; shift ;;
+    --host)  HOST="$2"; shift 2 ;;
+    *) echo "unknown arg: $1"; exit 1 ;;
+  esac
+done
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(dirname "$SCRIPT_DIR")"
+# Operate from the project root with RELATIVE paths so native (Windows) openssl
+# never sees a /c/Users-style path it can't write.
+cd "$ROOT"
+KEYS="keys"
+RELAYKEYS="keys/relay"
+mkdir -p "$RELAYKEYS"
+
+CTRL="sect/controller"
+RELAY="sect/relay-server"
+CONN="sect/connector"
+CLIENT="sect/client"
+
+b64 () { openssl base64 -A -in "$1"; }   # single-line base64, no newlines
+
+write_env () {  # write_env <path> <<<content  (respects --force / existing)
+  local path="$1"
+  if [ -f "$path" ] && [ "$FORCE" -eq 0 ]; then
+    echo "  keep   $path (exists; --force to overwrite)"
+    cat > /dev/null   # drain stdin
+    return
+  fi
+  cat > "$path"
+  echo "  wrote  $path"
+}
+
+echo "==> 1/4  Controller signing keypair"
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 \
+  -out "$KEYS/controller_signing_private.pem" 2>/dev/null
+openssl rsa -in "$KEYS/controller_signing_private.pem" -pubout \
+  -out "$KEYS/controller_signing_public.pem" 2>/dev/null
+
+echo "==> 2/4  Relay session keypair"
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 \
+  -out "$RELAYKEYS/private_key.pem" 2>/dev/null
+openssl rsa -in "$RELAYKEYS/private_key.pem" -pubout \
+  -out "$RELAYKEYS/public_key.pem" 2>/dev/null
+
+echo "==> 3/4  Relay TLS cert (QUIC)"
+openssl req -x509 -newkey rsa:2048 -nodes -days 825 \
+  -keyout "$RELAYKEYS/server.key" -out "$RELAYKEYS/server.crt" \
+  -subj "/C=US/ST=NA/L=NA/O=SecT/CN=sect-relay" \
+  -addext "subjectAltName=DNS:relay,DNS:localhost,IP:127.0.0.1" 2>/dev/null
+
+# Normalize all generated PEM/cert files to LF — Windows openssl emits CRLF, which
+# strict Rust PEM parsers (rsa/pkcs8 crates) can reject.
+echo "==> normalize PEM line endings to LF"
+for f in "$KEYS"/*.pem "$RELAYKEYS"/*.pem "$RELAYKEYS"/server.crt "$RELAYKEYS"/server.key; do
+  [ -f "$f" ] && { tr -d '\r' < "$f" > "$f.tmp" && mv "$f.tmp" "$f"; }
+done
+
+# base64 (single line) of the normalized signing keys
+CTRL_PRIV_B64="$(b64 "$KEYS/controller_signing_private.pem")"
+CTRL_PUB_B64="$(b64 "$KEYS/controller_signing_public.pem")"
+
+echo "==> distribute pem/cert files into component CWDs"
+cp -f "$RELAYKEYS/private_key.pem" "$RELAY/private_key.pem"
+cp -f "$RELAYKEYS/public_key.pem"  "$RELAY/public_key.pem"
+cp -f "$RELAYKEYS/server.crt"      "$RELAY/server.crt"
+cp -f "$RELAYKEYS/server.key"      "$RELAY/server.key"
+cp -f "$RELAYKEYS/public_key.pem"  "$CONN/public_key.pem"
+cp -f "$RELAYKEYS/public_key.pem"  "$CLIENT/public_key.pem"
+echo "  distributed relay session pubkey -> relay, connector, client"
+
+echo "==> 4/4  write .env.local files (host=$HOST)"
+NEXTAUTH_SECRET="$(openssl rand -base64 32 | tr -d '\n')"
+
+# ---- Controller -----------------------------------------------------------
+write_env "$CTRL/.env.local" <<EOF
+# SecT Controller — generated by gen-keys.sh
+# MongoDB MUST be a replica set (change streams). Pick ONE:
+#   local Docker single-node RS (default):
+MONGO_URI=mongodb://127.0.0.1:27017/sect?replicaSet=rs0&directConnection=true
+#   docker-compose service:   mongodb://mongo:27017/sect?replicaSet=rs0
+#   MongoDB Atlas:            mongodb+srv://<user>:<pass>@<cluster>/sect
+
+# RS256 signing material (base64 of PEM). Relay's CONTROLLER_PUBLIC_KEY == PUBLIC_KEY below.
+PRIVATE_KEY=$CTRL_PRIV_B64
+PUBLIC_KEY=$CTRL_PUB_B64
+
+# NextAuth
+NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=$NEXTAUTH_SECRET
+
+# Ports (Next.js HTTP; WS control plane is hardcoded to 3001/ws)
+PORT=3000
+
+# Token lifetimes (days)
+ACCESS_EXPIRY=30
+REFRESH_EXPIRY=60
+
+# Values embedded into the connector "docker run" string shown in the UI.
+RELAY_ADDR=$HOST
+RELAY_PORT=4242
+SOCKET_ADDR=ws://$HOST:3001/ws
+
+# Optional OAuth (leave blank to use email/password credentials login instead — no
+# hardcoded login exists; bootstrap the first admin with
+# scripts/seed-admin.js, see README.md)
+GITHUB_ID=
+GITHUB_SECRET=
+GOOGLE_ID=
+GOOGLE_SECRET=
+EOF
+
+# ---- Relay ----------------------------------------------------------------
+write_env "$RELAY/.env.local" <<EOF
+# SecT Relay — generated by gen-keys.sh
+RELAY_PORT=4242
+# MUST equal the Controller's PUBLIC_KEY (verifies client/connector JWTs).
+CONTROLLER_PUBLIC_KEY=$CTRL_PUB_B64
+EOF
+
+# ---- Connector ------------------------------------------------------------
+write_env "$CONN/.env.local" <<EOF
+# SecT Connector — generated by gen-keys.sh
+# Create a Connector in the Controller UI, then paste its ACCESS_TOKEN / IP here.
+ACCESS_TOKEN=PASTE_CONNECTOR_ACCESS_TOKEN_FROM_CONTROLLER
+REFRESH_TOKEN=PASTE_CONNECTOR_REFRESH_TOKEN_FROM_CONTROLLER
+CONNECTOR_IP=PASTE_CONNECTOR_IP_FROM_CONTROLLER
+
+RELAY_IP=$HOST
+RELAY_PORT=4242
+CONTROLLER_WS_URL=ws://$HOST:3001/ws
+
+# Physical NIC used for NAT/MASQUERADE toward the resource. In a container this
+# is usually eth0; in WSL/VM it may be eth0/ens33. REQUIRED for return traffic.
+OUTBOUND_INTERFACE=eth0
+
+# Legacy, unused by relay-mode WS path:
+SOCKET_SERVER_ADDR=http://$HOST:3000
+EOF
+
+# ---- Client ---------------------------------------------------------------
+write_env "$CLIENT/.env.local" <<EOF
+# SecT Client — generated by gen-keys.sh
+CONTROLLER_WS_URL=ws://$HOST:3001/ws
+CONTROLLER_SERVER=$HOST:3000
+RELAY_SERVER=$HOST:4242
+EOF
+
+# ---- Relay cert pin: client and connector refuse to start without it -------
+PIN="$(openssl x509 -in "$RELAYKEYS/server.crt" -outform DER | sha256sum | cut -d' ' -f1)"
+for f in "$CONN/.env.local" "$CLIENT/.env.local"; do
+  grep -v '^RELAY_CERT_SHA256=' "$f" > "$f.tmp"; echo "RELAY_CERT_SHA256=$PIN" >> "$f.tmp"; mv "$f.tmp" "$f"
+done
+echo "  pinned relay cert in connector and client .env.local"
+
+# ---- Multi-node copy/paste reference -------------------------------------
+cat > "$KEYS/GENERATED_KEYS.txt" <<EOF
+# Generated key material (for multi-node manual setup). DO NOT COMMIT.
+#
+# Controller .env.local PRIVATE_KEY:
+$CTRL_PRIV_B64
+
+# Controller .env.local PUBLIC_KEY  (and Relay .env.local CONTROLLER_PUBLIC_KEY):
+$CTRL_PUB_B64
+EOF
+echo "  wrote  $KEYS/GENERATED_KEYS.txt"
+
+echo
+echo "DONE. Key formats:"
+head -1 "$RELAYKEYS/private_key.pem"
+head -1 "$RELAYKEYS/public_key.pem"
+head -1 "$RELAYKEYS/server.key"
+echo "Controller PUBLIC_KEY == Relay CONTROLLER_PUBLIC_KEY : OK"

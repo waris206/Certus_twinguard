@@ -1,0 +1,12 @@
+# Shell scripts must keep LF endings. They are authored on Windows but executed
+# on Linux (the Pi, the relay droplet, docker images); a CRLF checkout makes bash
+# fail with a bare "\r: command not found" that reads like a syntax error.
+*.sh text eol=lf
+
+# Same reasoning for anything a Linux runtime parses directly.
+*.service text eol=lf
+Dockerfile text eol=lf
+*.Dockerfile text eol=lf
+*.py text eol=lf
+*.env.example text eol=lf
+.env.example text eol=lf

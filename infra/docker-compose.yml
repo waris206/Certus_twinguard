@@ -1,0 +1,181 @@
+# =============================================================================
+# Certus on one machine. How to run it, step by step and in order: README.md
+#
+# Each data-plane component runs in its OWN network namespace (its own container),
+# so the client and connector can each create a tun0 + 100.64.0.0/10 routes
+# without colliding (impossible in one host namespace).
+#
+# Resource address to register in the Controller = 172.28.0.10 (the backend's
+# static IP on this bridge; reachable from the connector via NAT).
+#
+# Host ports can be changed in infra/.env (see infra/.env.example).
+# The in-container ports never change.
+# =============================================================================
+
+networks:
+  sectnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
+
+volumes:
+  mongo-data:
+  etcd-data:
+
+services:
+  # --- etcd (authoritative, versioned POLICY store) --------------------------
+  # Policies (and their MVCC versions / watch feed) live here; MongoDB still owns
+  # users/resources/networks/connectors/groups/devices/ipPool.
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.17
+    command:
+      - /usr/local/bin/etcd
+      - --name=s1
+      - --data-dir=/etcd-data
+      - --listen-client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://etcd:2379
+    networks:
+      sectnet:
+        ipv4_address: 172.28.0.5
+    ports:
+      - "${SECT_ETCD_PORT:-2379}:2379"
+    volumes:
+      - etcd-data:/etcd-data
+    healthcheck:
+      test: ["CMD", "etcdctl", "endpoint", "health"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+
+  # --- MongoDB (single-node replica set so change streams work) --------------
+  mongo:
+    image: mongo:7
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    networks:
+      sectnet:
+        ipv4_address: 172.28.0.2
+    ports:
+      - "${SECT_MONGO_PORT:-27017}:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      # Self-initiate the replica set on first failure; report healthy only once
+      # this node is PRIMARY (myState === 1).
+      test: >
+        mongosh --quiet --eval "try { if (rs.status().myState === 1) { quit(0) } else { quit(1) } }
+        catch (e) { rs.initiate({_id:'rs0',members:[{_id:0,host:'mongo:27017'}]}); quit(1) }"
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+
+  # --- Controller (Next.js UI + WebSocket control plane) ---------------------
+  controller:
+    build:
+      context: ../sect/controller
+    networks:
+      sectnet:
+        ipv4_address: 172.28.0.3
+    ports:
+      - "${SECT_CONTROLLER_HTTP:-3000}:3000"   # Next.js UI / REST / NextAuth
+      - "${SECT_CONTROLLER_WS:-3001}:3001"     # WebSocket control plane (/ws)
+    env_file:
+      - ../sect/controller/.env.local
+    environment:
+      # Override host-oriented values for the compose network.
+      MONGO_URI: mongodb://mongo:27017/sect?replicaSet=rs0
+      ETCD_ENDPOINTS: http://etcd:2379
+      NEXTAUTH_URL: http://localhost:3000
+      RELAY_ADDR: relay
+      RELAY_PORT: "4242"
+      SOCKET_ADDR: ws://localhost:3001/ws
+    depends_on:
+      mongo:
+        condition: service_healthy
+      etcd:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # --- Relay (QUIC) ----------------------------------------------------------
+  relay:
+    build:
+      context: ../sect/relay-server
+    networks:
+      sectnet:
+        ipv4_address: 172.28.0.4
+    ports:
+      - "${SECT_RELAY_PORT:-4242}:4242/udp"
+    # Bind-mount so .env.local + server.crt/key + *.pem (from gen-keys.sh) are
+    # read from the host instead of being baked into the image.
+    volumes:
+      - ../sect/relay-server:/app
+    working_dir: /app
+    restart: unless-stopped
+
+  # --- Backend = the protected Resource (FastAPI digital-twin) ---------------
+  backend:
+    build:
+      context: ../digital-twin/backend
+    networks:
+      sectnet:
+        ipv4_address: 172.28.0.10
+    ports:
+      - "${SECT_BACKEND_PORT:-8000}:8000"
+    restart: unless-stopped
+
+  # --- Connector (opt-in: profile "connector") -------------------------------
+  # Paste ACCESS_TOKEN/REFRESH_TOKEN/CONNECTOR_IP from the Controller UI into
+  # demo/.connector.env first, then start this service.
+  connector:
+    build:
+      context: ../sect/connector
+    profiles: ["connector"]
+    networks:
+      sectnet:
+        ipv4_address: 172.28.0.20
+    volumes:
+      - ../sect/connector:/app
+    working_dir: /app
+    environment:
+      RELAY_IP: relay
+      RELAY_PORT: "4242"
+      CONTROLLER_WS_URL: ws://controller:3001/ws
+      OUTBOUND_INTERFACE: eth0
+    privileged: true
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    depends_on:
+      - relay
+      - backend
+    restart: unless-stopped
+
+  # --- Client (opt-in: profile "client") -------------------------------------
+  # Interactive PKCE login (browser). The callback binds 127.0.0.1:8080 INSIDE
+  # the container, so running the client in WSL is usually easier (see docs).
+  client:
+    build:
+      context: ../sect/client
+    profiles: ["client"]
+    networks:
+      sectnet:
+        ipv4_address: 172.28.0.30
+    ports:
+      - "${SECT_CLIENT_CALLBACK:-8080}:8080"
+    volumes:
+      - ../sect/client:/app
+    working_dir: /app
+    environment:
+      CONTROLLER_WS_URL: ws://controller:3001/ws
+      CONTROLLER_SERVER: localhost:3000
+      RELAY_SERVER: relay:4242
+    privileged: true
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    depends_on:
+      - relay
+    stdin_open: true
+    tty: true
