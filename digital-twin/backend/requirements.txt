@@ -1,6 +1,6 @@
-fastapi
-uvicorn[standard]
-paho-mqtt<2
-pydantic
-python-dotenv
-requests
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+paho-mqtt==1.6.1
+pydantic==2.14.4
+python-dotenv==1.2.4
+requests==2.34.2

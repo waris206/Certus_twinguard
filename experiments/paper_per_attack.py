@@ -34,9 +34,12 @@ out["household"] = {"kinds": dict(kinds), "normal_test": normal,
 # ---- camera, deployed variant (both features, one event per second): per attack ----
 cam = json.load(open(F / "core" / "cam.json"))
 run = next(r for r in cam["runs"] if r["variant"] == "both_features")
-out["camera"] = {k: {"caught": a["detected"], "first_flag_s": a["latency_s"],
+# Caught means flagged inside the attack's own window; a first flag after the window ends (the beacon's,
+# at 302.6 s after a 150 s attack) is not counted.
+out["camera"] = {k: {"caught": bool(a["flagged_share_in_attack"]), "first_flag_s": a["latency_s"],
                      "share_flagged": a["flagged_share_in_attack"], "seconds": a["attack_events"]}
                  for k, a in run["attacks"].items()}
+out["camera_caught_total"] = f'{sum(v["caught"] for v in out["camera"].values())}/{len(out["camera"])}'
 out["camera_normal"] = {k: v["flagged"] / v["packets"] if v.get("packets") else None
                         for k, v in run["normal"].items()}
 

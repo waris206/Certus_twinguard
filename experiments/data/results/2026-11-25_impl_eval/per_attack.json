@@ -71,7 +71,7 @@
    "seconds": 600
   },
   "D4_hijack_beacon": {
-   "caught": true,
+   "caught": false,
    "first_flag_s": 302.6,
    "share_flagged": 0.0,
    "seconds": 150
@@ -101,6 +101,7 @@
    "seconds": 60
   }
  },
+ "camera_caught_total": "7/8",
  "camera_normal": {
   "session-3": 0.0,
   "session-4": 0.008114687584527996

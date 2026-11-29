@@ -40,21 +40,25 @@ git clone https://github.com/waris206/Certus_twinguard.git
 cd Certus_twinguard
 ```
 
-Then follow [`docs/RUN.md`](docs/RUN.md): configuration and key generation, build, start-up, registering
-the home in the console, gateway and client, sensor input, verification, secure mode and the live
-measurements.
+### Quick start with `run.sh`
 
-`run.sh` runs the same steps as single commands (its header lists all of them):
+`run.sh` runs the deployment as single commands (Linux or WSL; its header lists every command):
 
 ```bash
-bash run.sh setup           # keys, images, admin account, demo home (first time)
+bash run.sh setup           # keys, images, admin account, demo home (first time, 10 to 20 minutes)
 bash run.sh gateway         # after pasting the connector tokens from the console
 bash run.sh docker-client   # client container, signed in
-bash run.sh e2e             # every hop of the architecture, with evidence
-bash run.sh secure on       # mutual TLS and signed sensor readings
+bash run.sh e2e             # checks every hop of the architecture, with evidence
+bash run.sh secure on       # mutual TLS and signed sensor readings (the mode of the paper's live results)
 bash run.sh status          # each service: up or down, and the fix
 bash run.sh stop            # stop everything, data kept
 ```
+
+### Step by step
+
+[`docs/RUN.md`](docs/RUN.md) gives the same deployment as individual `docker compose`, console and
+`curl` steps: configuration and key generation, build, start-up, registering the home in the console,
+gateway and client, sensor input, verification, secure mode and the live measurements.
 
 ## Tests
 
@@ -77,8 +81,10 @@ From the repository root with `PYTHONPATH=continuous-trust-engine`; each script 
 | Result in the paper | Command |
 |---|---|
 | Laboratory day, detection and ROC | `python experiments/eval_env.py <engine log> <sessions dir> <out.json> --lock <id> --readings <readings.jsonl> --stale-s 15 --hold-s 300` |
-| Household, 5 seeds | `python experiments/gen_behaviour.py`, then `python experiments/eval_behaviour.py <seed dir> <out.json>` |
-| Device world: camera, UNSW, N-BaIoT | `experiments/eval_device.py`, `experiments/unsw_replay.py`, `experiments/compare_models.py` |
+| Household, 5 seeds (already in `experiments/data/behaviour/seed1..5`) | `python experiments/gen_behaviour.py experiments/data/engine/engine-20261105.jsonl <seed dir> --seed <1-5>`, then `python experiments/eval_behaviour.py <seed dir> <out.json>` |
+| Device world: camera | `python experiments/eval_device.py experiments/data/device/camera_packets.csv <out.json> [packet\|second_sum\|second_mean]` |
+| Device world: UNSW | `python experiments/unsw_replay.py extract --pcap <day.pcap> --out <dir>` per capture, then `python experiments/unsw_replay.py run --packets <dir> --annotations <dir> --normal-day 18-10-19 --attack-day 18-10-24 --out <dir>` |
+| Device world: N-BaIoT and other detectors | `bash run.sh compare experiments/data/nbaiot` (Docker, 1 core, 512 MB), or `python experiments/compare_models.py --data experiments/data/nbaiot --out <dir>` |
 | Per attack and per device | `python experiments/paper_per_attack.py experiments/data/results <out.json>` |
 | System baselines | `python experiments/paper_baselines.py experiments/data/results <out.json>` |
 | Fusion and decision rule | `python experiments/decision_study.py <out.json>` |
@@ -88,6 +94,10 @@ From the repository root with `PYTHONPATH=continuous-trust-engine`; each script 
 | Decision latency | `python experiments/bench_engine.py <engine log> <seed dir> <out.json> --lock <id>` |
 | Hold wait over mutual TLS | `python experiments/bench_hold.py <out.json> <pki dir>` |
 | Live enforcement and latency | `docs/RUN.md`, step 9 |
+
+Result folders name the engine by its commit in the development history (`428f7db`, `4d00d7a`). The
+engine and gateway in this repository are that code unchanged, plus the ablation-only switch
+`CTE_UNGATED=1` (off unless set), used only by `guarded_learning.py`.
 
 Expected (final paper): laboratory day 9 of 15 anomalies, 2 of 20 false alarms (AUC 0.825), and 9 of 15
 with the safety rule off; household 29 of 35 misuses, 16 of 426 normal requests flagged (AUC 0.931);

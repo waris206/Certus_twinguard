@@ -43,7 +43,7 @@ The console is at http://localhost:3000.
 
 Sign in as the administrator, then:
 
-1. **Networks**: add `home`.
+1. **Networks**: add `home`, location `On-prem` (the field is required).
 2. **Connectors**: add `home-gateway` in `home`. Write its tokens and IP to `infra/demo/.connector.env`:
    ```
    ACCESS_TOKEN=<access token>
@@ -68,14 +68,26 @@ dc up -d cte
 ```bash
 dc up -d connector
 dc up -d client
-dc logs client | grep -o 'http://localhost:3000/profile?challenge=[^ ]*' | tail -1
 ```
 
-Open the printed link in a browser signed in to the console; the page passes the client its token on
-`localhost:8080`. `dc logs client` then shows `Handshake response: {"status":"success"}` and
-`E2E_RESPONSE signature verified`.
+Sign the client container in. Its token callback listens on `127.0.0.1:8080` inside the container, so
+the token is minted by the Controller and posted from the container's own network:
 
-Native client instead of the container (Linux or WSL, needs `sudo` and Rust):
+```bash
+signin() {
+  local ch tok
+  ch=$(dc logs client | grep -oE 'challenge=[A-Za-z0-9_-]+' | tail -1 | cut -d= -f2)
+  tok=$(dc exec -T controller node mint_client_token.js admin@certus.local "$ch")
+  docker run --rm --network "container:$(dc ps -q client)" curlimages/curl -s -X POST \
+    -H 'Content-Type: application/json' -d "$tok" http://127.0.0.1:8080/callback
+}
+signin
+```
+
+`dc logs client` then shows `Handshake response: {"status":"success"}`.
+
+Native client instead of the container (Linux or WSL, needs `sudo` and Rust). It prints a
+`http://localhost:3000/profile?challenge=...` link; open it in a browser signed in to the console:
 
 ```bash
 cd ../sect/client && cargo build --release && sudo ./target/release/client
@@ -120,9 +132,15 @@ devices() { dc exec -T mongo mongosh --quiet sect --eval 'db.devices.find({},{_i
 | Legitimate unlock | resident home (step 6), then `unlock` | `200` |
 | Safety rule on the held lock | nobody home (step 6), then `unlock`; `devices` | `000`; the client's device `isRevoked: true` |
 | Decision record | `dc exec -T mongo mongosh --quiet sect --eval 'db.auditlogs.find({action:"cte.decision"}).sort({_id:-1}).limit(1).toArray()'` | `REVOKE`, `dangerous_precondition` |
-| Restore | console **Devices**: *Restore Access*; `dc restart client`, sign in again (step 5) | requests return `200` |
+| Restore | console **Devices**: open the revoked client, *Restore Access*; `dc stop client`, wait 10 s, `dc up -d client`, `signin` (step 5) | requests return `200` |
 | Policy propagation | delete the policy in the console and request; recreate it and request | `000`, then `200` |
 | Telemetry to the engine | `curl -s http://localhost:19000/stats` before and after a request | `events_ingested` increases |
+
+`bash run.sh e2e` runs the same checks in one go. Its steps 5, 6, 6b and 8 read the ESP32 (`bash run.sh
+sensors COMx`); without the board they fail by design and this table is the check. The engine learns
+the conditions under which each resource is used, so many attack runs in one session (alarm armed)
+make an unarmed alarm look unusual and later requests get a step-up (`env_precondition`). Between
+rounds of tests, start the engine fresh: `dc restart cte`.
 
 ## 8. Secure mode
 
@@ -152,6 +170,8 @@ cd ..
 N=5 bash experiments/hold_trials.sh                                       # held lock, home empty and armed
 OUT=experiments/data/results/live bash experiments/live_eval.sh           # held against not held
 N=300 OUT_FILE=experiments/data/results/live/latency_samples.json bash experiments/latency_samples.sh
+bash experiments/legit_trials.sh                                         # legitimate held unlocks
+bash experiments/bench_throughput.sh; bash experiments/bench_cpu.sh      # throughput; CPU and memory
 ```
 
 Expected: no held attack unlock executes (paper: 0 of 65); without the hold every attack unlock executes
