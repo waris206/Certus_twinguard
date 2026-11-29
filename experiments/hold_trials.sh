@@ -11,8 +11,8 @@
 #   a client container                             docs/RUN.md, step 5 (the WSL client cannot be
 #                                                  restarted from a script after each revocation)
 #   the ESP32 bridge                               the ESP32 in its own terminal, room left empty (step 6);
-#                                                  BOARD=0 runs without it (signed readings published
-#                                                  by away / home in experiments/lib.sh, as the bridge would)
+#                                                  BOARD=0 runs without it: away / home set the state and
+#                                                  a stand-in re-sends signed readings every 2 s (lib.sh)
 #
 #   N=30 bash experiments/hold_trials.sh
 #
@@ -28,7 +28,7 @@ N="${N:-30}"; GAP="${GAP:-5}"; BOARD="${BOARD:-1}"; TWIN=172.28.0.10
 OUT_FILE="${OUT_FILE:-$ROOT/experiments/data/results/$(date +%Y-%m-%d)_hold_trials/hold_trials.json}"
 mkdir -p "$(dirname "$OUT_FILE")"
 TMP="$(mktemp -d)"; HELPER=""
-finish() { [ -n "$HELPER" ] && docker rm -f "$HELPER" >/dev/null 2>&1; rm -rf "$TMP"; }
+finish() { standin_stop; [ -n "$HELPER" ] && docker rm -f "$HELPER" >/dev/null 2>&1; rm -rf "$TMP"; }
 trap finish EXIT
 trap 'exit 130' INT TERM
 
@@ -36,6 +36,7 @@ trap 'exit 130' INT TERM
 [ -f infra/.env ] && set -a && . infra/.env && set +a
 [ "${SECT_SECURE:-0}" = 1 ] || { echo "secure mode is off: turn on secure mode (docs/RUN.md, step 8)"; exit 1; }
 ip link show secttun >/dev/null 2>&1 && { echo "a WSL client is running; use the client container (docs/RUN.md, step 5)"; exit 1; }
+standin_start   # BOARD=0: keep the readings fresh while each trial's client is restored
 
 helper() {   # a curl container on the client container's network (re-made after each client restart)
   [ -n "$HELPER" ] && docker rm -f "$HELPER" >/dev/null 2>&1

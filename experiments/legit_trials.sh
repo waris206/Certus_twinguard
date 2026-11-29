@@ -11,8 +11,9 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; cd "$ROOT"
 N="${N:-30}"; GAP="${GAP:-2}"; TWIN=172.28.0.10
 OUT_FILE="${OUT_FILE:-$ROOT/experiments/data/results/$(date +%Y-%m-%d)_legit_trials/legit_trials.json}"
 mkdir -p "$(dirname "$OUT_FILE")"; TMP="$(mktemp -d)"; HELPER=""
-finish() { [ -n "$HELPER" ] && docker rm -f "$HELPER" >/dev/null 2>&1; rm -rf "$TMP"; }
+finish() { standin_stop; [ -n "$HELPER" ] && docker rm -f "$HELPER" >/dev/null 2>&1; rm -rf "$TMP"; }
 trap finish EXIT
+standin_start   # BOARD=0: keep the readings fresh (experiments/lib.sh)
 helper() {
   [ -n "$HELPER" ] && docker rm -f "$HELPER" >/dev/null 2>&1
   local cid; cid=$(dc ps -q --status running client 2>/dev/null); [ -n "$cid" ] || return 1

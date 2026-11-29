@@ -95,12 +95,22 @@ docker run --rm -v "$PWD/formal":/formal ocaml/opam:debian-ocaml-4.14 \
 before the fix): 3 queries false. The result concerns the protocol model, not the implementation or
 physical actuation.
 
-## Data
+## Data availability
 
-`experiments/data/` is not in the repository: the laboratory recordings and engine logs contain
-participant data. Public datasets: N-BaIoT (Meidan et al., 2018) as `<device>.<class>.csv` files, passed
-with `--data`; the UNSW IoT attack traces (Hamza et al., SOSR 2019,
-https://iotanalytics.unsw.edu.au/attack-data.html) in `experiments/data/unsw/`.
+The recorded inputs and every results folder of the paper are in `experiments/data/`. They hold the
+testbed's own accounts and devices only.
+
+| Dataset | Location | Used by |
+|---|---|---|
+| Laboratory day: sensor readings, engine logs, labelled sessions | `experiments/data/20261105-130154_LAB_DAY_ALL/`, `engine/`, `sessions/` | `eval_env.py`, `paper_timeline.py`, `isolate_physical.py`, `bench_engine.py`, `bench_hold.py` |
+| Simulated household, 5 seeds | `experiments/data/behaviour/` | `eval_behaviour.py`, `compare_behaviour.py`, `decision_study.py`, `ablation_*.py`, `guarded_learning.py` |
+| Camera traffic | `experiments/data/device/` | `extract_camera.py`, `eval_device.py`, `adaptive_attacks.py` |
+| Results of every run reported in the paper | `experiments/data/results/` | `paper_per_attack.py`, `paper_baselines.py`, `paper_final_tables.py` |
+| UNSW IoT attack traces (Hamza et al., SOSR 2019) | Public, download: https://iotanalytics.unsw.edu.au/attack-data.html, into `experiments/data/unsw/` | `unsw_replay.py extract --pcap <capture> --out <dir>`, then `run --packets <dir> --annotations <dir> ...` |
+| N-BaIoT (Meidan et al., 2018) | Public, download: UCI Machine Learning Repository, into `experiments/data/nbaiot/` | `compare_models.py --data experiments/data/nbaiot` |
+
+The two public datasets are not redistributed here (their size and licences); the paths above are
+git-ignored.
 
 ## Repository layout
 

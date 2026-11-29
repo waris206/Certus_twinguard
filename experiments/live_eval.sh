@@ -9,6 +9,7 @@
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; cd "$ROOT"
 . "$ROOT/experiments/lib.sh"
+export BOARD="${BOARD:-1}"   # BOARD=0: no ESP32; the scripts below keep readings fresh themselves
 OUT="${OUT:-$ROOT/experiments/data/results/$(date +%Y-%m-%d)_live_eval}"; mkdir -p "$OUT"
 log() { echo "[$(date +%H:%M:%S)] $*"; }
 trap 'log "restoring: lock held"; bash experiments/set_hold.sh on >/dev/null 2>&1' EXIT

@@ -27,12 +27,14 @@ TMP="$(mktemp -d)"
 ENGINE_STOPPED=0
 HELPER=""
 finish() {   # runs on Ctrl+C too: never leave the trust engine stopped
+  standin_stop
   if [ "$ENGINE_STOPPED" = 1 ]; then echo "  starting the trust engine again"; dc start cte >/dev/null 2>&1; fi
   [ -n "$HELPER" ] && docker rm -f "$HELPER" >/dev/null 2>&1
   rm -rf "$TMP"
 }
 trap finish EXIT
 trap 'exit 130' INT TERM
+standin_start   # BOARD=0: keep the readings fresh (experiments/lib.sh)
 # Prints one stage's summary as soon as it is measured.
 summary() {
   python3 - "$1" <<'PY'

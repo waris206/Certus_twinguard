@@ -3,14 +3,18 @@
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEMO="$ROOT/infra/demo"
 [ -f "$ROOT/infra/.env" ] && { set -a; . "$ROOT/infra/.env"; set +a; }
-SECURE_FILE=""; [ "${SECT_SECURE:-0}" = 1 ] && SECURE_FILE=":secure/docker-compose.secure.yml"
-export COMPOSE_FILE="docker-compose.yml:demo/docker-compose.demo.yml${SECURE_FILE}"
 export COMPOSE_PROJECT_NAME=certus
 CONSOLE=http://localhost:3000
 ADMIN_FILE="$DEMO/.demo_admin"        # line 1: admin e-mail, line 2: password (git-ignored)
 JAR="$DEMO/.cookies"
 
-dc() { (cd "$ROOT/infra" && docker compose --profile connector --profile client "$@"); }
+# The Compose files follow SECT_SECURE on every call, so a script that reads infra/.env again later
+# cannot switch the stack out of secure mode by accident.
+dc() {
+  local files="docker-compose.yml:demo/docker-compose.demo.yml"
+  [ "${SECT_SECURE:-0}" = 1 ] && files="$files:secure/docker-compose.secure.yml"
+  (cd "$ROOT/infra" && COMPOSE_FILE="$files" docker compose --profile connector --profile client "$@")
+}
 jget() { python3 -c "import sys,json; d=json.load(sys.stdin); print(eval(sys.argv[1], {}, {'d': d}))" "$1"; }
 admin() { sed -n "${1}p" "$ADMIN_FILE"; }
 
@@ -34,6 +38,23 @@ u.urlopen(r, timeout=5).read()' "{\"device\":\"$1\",\"action\":\"$2\"}"
 }
 home() { sensor motion 1; sensor temperature 24.5; sensor contact 0; panel alarm disarmed; }
 away() { sensor motion 0; panel alarm armed; }
+
+# Without the ESP32 (BOARD=0) the twin would report its sensors missing 15 s after the last reading
+# (SENSOR_STALE_S), and a missing sensor forces a step-up. The stand-in does what the board does: it
+# re-sends the current readings every 2 s, signed. home and away still set the values it repeats.
+standin_start() {
+  [ "${BOARD:-1}" = 0 ] || return 0
+  ( while true; do
+      dc exec -T backend sh -c '
+        m=$(python -c "import json, urllib.request as u; print(int(json.load(u.urlopen(\"http://127.0.0.1:8000/api/sensors\")).get(\"motion\", 1)))" 2>/dev/null)
+        for kv in "motion ${m:-1}" "temperature 24.5" "contact 0"; do set -- $kv
+          mosquitto_pub -t home/sensor/data -m "$(python -m backend.sensor_auth sign "$1" "$2" 2>/dev/null)"
+        done' >/dev/null 2>&1
+      sleep 2
+    done ) &
+  STANDIN_PID=$!
+}
+standin_stop() { [ -n "${STANDIN_PID:-}" ] && kill "$STANDIN_PID" 2>/dev/null; STANDIN_PID=""; }
 
 docker_client() {   # start the client container and sign it in as the admin
   local since ch tok cid

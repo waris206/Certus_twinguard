@@ -51,8 +51,9 @@ sect/connector/public_key.pem
 sect/client/public_key.pem
 digital-twin/backend/backend/.env
 
-# --- experiments: recorded sessions and engine logs hold participant data, never commit ---
-experiments/data/
+# --- experiments: public datasets are downloaded by each user (README, Data); never commit them ---
+experiments/data/unsw/
+experiments/data/nbaiot/
 
 # home PKI (infra/pki/make_home_ca.sh): private keys, never committed
 infra/pki/out/

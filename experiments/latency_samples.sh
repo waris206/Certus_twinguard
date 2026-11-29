@@ -13,11 +13,13 @@ OUT_FILE="${OUT_FILE:-$ROOT/experiments/data/results/latency_samples.json}"; mkd
 TMP="$(mktemp -d)"; HELPER=""
 log() { echo "[$(date +%H:%M:%S)] $*"; }
 finish() {
+  standin_stop
   [ -n "$HELPER" ] && docker rm -f "$HELPER" >/dev/null 2>&1
   log "restoring: lock held"; bash experiments/set_hold.sh on >/dev/null 2>&1; rm -rf "$TMP"
 }
 trap finish EXIT
 trap 'exit 130' INT TERM
+standin_start   # BOARD=0: keep the readings fresh (experiments/lib.sh)
 
 # The client container is recreated by set_hold.sh, so the helper joins its network anew each time.
 helper() {
