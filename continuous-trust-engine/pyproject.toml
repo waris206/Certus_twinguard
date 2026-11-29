@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "continuous-trust-engine"
+version = "0.1.0"
+description = "Standalone edge Continuous Trust Engine (CTE) for Certus (NIST 800-207)"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic>=2",
+    "numpy",
+    "httpx",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["cte*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
