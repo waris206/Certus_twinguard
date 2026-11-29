@@ -44,6 +44,18 @@ Then follow [`docs/RUN.md`](docs/RUN.md): configuration and key generation, buil
 the home in the console, gateway and client, sensor input, verification, secure mode and the live
 measurements.
 
+`run.sh` runs the same steps as single commands (its header lists all of them):
+
+```bash
+bash run.sh setup           # keys, images, admin account, demo home (first time)
+bash run.sh gateway         # after pasting the connector tokens from the console
+bash run.sh docker-client   # client container, signed in
+bash run.sh e2e             # every hop of the architecture, with evidence
+bash run.sh secure on       # mutual TLS and signed sensor readings
+bash run.sh status          # each service: up or down, and the fix
+bash run.sh stop            # stop everything, data kept
+```
+
 ## Tests
 
 | Component | Command | Tests |

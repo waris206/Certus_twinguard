@@ -2,6 +2,8 @@
 
 Step-by-step deployment and verification with `docker compose`, the web console and `curl`. All
 commands run from `infra/`, where Docker Compose reads `infra/.env` (Compose files and project name).
+The same steps are available as single commands in `run.sh` at the repository root (`bash run.sh
+setup`, `gateway`, `docker-client`, `e2e`, `secure on`, `status`, `stop`; the full list is in its header).
 
 ```bash
 cd infra
