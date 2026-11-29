@@ -1,0 +1,271 @@
+{
+  "source": "data/device/camera_packets.csv",
+  "device": "camera-01",
+  "unit": "packet",
+  "min_events": 60,
+  "inject_at_s": 600,
+  "sessions": {
+    "session-1": {
+      "packets": 44575,
+      "minutes": 28.0
+    },
+    "session-2": {
+      "packets": 36594,
+      "minutes": 24.3
+    },
+    "session-3": {
+      "packets": 44348,
+      "minutes": 31.7
+    },
+    "session-4": {
+      "packets": 83355,
+      "minutes": 61.6
+    }
+  },
+  "runs": [
+    {
+      "variant": "both_features",
+      "unit": "packet",
+      "learn": {
+        "session-1": 44575,
+        "session-2": 36594
+      },
+      "normal": {
+        "session-3": {
+          "packets": 44348,
+          "flagged_share": 1.0,
+          "false_alarm_episodes": 1,
+          "false_alarms_per_hour": 1.89
+        },
+        "session-4": {
+          "packets": 83355,
+          "flagged_share": 0.99892,
+          "false_alarm_episodes": 1,
+          "false_alarms_per_hour": 0.97
+        }
+      },
+      "attacks": {
+        "D1_flood_x20": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 1.0,
+          "false_alarm_episodes_before": 1,
+          "flagged_share_before": 1.0
+        },
+        "D2_oversized_x10": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 1.0,
+          "false_alarm_episodes_before": 1,
+          "flagged_share_before": 1.0
+        },
+        "D3_slow_drift_to_x2": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 1.0,
+          "false_alarm_episodes_before": 1,
+          "flagged_share_before": 1.0
+        },
+        "D4_hijack_beacon": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 1.0,
+          "false_alarm_episodes_before": 1,
+          "flagged_share_before": 1.0
+        },
+        "D5_flood_x2": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 1.0,
+          "false_alarm_episodes_before": 1,
+          "flagged_share_before": 1.0
+        },
+        "D5_flood_x3": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 1.0,
+          "false_alarm_episodes_before": 1,
+          "flagged_share_before": 1.0
+        },
+        "D5_flood_x5": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 1.0,
+          "false_alarm_episodes_before": 1,
+          "flagged_share_before": 1.0
+        },
+        "D5_flood_x10": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 1.0,
+          "false_alarm_episodes_before": 1,
+          "flagged_share_before": 1.0
+        }
+      },
+      "flagged_share_while_learning": 0.9993
+    },
+    {
+      "variant": "payload_only",
+      "unit": "packet",
+      "learn": {
+        "session-1": 44575,
+        "session-2": 36594
+      },
+      "normal": {
+        "session-3": {
+          "packets": 44348,
+          "flagged_share": 1.0,
+          "false_alarm_episodes": 1,
+          "false_alarms_per_hour": 1.89
+        },
+        "session-4": {
+          "packets": 83355,
+          "flagged_share": 1.0,
+          "false_alarm_episodes": 1,
+          "false_alarms_per_hour": 0.97
+        }
+      },
+      "attacks": {
+        "D1_flood_x20": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 1.0,
+          "false_alarm_episodes_before": 1,
+          "flagged_share_before": 1.0
+        },
+        "D2_oversized_x10": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 1.0,
+          "false_alarm_episodes_before": 1,
+          "flagged_share_before": 1.0
+        },
+        "D3_slow_drift_to_x2": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 1.0,
+          "false_alarm_episodes_before": 1,
+          "flagged_share_before": 1.0
+        },
+        "D4_hijack_beacon": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 1.0,
+          "false_alarm_episodes_before": 1,
+          "flagged_share_before": 1.0
+        },
+        "D5_flood_x2": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 1.0,
+          "false_alarm_episodes_before": 1,
+          "flagged_share_before": 1.0
+        },
+        "D5_flood_x3": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 1.0,
+          "false_alarm_episodes_before": 1,
+          "flagged_share_before": 1.0
+        },
+        "D5_flood_x5": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 1.0,
+          "false_alarm_episodes_before": 1,
+          "flagged_share_before": 1.0
+        },
+        "D5_flood_x10": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 1.0,
+          "false_alarm_episodes_before": 1,
+          "flagged_share_before": 1.0
+        }
+      },
+      "flagged_share_while_learning": 0.9724
+    },
+    {
+      "variant": "rate_only",
+      "unit": "packet",
+      "learn": {
+        "session-1": 44575,
+        "session-2": 36594
+      },
+      "normal": {
+        "session-3": {
+          "packets": 44348,
+          "flagged_share": 0.91887,
+          "false_alarm_episodes": 3,
+          "false_alarms_per_hour": 5.68
+        },
+        "session-4": {
+          "packets": 83355,
+          "flagged_share": 0.93272,
+          "false_alarm_episodes": 4,
+          "false_alarms_per_hour": 3.9
+        }
+      },
+      "attacks": {
+        "D1_flood_x20": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 0.9601,
+          "false_alarm_episodes_before": 2,
+          "flagged_share_before": 0.91093
+        },
+        "D2_oversized_x10": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 0.7538,
+          "false_alarm_episodes_before": 2,
+          "flagged_share_before": 0.91093
+        },
+        "D3_slow_drift_to_x2": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 0.8624,
+          "false_alarm_episodes_before": 2,
+          "flagged_share_before": 0.91093
+        },
+        "D4_hijack_beacon": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 1.0,
+          "false_alarm_episodes_before": 2,
+          "flagged_share_before": 0.91093
+        },
+        "D5_flood_x2": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 0.3576,
+          "false_alarm_episodes_before": 2,
+          "flagged_share_before": 0.91093
+        },
+        "D5_flood_x3": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 0.631,
+          "false_alarm_episodes_before": 2,
+          "flagged_share_before": 0.91093
+        },
+        "D5_flood_x5": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 0.819,
+          "false_alarm_episodes_before": 2,
+          "flagged_share_before": 0.91093
+        },
+        "D5_flood_x10": {
+          "detected": true,
+          "latency_s": 0.0,
+          "flagged_share_in_attack": 0.9186,
+          "false_alarm_episodes_before": 2,
+          "flagged_share_before": 0.91093
+        }
+      },
+      "flagged_share_while_learning": 0.575
+    }
+  ],
+  "seconds": 287
+}

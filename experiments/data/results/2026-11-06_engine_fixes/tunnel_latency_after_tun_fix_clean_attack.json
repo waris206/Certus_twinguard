@@ -1,0 +1,31 @@
+{
+  "in_home": {
+    "sent": 200,
+    "answered": 200,
+    "median_ms": 1.0,
+    "p95_ms": 1.6,
+    "p99_ms": 1.9,
+    "mean_ms": 1.1
+  },
+  "tunnel_engine_on": {
+    "sent": 200,
+    "answered": 200,
+    "median_ms": 13.8,
+    "p95_ms": 17.5,
+    "p99_ms": 20.5,
+    "mean_ms": 14.1
+  },
+  "tunnel_engine_off": {
+    "sent": 200,
+    "answered": 200,
+    "median_ms": 13.6,
+    "p95_ms": 16.6,
+    "p99_ms": 19.4,
+    "mean_ms": 13.7
+  },
+  "attack": {
+    "unlocks_sent": 3,
+    "unlocks_that_got_through": 2,
+    "first_dropped_after_s": 0.25
+  }
+}

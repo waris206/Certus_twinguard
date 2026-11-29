@@ -1,0 +1,8 @@
+{"utc": "2026-11-05T09:29:04.742+00:00", "t_ms": 1793870944742, "scenario": "S02", "env": "E3", "step": "setup", "label": "setup", "expect": "normal", "world": "-", "phase": "start"}
+{"utc": "2026-11-05T09:29:25.524+00:00", "t_ms": 1793870965524, "scenario": "S02", "env": "E3", "step": "setup", "label": "setup", "expect": "normal", "world": "-", "phase": "end"}
+{"utc": "2026-11-05T09:29:25.524+00:00", "t_ms": 1793870965524, "scenario": "S02", "env": "E3", "step": "outside", "label": "outside", "expect": "normal", "world": "-", "phase": "start"}
+{"utc": "2026-11-05T09:29:35.136+00:00", "t_ms": 1793870975136, "scenario": "S02", "env": "E3", "step": "outside", "label": "outside", "expect": "normal", "world": "-", "phase": "end"}
+{"utc": "2026-11-05T09:29:35.137+00:00", "t_ms": 1793870975137, "scenario": "S02", "env": "E3", "step": "arrive", "label": "arrive", "expect": "normal", "world": "-", "phase": "start"}
+{"utc": "2026-11-05T09:30:05.139+00:00", "t_ms": 1793871005139, "scenario": "S02", "env": "E3", "step": "arrive", "label": "arrive", "expect": "normal", "world": "-", "phase": "end"}
+{"utc": "2026-11-05T09:30:05.140+00:00", "t_ms": 1793871005140, "scenario": "S02", "env": "E3", "step": "settle", "label": "settle", "expect": "normal", "world": "-", "phase": "start"}
+{"utc": "2026-11-05T09:30:53.141+00:00", "t_ms": 1793871053141, "scenario": "S02", "env": "E3", "step": "settle", "label": "settle", "expect": "normal", "world": "-", "phase": "end"}

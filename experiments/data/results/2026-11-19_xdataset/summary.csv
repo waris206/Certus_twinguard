@@ -1,0 +1,19 @@
+metric,before,fix_only,C1,C2,C3
+lab anomalies caught,9/15,9/15,9/15,9/15,9/15
+lab normal flagged,2/20,2/20,2/20,2/20,2/20
+household anomalies caught,29/35,29/35,29/35,29/35,29/35
+household FPR,3.76%,3.76%,3.76%,3.76%,3.76%
+household AUC,0.9306,0.9306,0.9306,0.9306,0.9306
+camera attacks flagged during attack,6/8,7/8,7/8,7/8,7/8
+camera attacks detected (any time),7/8,8/8,8/8,8/8,8/8
+camera session-3 flagged,12.6%,38.0%,0.0%,0.0%,0.0%
+camera session-4 flagged,24.7%,49.1%,0.6%,0.8%,0.6%
+camera AUC,0.6988,0.6045,0.6342,0.6342,0.6332
+N-BaIoT 1 col AUC,0.656,0.623,0.747,0.731,0.747
+N-BaIoT 1 col AUC first 900,0.762,0.798,0.827,0.804,0.827
+N-BaIoT 1 col episodes in 900,9/80,19/80,19/80,20/80,21/80
+N-BaIoT 1 col FPR,0.37%,6.35%,3.89%,4.34%,4.28%
+N-BaIoT 4 col AUC,0.692,0.67,0.675,0.683,0.679
+N-BaIoT 4 col AUC first 900,0.957,0.942,0.945,0.965,0.971
+N-BaIoT 4 col episodes in 900,55/80,65/80,55/80,55/80,58/80
+N-BaIoT 4 col FPR,5.07%,7.96%,6.13%,4.67%,4.59%

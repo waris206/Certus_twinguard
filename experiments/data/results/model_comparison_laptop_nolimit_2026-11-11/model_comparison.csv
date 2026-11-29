@@ -1,0 +1,18 @@
+tier,model,features,attack_labels,online,devices,AUC,AUC_worst_device,FPR,DR,DR_at_1pct_FPR,infer_ms_median,infer_ms_p99,model_MB,peak_RSS_MB,fit_s,status
+-,none,engine (1),no,no,0,,,,,,,,,135.4,,ok
+-,none,all (4),no,no,0,,,,,,,,,137.2,,ok
+A,autoencoder,all (4),no,no,9,0.999,0.993,0.0177,0.9996,0.946,0.284,1.375,0.012,141.0,1.33,ok
+A,random_forest,engine (1),yes,no,9,0.916,0.802,0.0006,0.3075,0.329,7.241,17.598,4.093,173.2,0.98,ok
+A,random_forest,all (4),yes,no,9,1.0,1.0,0.0054,1.0,1.0,7.239,17.353,0.094,152.2,0.58,ok
+B,isolation_forest,engine (1),no,no,9,0.875,0.707,0.0252,0.6637,0.525,5.1,13.833,1.404,153.4,0.13,ok
+B,isolation_forest,all (4),no,no,9,0.999,0.997,0.0197,0.9957,0.978,7.553,12.645,1.036,152.0,0.13,ok
+B,one_class_svm,engine (1),no,no,9,0.753,0.417,0.019,0.6832,0.685,0.19,0.848,0.003,145.7,0.03,ok
+B,one_class_svm,all (4),no,no,9,0.998,0.992,0.031,0.9745,0.866,0.172,0.483,0.004,143.5,0.02,ok
+B,local_outlier_factor,engine (1),no,no,9,0.806,0.563,0.0208,0.5602,0.494,0.408,1.135,0.892,148.4,0.02,ok
+B,local_outlier_factor,all (4),no,no,9,0.997,0.991,0.0697,0.9561,0.872,0.477,1.358,1.014,149.4,0.04,ok
+C,half_space_trees,engine (1),no,yes,9,0.078,0.046,0.0176,0.0327,0.028,0.034,0.108,0.162,176.7,0.17,ok
+C,half_space_trees,all (4),no,yes,9,0.206,0.084,0.048,0.1371,0.1,0.031,0.11,0.162,178.5,0.17,ok
+C,half_space_trees_frozen,engine (1),no,no,9,0.813,0.521,0.0079,0.2631,0.236,0.012,0.039,0.162,176.5,0.2,ok
+C,half_space_trees_frozen,all (4),no,no,9,0.954,0.745,0.0171,0.7865,0.72,0.016,0.044,0.162,178.4,0.15,ok
+C,certus_engine,engine (1),no,yes,9,0.709,0.472,0.0037,0.2602,0.387,0.186,0.794,0.003,165.8,1.72,ok
+C,certus_engine_continuous_clock,engine (1),no,yes,9,0.656,0.452,0.0037,0.03,0.255,0.317,0.94,0.003,168.6,2.28,ok

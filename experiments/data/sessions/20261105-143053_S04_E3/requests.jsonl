@@ -1,0 +1,2 @@
+{"utc": "2026-11-05T09:31:10.539+00:00", "t_ms": 1793871070539, "user": "resident1", "email": "admin@certus.local", "device": "sect-demo-client-1", "action": "read", "target": "http://172.28.0.10:8000/api/sensors", "http": "200", "seconds": 0.303922, "step": "leave"}
+{"utc": "2026-11-05T09:31:40.541+00:00", "t_ms": 1793871100541, "user": "home-panel", "action": "arm", "http": "200", "step": "arm"}

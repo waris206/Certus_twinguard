@@ -1,0 +1,21 @@
+client-1  | 2026-11-23T05:43:49.118890733Z [E2E-CLIENT] ⟳ connector 6c978234-5abe-47dd-803b-124206da4d54 asked for a new handshake (signed reset); the next packet starts it
+client-1  | 2026-11-23T05:43:50.126297471Z [E2E-CLIENT] ✓ E2E_RESPONSE signature verified for 6c978234-5abe-47dd-803b-124206da4d54
+client-1  | 2026-11-23T05:43:51.150831151Z [E2E-CLIENT] ⟳ connector 6c978234-5abe-47dd-803b-124206da4d54 asked for a new handshake (signed reset); the next packet starts it
+client-1  | 2026-11-23T05:43:52.171868899Z [E2E-CLIENT] ✓ E2E_RESPONSE signature verified for 6c978234-5abe-47dd-803b-124206da4d54
+client-1  | 2026-11-23T05:43:53.205909403Z [E2E-CLIENT] ⟳ connector 6c978234-5abe-47dd-803b-124206da4d54 asked for a new handshake (signed reset); the next packet starts it
+client-1  | 2026-11-23T05:43:54.221552154Z [E2E-CLIENT] ✓ E2E_RESPONSE signature verified for 6c978234-5abe-47dd-803b-124206da4d54
+connector-1  | 2026-11-23T05:43:49.118027082Z [2026-11-23T05:43:49Z WARN  connector] [E2E] asked 79323a04-2085-42aa-8af5-e849616f73d5 to handshake again (signed reset)
+connector-1  | 2026-11-23T05:43:49.118109059Z [2026-11-23T05:43:49Z WARN  connector] [CONNECTOR-HOLD] STEP_UP on a held packet: sender=79323a04-2085-42aa-8af5-e849616f73d5 resource=Some("6aec25064d44ff0f89f709e7") — dropped, session evicted
+connector-1  | 2026-11-23T05:43:49.119474886Z [2026-11-23T05:43:49Z WARN  connector] [Connector] ⚠ CTE STEP_UP queued for device 79323a04-2085-42aa-8af5-e849616f73d5 — session will be evicted on next contact
+connector-1  | 2026-11-23T05:43:50.120282864Z [E2E] ✓ E2E_INIT signature verified for 79323a04-2085-42aa-8af5-e849616f73d5
+connector-1  | 2026-11-23T05:43:50.120322303Z [2026-11-23T05:43:50Z WARN  connector] [CONNECTOR] ⚠ Evicted E2E session for 79323a04-2085-42aa-8af5-e849616f73d5 (CTE STEP_UP enforcement) — re-handshake required
+connector-1  | 2026-11-23T05:43:51.145517762Z [2026-11-23T05:43:51Z WARN  connector] [Connector] ⚠ CTE STEP_UP queued for device 79323a04-2085-42aa-8af5-e849616f73d5 — session will be evicted on next contact
+connector-1  | 2026-11-23T05:43:51.149843353Z [2026-11-23T05:43:51Z WARN  connector] [E2E] asked 79323a04-2085-42aa-8af5-e849616f73d5 to handshake again (signed reset)
+connector-1  | 2026-11-23T05:43:51.150464416Z [2026-11-23T05:43:51Z WARN  connector] [CONNECTOR-HOLD] STEP_UP on a held packet: sender=79323a04-2085-42aa-8af5-e849616f73d5 resource=Some("6aec25064d44ff0f89f709e7") — dropped, session evicted
+connector-1  | 2026-11-23T05:43:52.166830000Z [2026-11-23T05:43:52Z WARN  connector] [CONNECTOR] ⚠ Evicted E2E session for 79323a04-2085-42aa-8af5-e849616f73d5 (CTE STEP_UP enforcement) — re-handshake required
+connector-1  | 2026-11-23T05:43:52.166880212Z [E2E] ✓ E2E_INIT signature verified for 79323a04-2085-42aa-8af5-e849616f73d5
+connector-1  | 2026-11-23T05:43:53.194783377Z [2026-11-23T05:43:53Z WARN  connector] [Connector] ⚠ CTE STEP_UP queued for device 79323a04-2085-42aa-8af5-e849616f73d5 — session will be evicted on next contact
+connector-1  | 2026-11-23T05:43:53.204485916Z [2026-11-23T05:43:53Z WARN  connector] [E2E] asked 79323a04-2085-42aa-8af5-e849616f73d5 to handshake again (signed reset)
+connector-1  | 2026-11-23T05:43:53.204512579Z [2026-11-23T05:43:53Z WARN  connector] [CONNECTOR-HOLD] STEP_UP on a held packet: sender=79323a04-2085-42aa-8af5-e849616f73d5 resource=Some("6aec25064d44ff0f89f709e7") — dropped, session evicted
+connector-1  | 2026-11-23T05:43:54.215904050Z [2026-11-23T05:43:54Z WARN  connector] [CONNECTOR] ⚠ Evicted E2E session for 79323a04-2085-42aa-8af5-e849616f73d5 (CTE STEP_UP enforcement) — re-handshake required
+connector-1  | 2026-11-23T05:43:54.215956125Z [E2E] ✓ E2E_INIT signature verified for 79323a04-2085-42aa-8af5-e849616f73d5

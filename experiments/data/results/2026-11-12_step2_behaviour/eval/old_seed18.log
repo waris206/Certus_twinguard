@@ -1,0 +1,16 @@
+== engine: normal test requests flagged 3/85 (0.43/day, {'behavior': 3}); after warm-up on training days 1/86
+   B1_night_unlock              CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=22)=0.0009 for (admin@certus.local,6ae79d234d7c8bbef59506e0)
+   B2_guest_night               CAUGHT  2/2 requests  {'behavior': 2}  off_hours: P(hour=21)=0.0033 for (ash@certus.local,6aec0c9470714a29f5c0badc)
+   B3_early_shift               missed  0/3 requests  {}  
+   B4_burst_normal_hour         CAUGHT  1/30 requests  {'behavior': 1}  seq_ok
+   B5_resident2_night           CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=20)=0.0010 for (res2@certus.local,6ae79d234d7c8bbef59506e0)
+   B6_new_resource_for_user     missed  0/2 requests  {}  
+   B7_stolen_token_new_device   CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=22)=0.0006 for (admin@certus.local,6ae79d234d7c8bbef59506e0)
+== behaviour: normal test requests flagged 3/85 (0.43/day, {'behavior': 3}); after warm-up on training days 1/86
+   B1_night_unlock              CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=22)=0.0009 for (admin@certus.local,6ae79d234d7c8bbef59506e0)
+   B2_guest_night               CAUGHT  2/2 requests  {'behavior': 2}  off_hours: P(hour=21)=0.0033 for (ash@certus.local,6aec0c9470714a29f5c0badc)
+   B3_early_shift               missed  0/3 requests  {}  
+   B4_burst_normal_hour         CAUGHT  1/30 requests  {'behavior': 1}  seq_ok
+   B5_resident2_night           CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=20)=0.0010 for (res2@certus.local,6ae79d234d7c8bbef59506e0)
+   B6_new_resource_for_user     missed  0/2 requests  {}  
+   B7_stolen_token_new_device   CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=22)=0.0006 for (admin@certus.local,6ae79d234d7c8bbef59506e0)

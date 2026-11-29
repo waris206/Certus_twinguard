@@ -1,0 +1,394 @@
+{
+ "1": {
+  "benign_flag_share": 0.0,
+  "benign_alarm_episodes_per_h": 0.0,
+  "classes": {
+   "gafgyt.combo": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.junk": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.scan": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.tcp": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.udp": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.ack": {
+    "first_flag_row": 2,
+    "flagged_share": 0.1
+   },
+   "mirai.scan": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.syn": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.udp": {
+    "first_flag_row": 13,
+    "flagged_share": 0.096
+   },
+   "mirai.udpplain": {
+    "first_flag_row": 2,
+    "flagged_share": 0.1
+   }
+  },
+  "detected": "3/10",
+  "median_first_flag_row": 2
+ },
+ "2": {
+  "benign_flag_share": 0.0,
+  "benign_alarm_episodes_per_h": 0.0,
+  "classes": {
+   "gafgyt.combo": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.junk": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.scan": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.tcp": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.udp": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.ack": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.scan": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.syn": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.udp": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.udpplain": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   }
+  },
+  "detected": "0/10",
+  "median_first_flag_row": null
+ },
+ "3": {
+  "benign_flag_share": 0.0,
+  "benign_alarm_episodes_per_h": 0.0,
+  "classes": {
+   "gafgyt.combo": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.junk": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.scan": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.tcp": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.udp": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   }
+  },
+  "detected": "0/5",
+  "median_first_flag_row": null
+ },
+ "4": {
+  "benign_flag_share": 0.0317,
+  "benign_alarm_episodes_per_h": 1.8,
+  "classes": {
+   "gafgyt.combo": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.junk": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.scan": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.tcp": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.udp": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.ack": {
+    "first_flag_row": 2,
+    "flagged_share": 0.1
+   },
+   "mirai.scan": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.syn": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.udp": {
+    "first_flag_row": 16,
+    "flagged_share": 0.095
+   },
+   "mirai.udpplain": {
+    "first_flag_row": 2,
+    "flagged_share": 0.1
+   }
+  },
+  "detected": "3/10",
+  "median_first_flag_row": 2
+ },
+ "5": {
+  "benign_flag_share": 0.0,
+  "benign_alarm_episodes_per_h": 0.0,
+  "classes": {
+   "gafgyt.combo": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.junk": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.scan": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.tcp": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.udp": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.ack": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.scan": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.syn": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.udp": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.udpplain": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   }
+  },
+  "detected": "0/10",
+  "median_first_flag_row": null
+ },
+ "6": {
+  "benign_flag_share": 0.0,
+  "benign_alarm_episodes_per_h": 0.0,
+  "classes": {
+   "gafgyt.combo": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.junk": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.scan": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.tcp": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.udp": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.ack": {
+    "first_flag_row": 14,
+    "flagged_share": 0.096
+   },
+   "mirai.scan": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.syn": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.udp": {
+    "first_flag_row": 8,
+    "flagged_share": 0.098
+   },
+   "mirai.udpplain": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   }
+  },
+  "detected": "2/10",
+  "median_first_flag_row": 14
+ },
+ "7": {
+  "benign_flag_share": 0.0,
+  "benign_alarm_episodes_per_h": 0.0,
+  "classes": {
+   "gafgyt.combo": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.junk": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.scan": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.tcp": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.udp": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   }
+  },
+  "detected": "0/5",
+  "median_first_flag_row": null
+ },
+ "8": {
+  "benign_flag_share": 0.0,
+  "benign_alarm_episodes_per_h": 0.0,
+  "classes": {
+   "gafgyt.combo": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.junk": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.scan": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.tcp": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.udp": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.ack": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.scan": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.syn": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.udp": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.udpplain": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   }
+  },
+  "detected": "0/10",
+  "median_first_flag_row": null
+ },
+ "9": {
+  "benign_flag_share": 0.0,
+  "benign_alarm_episodes_per_h": 0.0,
+  "classes": {
+   "gafgyt.combo": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.junk": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.scan": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.tcp": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "gafgyt.udp": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.ack": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.scan": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.syn": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.udp": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   },
+   "mirai.udpplain": {
+    "first_flag_row": null,
+    "flagged_share": 0.0
+   }
+  },
+  "detected": "0/10",
+  "median_first_flag_row": null
+ }
+}

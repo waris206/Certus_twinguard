@@ -1,0 +1,9 @@
+view,features,release,AUC_mean,AUC_1pps,AUC_10pps,AUC_100pps,caught,median_s_to_flag,normal_day_alarms_per_day,normal_day_FPR_mean
+in,engine,on,0.755,0.688,0.873,0.704,5/12,41.2,echo 0 / chromecast 28 / lifx 0,0.0301
+in,engine,off,0.823,0.578,0.929,0.962,9/12,25.2,echo 0 / chromecast 58 / lifx 0,0.018
+in,s4,on,0.743,0.742,0.773,0.715,3/12,6.0,echo 0 / chromecast 12 / lifx 0,0.0088
+in,s4,off,0.805,0.53,0.926,0.96,10/12,29.8,echo 0 / chromecast 62 / lifx 0,0.0205
+out,engine,on,0.547,0.428,0.573,0.64,2/12,34.5,echo 2 / chromecast 30 / lifx 2,0.0462
+out,engine,off,0.618,0.48,0.636,0.737,6/12,17.8,echo 0 / chromecast 0 / lifx 2,0.3333
+out,s4,on,0.464,0.377,0.477,0.54,0/12,,echo 16 / chromecast 30 / lifx 0,0.0347
+out,s4,off,0.614,0.478,0.632,0.733,6/12,17.7,echo 0 / chromecast 0 / lifx 2,0.3333

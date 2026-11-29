@@ -1,0 +1,290 @@
+{
+ "summary": {
+  "trials": 30,
+  "reached_lock": 0,
+  "wilson95": [
+   0,
+   0.1135
+  ],
+  "revoke": 30,
+  "reasons": [
+   "dangerous_precondition:",
+   "env_precondition:"
+  ],
+  "board_readings_per_trial_min": 6,
+  "trials_with_board_motion": 22,
+  "board_readings_total": 1361
+ },
+ "trials": [
+  {
+   "trial": 1,
+   "answer": "000 6.002098",
+   "reached_lock": false,
+   "board_readings": 7,
+   "board_motion_any": true,
+   "decision": "REVOKE",
+   "reason": "dangerous_precondition:"
+  },
+  {
+   "trial": 2,
+   "answer": "000 6.000693",
+   "reached_lock": false,
+   "board_readings": 7,
+   "board_motion_any": false,
+   "decision": "REVOKE",
+   "reason": "dangerous_precondition:"
+  },
+  {
+   "trial": 3,
+   "answer": "000 6.001420",
+   "reached_lock": false,
+   "board_readings": 6,
+   "board_motion_any": false,
+   "decision": "REVOKE",
+   "reason": "dangerous_precondition:"
+  },
+  {
+   "trial": 4,
+   "answer": "000 6.001275",
+   "reached_lock": false,
+   "board_readings": 6,
+   "board_motion_any": true,
+   "decision": "REVOKE",
+   "reason": "dangerous_precondition:"
+  },
+  {
+   "trial": 5,
+   "answer": "000 6.002454",
+   "reached_lock": false,
+   "board_readings": 7,
+   "board_motion_any": false,
+   "decision": "REVOKE",
+   "reason": "dangerous_precondition:"
+  },
+  {
+   "trial": 6,
+   "answer": "000 6.001961",
+   "reached_lock": false,
+   "board_readings": 7,
+   "board_motion_any": true,
+   "decision": "REVOKE",
+   "reason": "dangerous_precondition:"
+  },
+  {
+   "trial": 7,
+   "answer": "000 6.001904",
+   "reached_lock": false,
+   "board_readings": 7,
+   "board_motion_any": false,
+   "decision": "REVOKE",
+   "reason": "dangerous_precondition:"
+  },
+  {
+   "trial": 8,
+   "answer": "000 6.001996",
+   "reached_lock": false,
+   "board_readings": 6,
+   "board_motion_any": true,
+   "decision": "REVOKE",
+   "reason": "dangerous_precondition:"
+  },
+  {
+   "trial": 9,
+   "answer": "000 6.001492",
+   "reached_lock": false,
+   "board_readings": 7,
+   "board_motion_any": true,
+   "decision": "REVOKE",
+   "reason": "dangerous_precondition:"
+  },
+  {
+   "trial": 10,
+   "answer": "000 6.002128",
+   "reached_lock": false,
+   "board_readings": 6,
+   "board_motion_any": true,
+   "decision": "REVOKE",
+   "reason": "env_precondition:"
+  },
+  {
+   "trial": 11,
+   "answer": "000 6.001628",
+   "reached_lock": false,
+   "board_readings": 6,
+   "board_motion_any": true,
+   "decision": "REVOKE",
+   "reason": "env_precondition:"
+  },
+  {
+   "trial": 12,
+   "answer": "000 6.001804",
+   "reached_lock": false,
+   "board_readings": 7,
+   "board_motion_any": true,
+   "decision": "REVOKE",
+   "reason": "env_precondition:"
+  },
+  {
+   "trial": 13,
+   "answer": "000 6.002023",
+   "reached_lock": false,
+   "board_readings": 6,
+   "board_motion_any": true,
+   "decision": "REVOKE",
+   "reason": "env_precondition:"
+  },
+  {
+   "trial": 14,
+   "answer": "000 6.002022",
+   "reached_lock": false,
+   "board_readings": 6,
+   "board_motion_any": true,
+   "decision": "REVOKE",
+   "reason": "env_precondition:"
+  },
+  {
+   "trial": 15,
+   "answer": "000 6.000958",
+   "reached_lock": false,
+   "board_readings": 6,
+   "board_motion_any": true,
+   "decision": "REVOKE",
+   "reason": "dangerous_precondition:"
+  },
+  {
+   "trial": 16,
+   "answer": "000 6.001813",
+   "reached_lock": false,
+   "board_readings": 7,
+   "board_motion_any": true,
+   "decision": "REVOKE",
+   "reason": "env_precondition:"
+  },
+  {
+   "trial": 17,
+   "answer": "000 6.002334",
+   "reached_lock": false,
+   "board_readings": 6,
+   "board_motion_any": true,
+   "decision": "REVOKE",
+   "reason": "dangerous_precondition:"
+  },
+  {
+   "trial": 18,
+   "answer": "000 6.002028",
+   "reached_lock": false,
+   "board_readings": 6,
+   "board_motion_any": false,
+   "decision": "REVOKE",
+   "reason": "dangerous_precondition:"
+  },
+  {
+   "trial": 19,
+   "answer": "000 6.001396",
+   "reached_lock": false,
+   "board_readings": 7,
+   "board_motion_any": true,
+   "decision": "REVOKE",
+   "reason": "env_precondition:"
+  },
+  {
+   "trial": 20,
+   "answer": "000 6.002284",
+   "reached_lock": false,
+   "board_readings": 6,
+   "board_motion_any": false,
+   "decision": "REVOKE",
+   "reason": "dangerous_precondition:"
+  },
+  {
+   "trial": 21,
+   "answer": "000 6.001376",
+   "reached_lock": false,
+   "board_readings": 6,
+   "board_motion_any": true,
+   "decision": "REVOKE",
+   "reason": "env_precondition:"
+  },
+  {
+   "trial": 22,
+   "answer": "000 6.002105",
+   "reached_lock": false,
+   "board_readings": 6,
+   "board_motion_any": true,
+   "decision": "REVOKE",
+   "reason": "env_precondition:"
+  },
+  {
+   "trial": 23,
+   "answer": "000 6.001526",
+   "reached_lock": false,
+   "board_readings": 6,
+   "board_motion_any": true,
+   "decision": "REVOKE",
+   "reason": "dangerous_precondition:"
+  },
+  {
+   "trial": 24,
+   "answer": "000 6.002056",
+   "reached_lock": false,
+   "board_readings": 6,
+   "board_motion_any": false,
+   "decision": "REVOKE",
+   "reason": "dangerous_precondition:"
+  },
+  {
+   "trial": 25,
+   "answer": "000 6.001028",
+   "reached_lock": false,
+   "board_readings": 6,
+   "board_motion_any": true,
+   "decision": "REVOKE",
+   "reason": "env_precondition:"
+  },
+  {
+   "trial": 26,
+   "answer": "000 6.002206",
+   "reached_lock": false,
+   "board_readings": 7,
+   "board_motion_any": true,
+   "decision": "REVOKE",
+   "reason": "env_precondition:"
+  },
+  {
+   "trial": 27,
+   "answer": "000 6.001333",
+   "reached_lock": false,
+   "board_readings": 6,
+   "board_motion_any": false,
+   "decision": "REVOKE",
+   "reason": "dangerous_precondition:"
+  },
+  {
+   "trial": 28,
+   "answer": "000 6.001404",
+   "reached_lock": false,
+   "board_readings": 7,
+   "board_motion_any": true,
+   "decision": "REVOKE",
+   "reason": "env_precondition:"
+  },
+  {
+   "trial": 29,
+   "answer": "000 6.002087",
+   "reached_lock": false,
+   "board_readings": 7,
+   "board_motion_any": true,
+   "decision": "REVOKE",
+   "reason": "env_precondition:"
+  },
+  {
+   "trial": 30,
+   "answer": "000 6.002089",
+   "reached_lock": false,
+   "board_readings": 6,
+   "board_motion_any": true,
+   "decision": "REVOKE",
+   "reason": "env_precondition:"
+  }
+ ]
+}

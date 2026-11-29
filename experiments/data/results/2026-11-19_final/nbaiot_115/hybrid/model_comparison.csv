@@ -1,0 +1,4 @@
+tier,model,features,attack_labels,online,devices,AUC,AUC_worst_device,AUC_first900,episodes_flagged_900,median_rows_to_flag,FPR,DR,DR_at_1pct_FPR,infer_ms_median,infer_ms_p99,model_MB,peak_RSS_MB,fit_s,status
+C,certus_hybrid,engine (1),no,yes,9,0.616,0.402,0.822,33/80,2.0,0.0214,0.1214,0.276,0.925,2.782,0.042,185.1,6.34,ok
+C,certus_hybrid,s4 (4),no,yes,9,0.757,0.471,0.92,60/80,2.0,0.1145,0.3222,0.189,0.448,1.53,0.076,187.3,3.69,ok
+C,certus_hybrid,all (115),no,yes,9,0.696,0.392,0.869,59/80,2.0,0.1011,0.2489,0.179,0.43,1.596,0.875,272.2,3.67,ok

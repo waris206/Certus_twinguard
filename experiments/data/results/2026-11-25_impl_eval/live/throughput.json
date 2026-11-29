@@ -1,0 +1,140 @@
+{
+ "asset": "/assets/index-BoWM-5Jz.js",
+ "bytes": 1178778,
+ "n": 20,
+ "ok": 20,
+ "direct_mbps_median": 2111.2,
+ "direct_s_median": 0.0045,
+ "tunnel_mbps_median": 116.7,
+ "tunnel_mbps_p5": 78.9,
+ "tunnel_s_median": 0.0808,
+ "tunnel_s_p95": 0.1195,
+ "relay_rx_bytes": 26628896,
+ "relay_tx_bytes": 26543285,
+ "payload_bytes": 23575560,
+ "relay_bytes_per_payload_byte": 1.1259,
+ "idle": {
+  "tp-64434": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "908KiB"
+  },
+  "cte": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "48.89MiB"
+  },
+  "client": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "2.828MiB"
+  },
+  "connector": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "2.914MiB"
+  },
+  "controller": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "143.2MiB"
+  },
+  "backend": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "64.68MiB"
+  },
+  "twin3d": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "79.22MiB"
+  },
+  "relay": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "2.867MiB"
+  },
+  "etcd-workbench": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "82.3MiB"
+  },
+  "mongo-express": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "39.83MiB"
+  },
+  "mongo": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "325.5MiB"
+  },
+  "etcd": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "35.18MiB"
+  }
+ },
+ "under_load": {
+  "tp-64434": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "1.691MiB"
+  },
+  "cte": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "51.56MiB"
+  },
+  "client": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "6.883MiB"
+  },
+  "connector": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "6.098MiB"
+  },
+  "controller": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "142MiB"
+  },
+  "backend": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "63.68MiB"
+  },
+  "twin3d": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "84.05MiB"
+  },
+  "relay": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "4.809MiB"
+  },
+  "etcd-workbench": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "82.05MiB"
+  },
+  "mongo-express": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "40.2MiB"
+  },
+  "mongo": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "325.5MiB"
+  },
+  "etcd": {
+   "cpu_pct_median": 0.0,
+   "cpu_pct_max": 0.0,
+   "mem": "33.99MiB"
+  }
+ }
+}

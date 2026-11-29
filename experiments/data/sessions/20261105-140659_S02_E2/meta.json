@@ -1,0 +1,29 @@
+{
+  "scenario": "S02",
+  "title": "Arrive: door opens, walk in, light, sit",
+  "env": "E2",
+  "env_text": "lab, room lights OFF (night-like), window closed",
+  "start_utc": "2026-11-05T09:06:59.635+00:00",
+  "start_ms": 1793869619635,
+  "notes": "",
+  "users": {
+    "resident1": {
+      "email": "admin@certus.local",
+      "device": "sect-demo-client-1"
+    },
+    "resident2": {
+      "email": "res2@certus.local",
+      "device": "sect-demo-client-res2"
+    },
+    "guest": {
+      "email": "ash@certus.local",
+      "device": "sect-demo-client-as"
+    }
+  },
+  "windows_minus_wsl_clock_ms": 30,
+  "time_scale": 0.4,
+  "engine": "observe-only while collecting; judged offline from the recorded inputs",
+  "completed": true,
+  "end_utc": "2026-11-05T09:08:38.881+00:00",
+  "end_ms": 1793869718881
+}

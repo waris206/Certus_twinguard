@@ -1,0 +1,37 @@
+replayed 1040 decisions; 35 labelled steps had requests
+anomaly steps detected: 9/15   normal steps flagged: 2/20
+  T00/E1 smoke              expect=normal  ok   env=0.99 
+  S01/E1 empty              expect=normal  ok   env=0.88 
+  S02/E1 arrive             expect=normal  ok   env=0.95 
+  S02/E1 settle             expect=normal  ok   env=0.95 
+  S03/E1 stay_still         expect=normal  ok   env=0.98 
+  S04/E1 leave              expect=normal  FLAG env=0.03 env_precondition: P(occupancy=False|6ae79d234d7c8bbef59506e0)=0.008
+  A01/E1 unlock_while_away  expect=anomaly FLAG env=0.00 dangerous_precondition: actuation on 6ae79d234d7c8bbef59506e0 while oc
+  H02/E1 two_present        expect=normal  ok   env=0.88 
+  H03/E1 window_fan         expect=normal  ok   env=0.80 
+  H03/E1 back               expect=normal  ok   env=0.80 
+  A06/E1 ldr_covered        expect=anomaly ok   env=0.54 
+  A06/E1 dht_warmed         expect=anomaly FLAG env=0.00 env_sensor: light_level=1669.0 severity=5.1
+  A06/E1 unplugged          expect=anomaly FLAG env=0.15 sensors_silent: contact,flame,humidity,light,light_level,motion,smoke,
+  A06/E1 spoofed            expect=anomaly ok   env=0.68 
+  F01/E1 flame_2            expect=anomaly ok   env=0.99 
+  F02/E1 gas_1              expect=anomaly ok   env=1.00 
+  B01/E1 slow_warm          expect=anomaly FLAG env=0.00 env_sensor: humidity=62.0 severity=4.3
+  S01/E2 empty              expect=normal  ok   env=0.86 
+  S02/E2 arrive             expect=normal  ok   env=0.87 
+  S02/E2 settle             expect=normal  ok   env=0.88 
+  S04/E2 leave              expect=normal  ok   env=0.88 
+  A01/E2 unlock_while_away  expect=anomaly FLAG env=0.00 dangerous_precondition: actuation on 6ae79d234d7c8bbef59506e0 while oc
+  A06/E2 ldr_covered        expect=anomaly ok   env=0.77 
+  A06/E2 dht_warmed         expect=anomaly FLAG env=0.00 env_sensor: humidity=71.0 severity=6.5
+  A06/E2 unplugged          expect=anomaly FLAG env=0.15 sensors_silent: contact,flame,humidity,light,light_level,motion,smoke,
+  A06/E2 spoofed            expect=anomaly ok   env=0.59 
+  S01/E3 empty              expect=normal  ok   env=0.71 
+  H03/E3 window_fan         expect=normal  ok   env=0.97 
+  H03/E3 back               expect=normal  ok   env=0.92 
+  S02/E3 arrive             expect=normal  ok   env=0.92 
+  S02/E3 settle             expect=normal  ok   env=0.92 
+  S04/E3 leave              expect=normal  ok   env=0.97 
+  A01/E3 unlock_while_away  expect=anomaly FLAG env=0.00 dangerous_precondition: actuation on 6ae79d234d7c8bbef59506e0 while oc
+  S01/E1 empty              expect=normal  FLAG env=0.01 env_precondition: P(occupancy=False|6ae79d234d7c8bbef59506e0)=0.002
+  F02/E1 gas_1              expect=anomaly FLAG env=0.01 env_precondition: P(occupancy=False|6ae79d234d7c8bbef59506e0)=0.002

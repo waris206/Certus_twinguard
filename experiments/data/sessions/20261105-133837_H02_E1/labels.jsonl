@@ -1,0 +1,4 @@
+{"utc": "2026-11-05T08:38:37.461+00:00", "t_ms": 1793867917461, "scenario": "H02", "env": "E1", "step": "setup", "label": "setup", "expect": "normal", "world": "-", "phase": "start"}
+{"utc": "2026-11-05T08:38:39.842+00:00", "t_ms": 1793867919842, "scenario": "H02", "env": "E1", "step": "setup", "label": "setup", "expect": "normal", "world": "-", "phase": "end"}
+{"utc": "2026-11-05T08:38:39.843+00:00", "t_ms": 1793867919843, "scenario": "H02", "env": "E1", "step": "two_present", "label": "two_present", "expect": "normal", "world": "-", "phase": "start"}
+{"utc": "2026-11-05T08:40:39.845+00:00", "t_ms": 1793868039845, "scenario": "H02", "env": "E1", "step": "two_present", "label": "two_present", "expect": "normal", "world": "-", "phase": "end"}

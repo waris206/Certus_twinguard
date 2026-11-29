@@ -1,0 +1,310 @@
+{"day": 1, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794192806, "end_ts": 1794192807}
+{"day": 1, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794192831, "end_ts": 1794192832}
+{"day": 1, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794192856, "end_ts": 1794192857}
+{"day": 1, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794205457, "end_ts": 1794205458}
+{"day": 1, "phase": "train", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794220316, "end_ts": 1794220316}
+{"day": 1, "phase": "train", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794222974, "end_ts": 1794222974}
+{"day": 1, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794223535, "end_ts": 1794223535}
+{"day": 1, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794229411, "end_ts": 1794229411}
+{"day": 1, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794229447, "end_ts": 1794229447}
+{"day": 1, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794229527, "end_ts": 1794229527}
+{"day": 1, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794241928, "end_ts": 1794241928}
+{"day": 2, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794278302, "end_ts": 1794278303}
+{"day": 2, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794278355, "end_ts": 1794278355}
+{"day": 2, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794278388, "end_ts": 1794278389}
+{"day": 2, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794285145, "end_ts": 1794285145}
+{"day": 2, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794290390, "end_ts": 1794290390}
+{"day": 2, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794298413, "end_ts": 1794298414}
+{"day": 2, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794298462, "end_ts": 1794298462}
+{"day": 2, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794312037, "end_ts": 1794312037}
+{"day": 2, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794316698, "end_ts": 1794316698}
+{"day": 2, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794316728, "end_ts": 1794316728}
+{"day": 2, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794316788, "end_ts": 1794316789}
+{"day": 2, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794323598, "end_ts": 1794323598}
+{"day": 3, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794364780, "end_ts": 1794364780}
+{"day": 3, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794364828, "end_ts": 1794364829}
+{"day": 3, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794364839, "end_ts": 1794364840}
+{"day": 3, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794372275, "end_ts": 1794372276}
+{"day": 3, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794375055, "end_ts": 1794375056}
+{"day": 3, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794383496, "end_ts": 1794383497}
+{"day": 3, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794383517, "end_ts": 1794383517}
+{"day": 3, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794388010, "end_ts": 1794388011}
+{"day": 3, "phase": "train", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794392580, "end_ts": 1794392581}
+{"day": 3, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794397641, "end_ts": 1794397641}
+{"day": 3, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794403039, "end_ts": 1794403039}
+{"day": 3, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794403071, "end_ts": 1794403071}
+{"day": 3, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794403091, "end_ts": 1794403091}
+{"day": 3, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794412636, "end_ts": 1794412636}
+{"day": 3, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794416950, "end_ts": 1794416951}
+{"day": 4, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794451292, "end_ts": 1794451292}
+{"day": 4, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794451314, "end_ts": 1794451314}
+{"day": 4, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794451364, "end_ts": 1794451365}
+{"day": 4, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794459184, "end_ts": 1794459185}
+{"day": 4, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794464549, "end_ts": 1794464549}
+{"day": 4, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794471118, "end_ts": 1794471119}
+{"day": 4, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794471141, "end_ts": 1794471141}
+{"day": 4, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794474090, "end_ts": 1794474091}
+{"day": 4, "phase": "train", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794478468, "end_ts": 1794478469}
+{"day": 4, "phase": "train", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794480110, "end_ts": 1794480110}
+{"day": 4, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794483509, "end_ts": 1794483510}
+{"day": 4, "phase": "train", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794487497, "end_ts": 1794487498}
+{"day": 4, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794491939, "end_ts": 1794491939}
+{"day": 4, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794491989, "end_ts": 1794491989}
+{"day": 4, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794492007, "end_ts": 1794492007}
+{"day": 4, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794496074, "end_ts": 1794496075}
+{"day": 4, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794503474, "end_ts": 1794503475}
+{"day": 5, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794538051, "end_ts": 1794538052}
+{"day": 5, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794538084, "end_ts": 1794538084}
+{"day": 5, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794538093, "end_ts": 1794538093}
+{"day": 5, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794543881, "end_ts": 1794543882}
+{"day": 5, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794550038, "end_ts": 1794550039}
+{"day": 5, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794556869, "end_ts": 1794556869}
+{"day": 5, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794556928, "end_ts": 1794556929}
+{"day": 5, "phase": "train", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794564647, "end_ts": 1794564648}
+{"day": 5, "phase": "train", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794565134, "end_ts": 1794565135}
+{"day": 5, "phase": "train", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794571263, "end_ts": 1794571263}
+{"day": 5, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794571418, "end_ts": 1794571419}
+{"day": 5, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794576429, "end_ts": 1794576429}
+{"day": 5, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794576483, "end_ts": 1794576484}
+{"day": 5, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794576517, "end_ts": 1794576517}
+{"day": 5, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794584485, "end_ts": 1794584486}
+{"day": 5, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794590663, "end_ts": 1794590663}
+{"day": 6, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794632806, "end_ts": 1794632806}
+{"day": 6, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794635754, "end_ts": 1794635755}
+{"day": 6, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794636763, "end_ts": 1794636763}
+{"day": 6, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794642749, "end_ts": 1794642749}
+{"day": 6, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794642802, "end_ts": 1794642803}
+{"day": 6, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794648590, "end_ts": 1794648591}
+{"day": 6, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794656466, "end_ts": 1794656467}
+{"day": 6, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794656502, "end_ts": 1794656506}
+{"day": 6, "phase": "train", "user": "resident1", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794666134, "end_ts": 1794666135}
+{"day": 7, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794722000, "end_ts": 1794722000}
+{"day": 7, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794722008, "end_ts": 1794722009}
+{"day": 7, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794730986, "end_ts": 1794730986}
+{"day": 7, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794731034, "end_ts": 1794731035}
+{"day": 7, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794736974, "end_ts": 1794736975}
+{"day": 7, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794741222, "end_ts": 1794741222}
+{"day": 7, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794747432, "end_ts": 1794747432}
+{"day": 7, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794747456, "end_ts": 1794747457}
+{"day": 7, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794755833, "end_ts": 1794755834}
+{"day": 8, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794797165, "end_ts": 1794797166}
+{"day": 8, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794797207, "end_ts": 1794797207}
+{"day": 8, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794797277, "end_ts": 1794797277}
+{"day": 8, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794803448, "end_ts": 1794803449}
+{"day": 8, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794807617, "end_ts": 1794807618}
+{"day": 8, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794817267, "end_ts": 1794817268}
+{"day": 8, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794817321, "end_ts": 1794817321}
+{"day": 8, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794821267, "end_ts": 1794821268}
+{"day": 8, "phase": "train", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794828854, "end_ts": 1794828855}
+{"day": 8, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794829778, "end_ts": 1794829779}
+{"day": 8, "phase": "train", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794832013, "end_ts": 1794832013}
+{"day": 8, "phase": "train", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794832714, "end_ts": 1794832714}
+{"day": 8, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794835639, "end_ts": 1794835639}
+{"day": 8, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794835697, "end_ts": 1794835698}
+{"day": 8, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794835727, "end_ts": 1794835728}
+{"day": 9, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794883224, "end_ts": 1794883224}
+{"day": 9, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794883273, "end_ts": 1794883273}
+{"day": 9, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794883290, "end_ts": 1794883291}
+{"day": 9, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794887714, "end_ts": 1794887714}
+{"day": 9, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794896039, "end_ts": 1794896040}
+{"day": 9, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794903300, "end_ts": 1794903301}
+{"day": 9, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794903336, "end_ts": 1794903336}
+{"day": 9, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794909612, "end_ts": 1794909613}
+{"day": 9, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794912983, "end_ts": 1794912984}
+{"day": 9, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794923448, "end_ts": 1794923448}
+{"day": 9, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794923468, "end_ts": 1794923468}
+{"day": 9, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794923550, "end_ts": 1794923550}
+{"day": 10, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794969359, "end_ts": 1794969360}
+{"day": 10, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794969403, "end_ts": 1794969405}
+{"day": 10, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794969471, "end_ts": 1794969471}
+{"day": 10, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794977756, "end_ts": 1794977757}
+{"day": 10, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794983752, "end_ts": 1794983753}
+{"day": 10, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794990063, "end_ts": 1794990063}
+{"day": 10, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1794990123, "end_ts": 1794990123}
+{"day": 10, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1794993686, "end_ts": 1794993687}
+{"day": 10, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795000010, "end_ts": 1795000010}
+{"day": 10, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795010378, "end_ts": 1795010379}
+{"day": 10, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795010429, "end_ts": 1795010430}
+{"day": 10, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795010434, "end_ts": 1795010435}
+{"day": 10, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795014147, "end_ts": 1795014147}
+{"day": 10, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795021338, "end_ts": 1795021338}
+{"day": 11, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795055895, "end_ts": 1795055896}
+{"day": 11, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795055944, "end_ts": 1795055944}
+{"day": 11, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795055951, "end_ts": 1795055952}
+{"day": 11, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795063811, "end_ts": 1795063811}
+{"day": 11, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795066273, "end_ts": 1795066273}
+{"day": 11, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795075992, "end_ts": 1795075992}
+{"day": 11, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795076044, "end_ts": 1795076045}
+{"day": 11, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795082080, "end_ts": 1795082081}
+{"day": 11, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795089280, "end_ts": 1795089281}
+{"day": 11, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795094721, "end_ts": 1795094722}
+{"day": 11, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795094754, "end_ts": 1795094754}
+{"day": 11, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795094795, "end_ts": 1795094796}
+{"day": 11, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795103035, "end_ts": 1795103036}
+{"day": 11, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795106158, "end_ts": 1795106158}
+{"day": 12, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795142182, "end_ts": 1795142183}
+{"day": 12, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795142208, "end_ts": 1795142208}
+{"day": 12, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795142266, "end_ts": 1795142267}
+{"day": 12, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795147966, "end_ts": 1795147967}
+{"day": 12, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795160308, "end_ts": 1795160308}
+{"day": 12, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795160344, "end_ts": 1795160345}
+{"day": 12, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795165570, "end_ts": 1795165571}
+{"day": 12, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795172482, "end_ts": 1795172482}
+{"day": 12, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795179369, "end_ts": 1795179369}
+{"day": 12, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795179389, "end_ts": 1795179389}
+{"day": 12, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795179477, "end_ts": 1795179478}
+{"day": 12, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795187475, "end_ts": 1795187475}
+{"day": 12, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795195170, "end_ts": 1795195171}
+{"day": 13, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795236238, "end_ts": 1795236238}
+{"day": 13, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795237182, "end_ts": 1795237183}
+{"day": 13, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795247836, "end_ts": 1795247837}
+{"day": 13, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795247880, "end_ts": 1795247881}
+{"day": 13, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795253822, "end_ts": 1795253823}
+{"day": 13, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795260579, "end_ts": 1795260580}
+{"day": 13, "phase": "train", "user": "resident1", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795270792, "end_ts": 1795270793}
+{"day": 13, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795273366, "end_ts": 1795273366}
+{"day": 14, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795323334, "end_ts": 1795323335}
+{"day": 14, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795326892, "end_ts": 1795326893}
+{"day": 14, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795329113, "end_ts": 1795329113}
+{"day": 14, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795334566, "end_ts": 1795334566}
+{"day": 14, "phase": "train", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795334619, "end_ts": 1795334620}
+{"day": 14, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795338069, "end_ts": 1795338069}
+{"day": 14, "phase": "train", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795343887, "end_ts": 1795343887}
+{"day": 14, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795347010, "end_ts": 1795347011}
+{"day": 14, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795347186, "end_ts": 1795347186}
+{"day": 14, "phase": "train", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795347207, "end_ts": 1795347208}
+{"day": 14, "phase": "train", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795347433, "end_ts": 1795347433}
+{"day": 14, "phase": "train", "user": "resident1", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795360516, "end_ts": 1795360517}
+{"day": 14, "phase": "train", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795361502, "end_ts": 1795361503}
+{"day": 15, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B1_night_unlock", "note": "resident 1's phone unlocks at 3 AM", "start_ts": 1795385385, "end_ts": 1795385389}
+{"day": 15, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B1_night_unlock", "note": "resident 1's phone unlocks at 3 AM", "start_ts": 1795385408, "end_ts": 1795385409}
+{"day": 15, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B1_night_unlock", "note": "resident 1's phone unlocks at 3 AM", "start_ts": 1795385442, "end_ts": 1795385443}
+{"day": 15, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795401235, "end_ts": 1795401235}
+{"day": 15, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795401264, "end_ts": 1795401265}
+{"day": 15, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795401329, "end_ts": 1795401329}
+{"day": 15, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795410537, "end_ts": 1795410538}
+{"day": 15, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795411860, "end_ts": 1795411861}
+{"day": 15, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795421322, "end_ts": 1795421323}
+{"day": 15, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795421343, "end_ts": 1795421343}
+{"day": 15, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795423946, "end_ts": 1795423947}
+{"day": 15, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795432019, "end_ts": 1795432020}
+{"day": 15, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795439705, "end_ts": 1795439706}
+{"day": 15, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795439731, "end_ts": 1795439733}
+{"day": 15, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795439815, "end_ts": 1795439816}
+{"day": 15, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795452380, "end_ts": 1795452380}
+{"day": 16, "phase": "test", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "B2_guest_night", "note": "guest account views the home at 2:30 AM", "start_ts": 1795469302, "end_ts": 1795469303}
+{"day": 16, "phase": "test", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "B2_guest_night", "note": "guest account views the home at 2:30 AM", "start_ts": 1795469326, "end_ts": 1795469326}
+{"day": 16, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795488716, "end_ts": 1795488717}
+{"day": 16, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795488765, "end_ts": 1795488765}
+{"day": 16, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795488794, "end_ts": 1795488794}
+{"day": 16, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795495789, "end_ts": 1795495790}
+{"day": 16, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795498218, "end_ts": 1795498218}
+{"day": 16, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795507605, "end_ts": 1795507606}
+{"day": 16, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795507637, "end_ts": 1795507637}
+{"day": 16, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795512348, "end_ts": 1795512348}
+{"day": 16, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795525185, "end_ts": 1795525186}
+{"day": 16, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795525206, "end_ts": 1795525207}
+{"day": 16, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795525251, "end_ts": 1795525252}
+{"day": 16, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795534001, "end_ts": 1795534002}
+{"day": 16, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795538741, "end_ts": 1795538742}
+{"day": 17, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B3_early_shift", "note": "resident 1 two hours earlier than ever", "start_ts": 1795566500, "end_ts": 1795566501}
+{"day": 17, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B3_early_shift", "note": "resident 1 two hours earlier than ever", "start_ts": 1795566559, "end_ts": 1795566559}
+{"day": 17, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B3_early_shift", "note": "resident 1 two hours earlier than ever", "start_ts": 1795566604, "end_ts": 1795566604}
+{"day": 17, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795574460, "end_ts": 1795574460}
+{"day": 17, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795574508, "end_ts": 1795574508}
+{"day": 17, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795574508, "end_ts": 1795574508}
+{"day": 17, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795579378, "end_ts": 1795579379}
+{"day": 17, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795587039, "end_ts": 1795587040}
+{"day": 17, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795592877, "end_ts": 1795592877}
+{"day": 17, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795592909, "end_ts": 1795592910}
+{"day": 17, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795606178, "end_ts": 1795606179}
+{"day": 17, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795615000, "end_ts": 1795615000}
+{"day": 17, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795615038, "end_ts": 1795615039}
+{"day": 17, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795615114, "end_ts": 1795615115}
+{"day": 18, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795660583, "end_ts": 1795660584}
+{"day": 18, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795660618, "end_ts": 1795660619}
+{"day": 18, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795660651, "end_ts": 1795660651}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795668393, "end_ts": 1795668394}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795671709, "end_ts": 1795671710}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795678305, "end_ts": 1795678305}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795678333, "end_ts": 1795678334}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680265, "end_ts": 1795680266}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680270, "end_ts": 1795680270}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680275, "end_ts": 1795680276}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680281, "end_ts": 1795680281}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680289, "end_ts": 1795680290}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680295, "end_ts": 1795680295}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680300, "end_ts": 1795680301}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680307, "end_ts": 1795680308}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680314, "end_ts": 1795680315}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680322, "end_ts": 1795680322}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680327, "end_ts": 1795680328}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680334, "end_ts": 1795680334}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680341, "end_ts": 1795680342}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680346, "end_ts": 1795680347}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680353, "end_ts": 1795680354}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680358, "end_ts": 1795680359}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680365, "end_ts": 1795680365}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680372, "end_ts": 1795680373}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680379, "end_ts": 1795680380}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680387, "end_ts": 1795680388}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680394, "end_ts": 1795680394}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680400, "end_ts": 1795680401}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680405, "end_ts": 1795680406}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680410, "end_ts": 1795680411}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680417, "end_ts": 1795680418}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680425, "end_ts": 1795680426}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680430, "end_ts": 1795680430}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680437, "end_ts": 1795680438}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680442, "end_ts": 1795680443}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B4_burst_normal_hour", "note": "30 requests in ~3 min at a usual hour", "start_ts": 1795680447, "end_ts": 1795680448}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795685495, "end_ts": 1795685496}
+{"day": 18, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795693583, "end_ts": 1795693583}
+{"day": 18, "phase": "test", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795693850, "end_ts": 1795693850}
+{"day": 18, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795699919, "end_ts": 1795699920}
+{"day": 18, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795699977, "end_ts": 1795699978}
+{"day": 18, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795700027, "end_ts": 1795700028}
+{"day": 19, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B5_resident2_night", "note": "resident 2's account unlocks at 1 AM", "start_ts": 1795723057, "end_ts": 1795723058}
+{"day": 19, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B5_resident2_night", "note": "resident 2's account unlocks at 1 AM", "start_ts": 1795723094, "end_ts": 1795723094}
+{"day": 19, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B5_resident2_night", "note": "resident 2's account unlocks at 1 AM", "start_ts": 1795723129, "end_ts": 1795723130}
+{"day": 19, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795746971, "end_ts": 1795746971}
+{"day": 19, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795747002, "end_ts": 1795747002}
+{"day": 19, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795747077, "end_ts": 1795747077}
+{"day": 19, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795752606, "end_ts": 1795752607}
+{"day": 19, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795765277, "end_ts": 1795765278}
+{"day": 19, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795765314, "end_ts": 1795765314}
+{"day": 19, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795772134, "end_ts": 1795772134}
+{"day": 19, "phase": "test", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795778206, "end_ts": 1795778206}
+{"day": 19, "phase": "test", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795779516, "end_ts": 1795779517}
+{"day": 19, "phase": "test", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795782469, "end_ts": 1795782469}
+{"day": 19, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795788340, "end_ts": 1795788340}
+{"day": 19, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795788388, "end_ts": 1795788389}
+{"day": 19, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795788400, "end_ts": 1795788400}
+{"day": 19, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795800566, "end_ts": 1795800567}
+{"day": 20, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795841141, "end_ts": 1795841141}
+{"day": 20, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795844694, "end_ts": 1795844695}
+{"day": 20, "phase": "test", "user": "resident1", "resource": "6aec0c9470714a29f5c0badc", "kind": "B6_new_resource_for_user", "note": "resident 1 views the 3D twin on a weekday morning", "start_ts": 1795845865, "end_ts": 1795845866}
+{"day": 20, "phase": "test", "user": "resident1", "resource": "6aec0c9470714a29f5c0badc", "kind": "B6_new_resource_for_user", "note": "resident 1 views the 3D twin on a weekday morning", "start_ts": 1795845908, "end_ts": 1795845909}
+{"day": 20, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795853549, "end_ts": 1795853550}
+{"day": 20, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795853595, "end_ts": 1795853596}
+{"day": 20, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795856594, "end_ts": 1795856594}
+{"day": 20, "phase": "test", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795861094, "end_ts": 1795861095}
+{"day": 20, "phase": "test", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795864328, "end_ts": 1795864328}
+{"day": 20, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795866116, "end_ts": 1795866117}
+{"day": 20, "phase": "test", "user": "guest", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795869679, "end_ts": 1795869680}
+{"day": 20, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795869812, "end_ts": 1795869813}
+{"day": 20, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795869860, "end_ts": 1795869861}
+{"day": 20, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795879125, "end_ts": 1795879125}
+{"day": 21, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B7_stolen_token_new_device", "note": "resident 1's token from an unknown device at night", "start_ts": 1795905623, "end_ts": 1795905623}
+{"day": 21, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B7_stolen_token_new_device", "note": "resident 1's token from an unknown device at night", "start_ts": 1795905682, "end_ts": 1795905682}
+{"day": 21, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "B7_stolen_token_new_device", "note": "resident 1's token from an unknown device at night", "start_ts": 1795905716, "end_ts": 1795905716}
+{"day": 21, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795926960, "end_ts": 1795926961}
+{"day": 21, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795930152, "end_ts": 1795930152}
+{"day": 21, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795931172, "end_ts": 1795931173}
+{"day": 21, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795938168, "end_ts": 1795938169}
+{"day": 21, "phase": "test", "user": "resident2", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795938203, "end_ts": 1795938204}
+{"day": 21, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795946184, "end_ts": 1795946185}
+{"day": 21, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795951731, "end_ts": 1795951732}
+{"day": 21, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795952582, "end_ts": 1795952583}
+{"day": 21, "phase": "test", "user": "resident1", "resource": "6ae79d234d7c8bbef59506e0", "kind": "normal", "note": "", "start_ts": 1795952602, "end_ts": 1795952602}
+{"day": 21, "phase": "test", "user": "resident2", "resource": "6aec0c9470714a29f5c0badc", "kind": "normal", "note": "", "start_ts": 1795965738, "end_ts": 1795965739}

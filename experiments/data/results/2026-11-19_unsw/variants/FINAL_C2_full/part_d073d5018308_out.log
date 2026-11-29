@@ -1,0 +1,6 @@
+lifx         out engine release=off AUC 0.500  caught 15/15  normal-day FPR 1.0000 (2.0/day)  [14s]
+lifx         out engine release=on  AUC 0.690  caught 6/15  normal-day FPR 0.0000 (0.0/day)  [38s]
+lifx         out engine release=fresh AUC 0.692  caught 6/15  normal-day FPR 0.0000 (0.0/day)  [35s]
+lifx         out s4     release=off AUC 0.724  caught 6/15  normal-day FPR 0.0000 (0.0/day)  [39s]
+lifx         out s4     release=on  AUC 0.739  caught 7/15  normal-day FPR 0.0008 (2.0/day)  [43s]
+lifx         out s4     release=fresh AUC 0.739  caught 7/15  normal-day FPR 0.0009 (2.0/day)  [47s]

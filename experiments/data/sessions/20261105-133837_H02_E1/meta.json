@@ -1,0 +1,29 @@
+{
+  "scenario": "H02",
+  "title": "Two people present at once",
+  "env": "E1",
+  "env_text": "lab, room lights ON, window closed, fan/AC as usual",
+  "start_utc": "2026-11-05T08:38:37.373+00:00",
+  "start_ms": 1793867917373,
+  "notes": "",
+  "users": {
+    "resident1": {
+      "email": "admin@certus.local",
+      "device": "sect-demo-client-1"
+    },
+    "resident2": {
+      "email": "res2@certus.local",
+      "device": "sect-demo-client-res2"
+    },
+    "guest": {
+      "email": "ash@certus.local",
+      "device": "sect-demo-client-as"
+    }
+  },
+  "windows_minus_wsl_clock_ms": 38,
+  "time_scale": 0.4,
+  "engine": "observe-only while collecting; judged offline from the recorded inputs",
+  "completed": true,
+  "end_utc": "2026-11-05T08:40:39.847+00:00",
+  "end_ms": 1793868039847
+}

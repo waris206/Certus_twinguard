@@ -1,0 +1,29 @@
+{
+  "scenario": "F02",
+  "title": "Gas: unlit lighter gas at the gas sensor",
+  "env": "E1",
+  "env_text": "lab, room lights ON, window closed, fan/AC as usual",
+  "start_utc": "2026-11-05T08:50:56.571+00:00",
+  "start_ms": 1793868656571,
+  "notes": "",
+  "users": {
+    "resident1": {
+      "email": "admin@certus.local",
+      "device": "sect-demo-client-1"
+    },
+    "resident2": {
+      "email": "res2@certus.local",
+      "device": "sect-demo-client-res2"
+    },
+    "guest": {
+      "email": "ash@certus.local",
+      "device": "sect-demo-client-as"
+    }
+  },
+  "windows_minus_wsl_clock_ms": 42,
+  "time_scale": 0.4,
+  "engine": "observe-only while collecting; judged offline from the recorded inputs",
+  "completed": true,
+  "end_utc": "2026-11-05T08:53:16.975+00:00",
+  "end_ms": 1793868796975
+}

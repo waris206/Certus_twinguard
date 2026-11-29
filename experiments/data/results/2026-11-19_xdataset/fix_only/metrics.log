@@ -1,0 +1,7 @@
+dataset                         TP        FP        TN        FN  accuracy precision    recall       FPR        F1       AUC
+Environment: lab day             9         2        18         6    0.7714    0.8182       0.6       0.1    0.6923     0.825
+                         unit: labelled lab step
+Behaviour: 3 users             195        16       410        35    0.9223    0.9242    0.8478    0.0376    0.8844    0.9306
+                         unit: request on a test day, 5 seeds
+Device: camera                 765      2537      3063       345    0.5705    0.2317    0.6892     0.453    0.3468    0.6045
+                         unit: camera event (second_sum), 8 injected attacks pooled

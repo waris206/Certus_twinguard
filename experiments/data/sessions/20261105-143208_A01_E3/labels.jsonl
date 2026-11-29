@@ -1,0 +1,8 @@
+{"utc": "2026-11-05T09:32:08.626+00:00", "t_ms": 1793871128626, "scenario": "A01", "env": "E3", "step": "setup", "label": "setup", "expect": "normal", "world": "-", "phase": "start"}
+{"utc": "2026-11-05T09:32:11.972+00:00", "t_ms": 1793871131972, "scenario": "A01", "env": "E3", "step": "setup", "label": "setup", "expect": "normal", "world": "-", "phase": "end"}
+{"utc": "2026-11-05T09:32:11.973+00:00", "t_ms": 1793871131973, "scenario": "A01", "env": "E3", "step": "check_empty", "label": "check_empty", "expect": "normal", "world": "-", "phase": "start"}
+{"utc": "2026-11-05T09:32:15.876+00:00", "t_ms": 1793871135876, "scenario": "A01", "env": "E3", "step": "check_empty", "label": "check_empty", "expect": "normal", "world": "-", "phase": "end"}
+{"utc": "2026-11-05T09:32:15.880+00:00", "t_ms": 1793871135880, "scenario": "A01", "env": "E3", "step": "unlock_while_away", "label": "unlock_while_away", "expect": "anomaly", "world": "environment", "phase": "start"}
+{"utc": "2026-11-05T09:34:15.882+00:00", "t_ms": 1793871255882, "scenario": "A01", "env": "E3", "step": "unlock_while_away", "label": "unlock_while_away", "expect": "anomaly", "world": "environment", "phase": "end"}
+{"utc": "2026-11-05T09:34:15.883+00:00", "t_ms": 1793871255883, "scenario": "A01", "env": "E3", "step": "end", "label": "end", "expect": "normal", "world": "-", "phase": "start"}
+{"utc": "2026-11-05T09:34:19.629+00:00", "t_ms": 1793871259629, "scenario": "A01", "env": "E3", "step": "end", "label": "end", "expect": "normal", "world": "-", "phase": "end"}

@@ -1,0 +1,6 @@
+chromecast   out engine release=off AUC 0.722  caught 10/24  normal-day FPR 0.0000 (0.0/day)  [478s]
+chromecast   out engine release=on  AUC 0.788  caught 17/24  normal-day FPR 0.5461 (72.2/day)  [312s]
+chromecast   out engine release=fresh AUC 0.737  caught 11/24  normal-day FPR 0.1930 (32.1/day)  [157s]
+chromecast   out s4     release=off AUC 0.722  caught 12/24  normal-day FPR 0.0000 (0.0/day)  [252s]
+chromecast   out s4     release=on  AUC 0.640  caught 15/24  normal-day FPR 0.0000 (0.0/day)  [267s]
+chromecast   out s4     release=fresh AUC 0.751  caught 18/24  normal-day FPR 0.0914 (64.2/day)  [302s]

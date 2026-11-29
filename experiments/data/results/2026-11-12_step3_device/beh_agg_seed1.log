@@ -1,0 +1,16 @@
+== engine: normal test requests flagged 7/89 (1.0/day, {'behavior': 5, 'device': 2}); after warm-up on training days 4/84
+   B1_night_unlock              CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=22)=0.0009 for (admin@certus.local,6ae79d234d7c8bbef59506e0)
+   B2_guest_night               CAUGHT  2/2 requests  {'behavior': 2}  off_hours: P(hour=21)=0.0037 for (ash@certus.local,6aec0c9470714a29f5c0badc)
+   B3_early_shift               missed  0/3 requests  {}  
+   B4_burst_normal_hour         CAUGHT  27/30 requests  {'behavior': 6, 'device': 21}  request_burst: 42 events in 600s, usual peak 8.8 for res2@certus.local
+   B5_resident2_night           CAUGHT  3/3 requests  {'device': 1, 'behavior': 2}  device_fingerprint: persisted_sev=9.9 (lo=2.3,hi=9.5)
+   B6_new_resource_for_user     CAUGHT  2/2 requests  {'behavior': 2}  off_hours(user): P(hour=06)=0.0006 for admin@certus.local, new pair 6aec0c9470714a29f5c0badc
+   B7_stolen_token_new_device   CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=22)=0.0006 for (admin@certus.local,6ae79d234d7c8bbef59506e0)
+== behaviour: normal test requests flagged 5/89 (0.71/day, {'behavior': 5}); after warm-up on training days 5/84
+   B1_night_unlock              CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=22)=0.0009 for (admin@certus.local,6ae79d234d7c8bbef59506e0)
+   B2_guest_night               CAUGHT  2/2 requests  {'behavior': 2}  off_hours: P(hour=21)=0.0037 for (ash@certus.local,6aec0c9470714a29f5c0badc)
+   B3_early_shift               missed  0/3 requests  {}  
+   B4_burst_normal_hour         CAUGHT  28/30 requests  {'behavior': 28}  request_burst: 36 events in 600s, usual peak 8.8 for res2@certus.local
+   B5_resident2_night           CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=20)=0.0010 for (res2@certus.local,6ae79d234d7c8bbef59506e0)
+   B6_new_resource_for_user     CAUGHT  2/2 requests  {'behavior': 2}  off_hours(user): P(hour=06)=0.0006 for admin@certus.local, new pair 6aec0c9470714a29f5c0badc
+   B7_stolen_token_new_device   CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=22)=0.0006 for (admin@certus.local,6ae79d234d7c8bbef59506e0)

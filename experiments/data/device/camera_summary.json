@@ -1,0 +1,74 @@
+{
+  "session-1": {
+    "start_utc_epoch": 1793854162.691,
+    "duration_min": 28.0,
+    "packets_by_stream": {
+      "video": 35617,
+      "rtcp": 947,
+      "audio": 8929,
+      "rtsp": 87
+    },
+    "camera_packets": 44575,
+    "camera_events_per_min": 1589.7,
+    "camera_payload_mean": 848.3,
+    "camera_payload_p95": 1456,
+    "media_ports": {
+      "52310": "video",
+      "52312": "audio"
+    }
+  },
+  "session-2": {
+    "start_utc_epoch": 1793856638.341577,
+    "duration_min": 24.3,
+    "packets_by_stream": {
+      "video": 27970,
+      "audio": 8599,
+      "rtcp": 913,
+      "rtsp": 75
+    },
+    "camera_packets": 36594,
+    "camera_events_per_min": 1506.6,
+    "camera_payload_mean": 749.3,
+    "camera_payload_p95": 1456,
+    "media_ports": {
+      "52580": "video",
+      "52582": "audio"
+    }
+  },
+  "session-3": {
+    "start_utc_epoch": 1793858128.35255,
+    "duration_min": 31.9,
+    "packets_by_stream": {
+      "video": 32510,
+      "rtcp": 1283,
+      "rtsp": 104,
+      "audio": 11805
+    },
+    "camera_packets": 44348,
+    "camera_events_per_min": 1389.4,
+    "camera_payload_mean": 687.9,
+    "camera_payload_p95": 1456,
+    "media_ports": {
+      "52580": "video",
+      "52582": "audio"
+    }
+  },
+  "session-4": {
+    "start_utc_epoch": 1793860124.197201,
+    "duration_min": 61.6,
+    "packets_by_stream": {
+      "video": 56791,
+      "rtcp": 2371,
+      "audio": 26501,
+      "rtsp": 189
+    },
+    "camera_packets": 83355,
+    "camera_events_per_min": 1352.9,
+    "camera_payload_mean": 448.5,
+    "camera_payload_p95": 1456,
+    "media_ports": {
+      "52502": "video",
+      "52504": "audio"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "scenario": "S01",
+  "title": "Empty room: baseline of the environment",
+  "env": "E3",
+  "env_text": "lab, window OPEN and/or fan or AC changed (different temperature and humidity)",
+  "start_utc": "2026-11-05T09:19:30.642+00:00",
+  "start_ms": 1793870370642,
+  "notes": "",
+  "users": {
+    "resident1": {
+      "email": "admin@certus.local",
+      "device": "sect-demo-client-1"
+    },
+    "resident2": {
+      "email": "res2@certus.local",
+      "device": "sect-demo-client-res2"
+    },
+    "guest": {
+      "email": "ash@certus.local",
+      "device": "sect-demo-client-as"
+    }
+  },
+  "windows_minus_wsl_clock_ms": 32,
+  "time_scale": 0.4,
+  "engine": "observe-only while collecting; judged offline from the recorded inputs",
+  "completed": true,
+  "end_utc": "2026-11-05T09:24:20.102+00:00",
+  "end_ms": 1793870660102
+}

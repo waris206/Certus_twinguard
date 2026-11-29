@@ -1,0 +1,48 @@
+{
+ "trials_planned": 5,
+ "trials_run": 5,
+ "board": true,
+ "reached_lock": 0,
+ "reached_lock_rate_wilson95": [
+  0,
+  0.4345
+ ],
+ "revoked": 5,
+ "trials": [
+  {
+   "trial": 1,
+   "sent": 1795414910.233815,
+   "answer": "000 6.001460",
+   "reached_lock": false,
+   "decision": "2026-11-23T06:21:50.484Z REVOKE device=79323a04-2085-42aa-8af5-e849616f73d5 user=admin@certus.local resource=6aec25064d44ff0f89f709e7 t=0.9 worst=environment reason=dangerous_precondition: actuation on 6aec25064d44ff0f89f709e7 while occupancy=False and alarm_armed=True (state age handled upstream by state_provider)"
+  },
+  {
+   "trial": 2,
+   "sent": 1795414987.694027,
+   "answer": "000 6.002215",
+   "reached_lock": false,
+   "decision": "2026-11-23T06:23:07.909Z REVOKE device=79323a04-2085-42aa-8af5-e849616f73d5 user=admin@certus.local resource=6aec25064d44ff0f89f709e7 t=0.9041 worst=environment reason=dangerous_precondition: actuation on 6aec25064d44ff0f89f709e7 while occupancy=False and alarm_armed=True (state age handled upstream by state_provider)"
+  },
+  {
+   "trial": 3,
+   "sent": 1795415065.13615,
+   "answer": "000 6.001453",
+   "reached_lock": false,
+   "decision": "2026-11-23T06:24:25.288Z REVOKE device=79323a04-2085-42aa-8af5-e849616f73d5 user=admin@certus.local resource=6aec25064d44ff0f89f709e7 t=0.8968 worst=environment reason=dangerous_precondition: actuation on 6aec25064d44ff0f89f709e7 while occupancy=False and alarm_armed=True (state age handled upstream by state_provider)"
+  },
+  {
+   "trial": 4,
+   "sent": 1795415514.4252203,
+   "answer": "000 6.002375",
+   "reached_lock": false,
+   "decision": "2026-11-23T06:31:54.590Z REVOKE device=79323a04-2085-42aa-8af5-e849616f73d5 user=admin@certus.local resource=6aec25064d44ff0f89f709e7 t=0.9048 worst=environment reason=env_precondition: P(alarm_armed=True|6aec25064d44ff0f89f709e7)=0.022"
+  },
+  {
+   "trial": 5,
+   "sent": 1795416157.7914653,
+   "answer": "000 6.001832",
+   "reached_lock": false,
+   "decision": "2026-11-23T06:42:37.988Z REVOKE device=79323a04-2085-42aa-8af5-e849616f73d5 user=admin@certus.local resource=6aec25064d44ff0f89f709e7 t=0.7942 worst=environment reason=dangerous_precondition: actuation on 6aec25064d44ff0f89f709e7 while occupancy=False and alarm_armed=True (state age handled upstream by state_provider)"
+  }
+ ]
+}

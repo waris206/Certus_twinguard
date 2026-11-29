@@ -1,0 +1,6 @@
+amazon_echo  out engine release=off AUC 0.498  caught 0/9  normal-day FPR 0.0000 (0.0/day)  [12s]
+amazon_echo  out engine release=on  AUC 0.533  caught 2/9  normal-day FPR 0.0348 (30.1/day)  [30s]
+amazon_echo  out engine release=fresh AUC 0.612  caught 1/9  normal-day FPR 0.0041 (24.1/day)  [31s]
+amazon_echo  out s4     release=off AUC 0.494  caught 0/9  normal-day FPR 0.0000 (0.0/day)  [35s]
+amazon_echo  out s4     release=on  AUC 0.464  caught 5/9  normal-day FPR 0.1568 (142.4/day)  [50s]
+amazon_echo  out s4     release=fresh AUC 0.465  caught 5/9  normal-day FPR 0.1544 (142.4/day)  [57s]

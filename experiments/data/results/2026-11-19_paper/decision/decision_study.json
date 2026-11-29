@@ -1,0 +1,906 @@
+{
+ "deployed": {
+  "theta_a": 0.75,
+  "theta_s": 0.4,
+  "tau_r": 0.1,
+  "tau_s": 0.25,
+  "lam": 0.7,
+  "prior": 0.85
+ },
+ "check": "recomputed decisions with the deployed settings equal the engine's, event for event",
+ "deployed_result": {
+  "household": {
+   "recall": 0.8478,
+   "fpr": 0.0376,
+   "caught": "29/35",
+   "caught_n": 29
+  },
+  "lab": {
+   "detected": "9/15",
+   "detected_n": 9,
+   "false_alarms": "2/20",
+   "false_alarms_n": 2
+  },
+  "cost": {
+   "user_days": 105,
+   "challenges_per_user_day_mean": 0.152,
+   "challenges_per_user_day_p90": 1.0,
+   "user_days_with_none": 0.876,
+   "revocations_per_user_day_mean": 0.143,
+   "user_days_with_a_revocation": 12
+  }
+ },
+ "sweep": {
+  "theta_a": [
+   {
+    "value": 0.65,
+    "household": {
+     "recall": 0.8478,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   },
+   {
+    "value": 0.7,
+    "household": {
+     "recall": 0.8478,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   },
+   {
+    "value": 0.75,
+    "household": {
+     "recall": 0.8478,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   },
+   {
+    "value": 0.8,
+    "household": {
+     "recall": 0.8565,
+     "fpr": 0.0376,
+     "caught": "30/35",
+     "caught_n": 30
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   },
+   {
+    "value": 0.85,
+    "household": {
+     "recall": 0.8739,
+     "fpr": 0.0376,
+     "caught": "30/35",
+     "caught_n": 30
+    },
+    "lab": {
+     "detected": "12/15",
+     "detected_n": 12,
+     "false_alarms": "5/20",
+     "false_alarms_n": 5
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   }
+  ],
+  "theta_s": [
+   {
+    "value": 0.3,
+    "household": {
+     "recall": 0.8478,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   },
+   {
+    "value": 0.35,
+    "household": {
+     "recall": 0.8478,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   },
+   {
+    "value": 0.4,
+    "household": {
+     "recall": 0.8478,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   },
+   {
+    "value": 0.45,
+    "household": {
+     "recall": 0.8478,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   },
+   {
+    "value": 0.5,
+    "household": {
+     "recall": 0.8478,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   }
+  ],
+  "tau_r": [
+   {
+    "value": 0.05,
+    "household": {
+     "recall": 0.8478,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   },
+   {
+    "value": 0.1,
+    "household": {
+     "recall": 0.8478,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   },
+   {
+    "value": 0.15,
+    "household": {
+     "recall": 0.8478,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.152,
+     "user_days_with_a_revocation": 13
+    }
+   },
+   {
+    "value": 0.2,
+    "household": {
+     "recall": 0.8478,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.152,
+     "user_days_with_a_revocation": 13
+    }
+   }
+  ],
+  "tau_s": [
+   {
+    "value": 0.15,
+    "household": {
+     "recall": 0.8261,
+     "fpr": 0.0376,
+     "caught": "28/35",
+     "caught_n": 28
+    },
+    "lab": {
+     "detected": "7/15",
+     "detected_n": 7,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   },
+   {
+    "value": 0.2,
+    "household": {
+     "recall": 0.8348,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   },
+   {
+    "value": 0.25,
+    "household": {
+     "recall": 0.8478,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   },
+   {
+    "value": 0.3,
+    "household": {
+     "recall": 0.8478,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   },
+   {
+    "value": 0.35,
+    "household": {
+     "recall": 0.8652,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   }
+  ],
+  "lam": [
+   {
+    "value": 0.0,
+    "household": {
+     "recall": 0.8478,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   },
+   {
+    "value": 0.3,
+    "household": {
+     "recall": 0.8478,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   },
+   {
+    "value": 0.5,
+    "household": {
+     "recall": 0.8478,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   },
+   {
+    "value": 0.7,
+    "household": {
+     "recall": 0.8478,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   },
+   {
+    "value": 0.8,
+    "household": {
+     "recall": 0.8478,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   },
+   {
+    "value": 0.9,
+    "household": {
+     "recall": 0.8435,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   }
+  ],
+  "prior": [
+   {
+    "value": 0.75,
+    "household": {
+     "recall": 0.8478,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   },
+   {
+    "value": 0.85,
+    "household": {
+     "recall": 0.8478,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   },
+   {
+    "value": 0.95,
+    "household": {
+     "recall": 0.8478,
+     "fpr": 0.0376,
+     "caught": "29/35",
+     "caught_n": 29
+    },
+    "lab": {
+     "detected": "9/15",
+     "detected_n": 9,
+     "false_alarms": "2/20",
+     "false_alarms_n": 2
+    },
+    "cost": {
+     "user_days": 105,
+     "challenges_per_user_day_mean": 0.152,
+     "challenges_per_user_day_p90": 1.0,
+     "user_days_with_none": 0.876,
+     "revocations_per_user_day_mean": 0.143,
+     "user_days_with_a_revocation": 12
+    }
+   }
+  ]
+ },
+ "fusion": {
+  "mean": {
+   "household": {
+    "recall": 0.8478,
+    "fpr": 0.0376,
+    "caught": "29/35",
+    "caught_n": 29
+   },
+   "lab": {
+    "detected": "9/15",
+    "detected_n": 9,
+    "false_alarms": "2/20",
+    "false_alarms_n": 2
+   },
+   "cost": {
+    "user_days": 105,
+    "challenges_per_user_day_mean": 0.152,
+    "challenges_per_user_day_p90": 1.0,
+    "user_days_with_none": 0.876,
+    "revocations_per_user_day_mean": 0.143,
+    "user_days_with_a_revocation": 12
+   }
+  },
+  "min": {
+   "household": {
+    "recall": 0.8783,
+    "fpr": 0.0399,
+    "caught": "30/35",
+    "caught_n": 30
+   },
+   "lab": {
+    "detected": "13/15",
+    "detected_n": 13,
+    "false_alarms": "5/20",
+    "false_alarms_n": 5
+   },
+   "cost": {
+    "user_days": 105,
+    "challenges_per_user_day_mean": 0.162,
+    "challenges_per_user_day_p90": 1.0,
+    "user_days_with_none": 0.867,
+    "revocations_per_user_day_mean": 0.152,
+    "user_days_with_a_revocation": 13
+   }
+  },
+  "max": {
+   "household": {
+    "recall": 0.8435,
+    "fpr": 0.0376,
+    "caught": "29/35",
+    "caught_n": 29
+   },
+   "lab": {
+    "detected": "9/15",
+    "detected_n": 9,
+    "false_alarms": "2/20",
+    "false_alarms_n": 2
+   },
+   "cost": {
+    "user_days": 105,
+    "challenges_per_user_day_mean": 0.152,
+    "challenges_per_user_day_p90": 1.0,
+    "user_days_with_none": 0.876,
+    "revocations_per_user_day_mean": 0.143,
+    "user_days_with_a_revocation": 12
+   }
+  },
+  "no_override": {
+   "household": {
+    "recall": 0.8217,
+    "fpr": 0.0305,
+    "caught": "28/35",
+    "caught_n": 28
+   },
+   "lab": {
+    "detected": "5/15",
+    "detected_n": 5,
+    "false_alarms": "0/20",
+    "false_alarms_n": 0
+   },
+   "cost": {
+    "user_days": 105,
+    "challenges_per_user_day_mean": 0.124,
+    "challenges_per_user_day_p90": 0.0,
+    "user_days_with_none": 0.905,
+    "revocations_per_user_day_mean": 0.0,
+    "user_days_with_a_revocation": 0
+   }
+  },
+  "override_only": {
+   "household": {
+    "recall": 0.8435,
+    "fpr": 0.0376,
+    "caught": "29/35",
+    "caught_n": 29
+   },
+   "lab": {
+    "detected": "9/15",
+    "detected_n": 9,
+    "false_alarms": "2/20",
+    "false_alarms_n": 2
+   },
+   "cost": {
+    "user_days": 105,
+    "challenges_per_user_day_mean": 0.152,
+    "challenges_per_user_day_p90": 1.0,
+    "user_days_with_none": 0.876,
+    "revocations_per_user_day_mean": 0.143,
+    "user_days_with_a_revocation": 12
+   }
+  },
+  "learned_weights": {
+   "household": {
+    "recall": 0.8739,
+    "fpr": 0.0376,
+    "caught": "30/35",
+    "caught_n": 30
+   },
+   "lab": "not fitted (15 labelled steps)",
+   "weights_per_fold": [
+    {
+     "identity": 0.03851699797669715,
+     "behavior": 0.7921079083136053,
+     "device": 0.16937509670969741
+    },
+    {
+     "identity": 0.04747430883280244,
+     "behavior": 0.7644728433040764,
+     "device": 0.18805285086312118
+    },
+    {
+     "identity": 0.05044788537618046,
+     "behavior": 0.7560731983843562,
+     "device": 0.19347891923946342
+    },
+    {
+     "identity": 0.03150044903886273,
+     "behavior": 0.8048432605715786,
+     "device": 0.16365629338955864
+    },
+    {
+     "identity": 0.048260420079448245,
+     "behavior": 0.9517395819205517,
+     "device": 1e-09
+    }
+   ]
+  }
+ },
+ "ablation": {
+  "all": {
+   "household": {
+    "recall": 0.8478,
+    "fpr": 0.0376,
+    "caught": "29/35",
+    "caught_n": 29
+   },
+   "lab": {
+    "detected": "9/15",
+    "detected_n": 9,
+    "false_alarms": "2/20",
+    "false_alarms_n": 2
+   }
+  },
+  "without_identity": {
+   "household": {
+    "recall": 0.8609,
+    "fpr": 0.0376,
+    "caught": "30/35",
+    "caught_n": 30
+   },
+   "lab": {
+    "detected": "10/15",
+    "detected_n": 10,
+    "false_alarms": "3/20",
+    "false_alarms_n": 3
+   }
+  },
+  "without_device": {
+   "household": {
+    "recall": 0.8565,
+    "fpr": 0.0352,
+    "caught": "30/35",
+    "caught_n": 30
+   },
+   "lab": {
+    "detected": "10/15",
+    "detected_n": 10,
+    "false_alarms": "3/20",
+    "false_alarms_n": 3
+   }
+  },
+  "without_behavior": {
+   "household": {
+    "recall": 0.1783,
+    "fpr": 0.0023,
+    "caught": "6/35",
+    "caught_n": 6
+   },
+   "lab": {
+    "detected": "10/15",
+    "detected_n": 10,
+    "false_alarms": "3/20",
+    "false_alarms_n": 3
+   }
+  },
+  "without_environment": {
+   "lab": {
+    "detected": "0/15",
+    "detected_n": 0,
+    "false_alarms": "0/20",
+    "false_alarms_n": 0
+   }
+  }
+ },
+ "seconds": 33
+}

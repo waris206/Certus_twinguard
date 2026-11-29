@@ -1,0 +1,16 @@
+== engine: normal test requests flagged 1/80 (0.14/day, {'behavior': 1}); after warm-up on training days 2/76
+   B1_night_unlock              CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=22)=0.0008 for (admin@certus.local,6ae79d234d7c8bbef59506e0)
+   B2_guest_night               CAUGHT  2/2 requests  {'behavior': 2}  off_hours: P(hour=21)=0.0038 for (ash@certus.local,6aec0c9470714a29f5c0badc)
+   B3_early_shift               missed  0/3 requests  {}  
+   B4_burst_normal_hour         CAUGHT  27/30 requests  {'behavior': 27}  request_burst: 42 events in 600s, usual peak 8.7 for res2@certus.local
+   B5_resident2_night           CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=20)=0.0013 for (res2@certus.local,6ae79d234d7c8bbef59506e0)
+   B6_new_resource_for_user     missed  0/2 requests  {}  
+   B7_stolen_token_new_device   CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=22)=0.0006 for (admin@certus.local,6ae79d234d7c8bbef59506e0)
+== behaviour: normal test requests flagged 1/80 (0.14/day, {'behavior': 1}); after warm-up on training days 2/76
+   B1_night_unlock              CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=22)=0.0008 for (admin@certus.local,6ae79d234d7c8bbef59506e0)
+   B2_guest_night               CAUGHT  2/2 requests  {'behavior': 2}  off_hours: P(hour=21)=0.0038 for (ash@certus.local,6aec0c9470714a29f5c0badc)
+   B3_early_shift               missed  0/3 requests  {}  
+   B4_burst_normal_hour         CAUGHT  28/30 requests  {'behavior': 28}  request_burst: 35 events in 600s, usual peak 8.7 for res2@certus.local
+   B5_resident2_night           CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=20)=0.0013 for (res2@certus.local,6ae79d234d7c8bbef59506e0)
+   B6_new_resource_for_user     CAUGHT  2/2 requests  {'behavior': 2}  off_hours(user): P(hour=05)=0.0101 for admin@certus.local, new pair 6aec0c9470714a29f5c0badc
+   B7_stolen_token_new_device   CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=22)=0.0006 for (admin@certus.local,6ae79d234d7c8bbef59506e0)

@@ -1,0 +1,6 @@
+{"utc": "2026-11-05T08:06:10.355+00:00", "t_ms": 1793865970355, "scenario": "S01", "env": "E1", "step": "setup", "label": "setup", "expect": "normal", "world": "-", "phase": "start"}
+{"utc": "2026-11-05T08:06:18.038+00:00", "t_ms": 1793865978038, "scenario": "S01", "env": "E1", "step": "setup", "label": "setup", "expect": "normal", "world": "-", "phase": "end"}
+{"utc": "2026-11-05T08:06:18.039+00:00", "t_ms": 1793865978039, "scenario": "S01", "env": "E1", "step": "leave_view", "label": "leave_view", "expect": "normal", "world": "-", "phase": "start"}
+{"utc": "2026-11-05T08:06:27.661+00:00", "t_ms": 1793865987661, "scenario": "S01", "env": "E1", "step": "leave_view", "label": "leave_view", "expect": "normal", "world": "-", "phase": "end"}
+{"utc": "2026-11-05T08:06:27.662+00:00", "t_ms": 1793865987662, "scenario": "S01", "env": "E1", "step": "empty", "label": "empty", "expect": "normal", "world": "-", "phase": "start"}
+{"utc": "2026-11-05T08:16:27.665+00:00", "t_ms": 1793866587665, "scenario": "S01", "env": "E1", "step": "empty", "label": "empty", "expect": "normal", "world": "-", "phase": "end"}

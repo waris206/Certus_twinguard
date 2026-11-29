@@ -1,0 +1,29 @@
+{
+  "scenario": "S02",
+  "title": "Arrive: door opens, walk in, light, sit",
+  "env": "E3",
+  "env_text": "lab, window OPEN and/or fan or AC changed (different temperature and humidity)",
+  "start_utc": "2026-11-05T09:29:04.638+00:00",
+  "start_ms": 1793870944638,
+  "notes": "",
+  "users": {
+    "resident1": {
+      "email": "admin@certus.local",
+      "device": "sect-demo-client-1"
+    },
+    "resident2": {
+      "email": "res2@certus.local",
+      "device": "sect-demo-client-res2"
+    },
+    "guest": {
+      "email": "ash@certus.local",
+      "device": "sect-demo-client-as"
+    }
+  },
+  "windows_minus_wsl_clock_ms": 27,
+  "time_scale": 0.4,
+  "engine": "observe-only while collecting; judged offline from the recorded inputs",
+  "completed": true,
+  "end_utc": "2026-11-05T09:30:53.142+00:00",
+  "end_ms": 1793871053142
+}

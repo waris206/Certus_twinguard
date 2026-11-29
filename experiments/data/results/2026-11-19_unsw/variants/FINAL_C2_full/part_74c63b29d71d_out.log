@@ -1,0 +1,6 @@
+ihome        out engine release=off AUC 0.476  caught 2/3  normal-day FPR 0.0000 (0.0/day)  [5s]
+ihome        out engine release=on  AUC 0.773  caught 2/3  normal-day FPR 0.0000 (0.0/day)  [5s]
+ihome        out engine release=fresh AUC 0.773  caught 2/3  normal-day FPR 0.0000 (0.0/day)  [5s]
+ihome        out s4     release=off AUC 0.958  caught 3/3  normal-day FPR 0.0041 (4.0/day)  [8s]
+ihome        out s4     release=on  AUC 0.786  caught 2/3  normal-day FPR 0.0041 (4.0/day)  [15s]
+ihome        out s4     release=fresh AUC 0.783  caught 2/3  normal-day FPR 0.0041 (4.0/day)  [14s]

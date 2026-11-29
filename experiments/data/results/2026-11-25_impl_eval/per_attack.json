@@ -1,0 +1,389 @@
+{
+ "household": {
+  "kinds": {
+   "B1_night_unlock": {
+    "instances": 5,
+    "caught": 5,
+    "requests": 15,
+    "flagged": 15
+   },
+   "B2_guest_night": {
+    "instances": 5,
+    "caught": 5,
+    "requests": 10,
+    "flagged": 9
+   },
+   "B3_early_shift": {
+    "instances": 5,
+    "caught": 0,
+    "requests": 15,
+    "flagged": 0
+   },
+   "B4_burst_normal_hour": {
+    "instances": 5,
+    "caught": 5,
+    "requests": 150,
+    "flagged": 133
+   },
+   "B5_resident2_night": {
+    "instances": 5,
+    "caught": 5,
+    "requests": 15,
+    "flagged": 15
+   },
+   "B6_new_resource_for_user": {
+    "instances": 5,
+    "caught": 4,
+    "requests": 10,
+    "flagged": 8
+   },
+   "B7_stolen_token_new_device": {
+    "instances": 5,
+    "caught": 5,
+    "requests": 15,
+    "flagged": 15
+   }
+  },
+  "normal_test": {
+   "requests": 426,
+   "flagged": 16
+  },
+  "caught_total": 29,
+  "instances_total": 35
+ },
+ "camera": {
+  "D1_flood_x20": {
+   "caught": true,
+   "first_flag_s": 2.6,
+   "share_flagged": 0.9667,
+   "seconds": 60
+  },
+  "D2_oversized_x10": {
+   "caught": true,
+   "first_flag_s": 2.6,
+   "share_flagged": 0.9667,
+   "seconds": 60
+  },
+  "D3_slow_drift_to_x2": {
+   "caught": true,
+   "first_flag_s": 45.6,
+   "share_flagged": 0.025,
+   "seconds": 600
+  },
+  "D4_hijack_beacon": {
+   "caught": true,
+   "first_flag_s": 302.6,
+   "share_flagged": 0.0,
+   "seconds": 150
+  },
+  "D5_flood_x2": {
+   "caught": true,
+   "first_flag_s": 6.6,
+   "share_flagged": 0.2167,
+   "seconds": 60
+  },
+  "D5_flood_x3": {
+   "caught": true,
+   "first_flag_s": 6.6,
+   "share_flagged": 0.2167,
+   "seconds": 60
+  },
+  "D5_flood_x5": {
+   "caught": true,
+   "first_flag_s": 2.6,
+   "share_flagged": 0.9667,
+   "seconds": 60
+  },
+  "D5_flood_x10": {
+   "caught": true,
+   "first_flag_s": 2.6,
+   "share_flagged": 0.9667,
+   "seconds": 60
+  }
+ },
+ "camera_normal": {
+  "session-3": 0.0,
+  "session-4": 0.008114687584527996
+ },
+ "unsw_check": {
+  "rows": 4,
+  "attacks": 51,
+  "caught": 42,
+  "mean_auc": 0.8
+ },
+ "unsw_by_device": {
+  "amazon_echo": {
+   "attacks": 9,
+   "caught": 9,
+   "mean_auc": 0.958,
+   "normal_day_fpr": 0.0483
+  },
+  "ihome": {
+   "attacks": 3,
+   "caught": 3,
+   "mean_auc": 0.95,
+   "normal_day_fpr": 0.0067
+  },
+  "lifx": {
+   "attacks": 15,
+   "caught": 13,
+   "mean_auc": 0.982,
+   "normal_day_fpr": 0.0
+  },
+  "chromecast": {
+   "attacks": 24,
+   "caught": 17,
+   "mean_auc": 0.608,
+   "normal_day_fpr": 0.3457
+  }
+ },
+ "unsw_by_kind": {
+  "ARP spoofing": {
+   "attacks": 12,
+   "caught": 11,
+   "mean_auc": 0.835
+  },
+  "UDP flood": {
+   "attacks": 12,
+   "caught": 12,
+   "mean_auc": 0.978
+  },
+  "Ping of death": {
+   "attacks": 3,
+   "caught": 2,
+   "mean_auc": 0.965
+  },
+  "Smurf": {
+   "attacks": 3,
+   "caught": 2,
+   "mean_auc": 0.982
+  },
+  "TCP SYN flood": {
+   "attacks": 6,
+   "caught": 2,
+   "mean_auc": 0.59
+  },
+  "TCP SYN reflection": {
+   "attacks": 6,
+   "caught": 5,
+   "mean_auc": 0.803
+  },
+  "SSDP reflection": {
+   "attacks": 9,
+   "caught": 8,
+   "mean_auc": 0.539
+  }
+ },
+ "unsw_unmatched_labels": [],
+ "unsw_by_rate": {
+  "100": {
+   "attacks": 17,
+   "caught": 17
+  },
+  "1": {
+   "attacks": 17,
+   "caught": 12
+  },
+  "10": {
+   "attacks": 17,
+   "caught": 13
+  }
+ },
+ "nbaiot_by_device": {
+  "1": {
+   "classes": [
+    "gafgyt.combo",
+    "gafgyt.junk",
+    "gafgyt.scan",
+    "gafgyt.tcp",
+    "gafgyt.udp",
+    "mirai.ack",
+    "mirai.scan",
+    "mirai.syn",
+    "mirai.udp",
+    "mirai.udpplain"
+   ],
+   "auc": 0.761,
+   "auc_first900": 0.998,
+   "recall": 0.1202,
+   "fpr": 0.0
+  },
+  "2": {
+   "classes": [
+    "gafgyt.combo",
+    "gafgyt.junk",
+    "gafgyt.scan",
+    "gafgyt.tcp",
+    "gafgyt.udp",
+    "mirai.ack",
+    "mirai.scan",
+    "mirai.syn",
+    "mirai.udp",
+    "mirai.udpplain"
+   ],
+   "auc": 0.762,
+   "auc_first900": 0.628,
+   "recall": 0.0,
+   "fpr": 0.0
+  },
+  "3": {
+   "classes": [
+    "gafgyt.combo",
+    "gafgyt.junk",
+    "gafgyt.scan",
+    "gafgyt.tcp",
+    "gafgyt.udp"
+   ],
+   "auc": 0.861,
+   "auc_first900": 0.876,
+   "recall": 0.0,
+   "fpr": 0.0
+  },
+  "4": {
+   "classes": [
+    "gafgyt.combo",
+    "gafgyt.junk",
+    "gafgyt.scan",
+    "gafgyt.tcp",
+    "gafgyt.udp",
+    "mirai.ack",
+    "mirai.scan",
+    "mirai.syn",
+    "mirai.udp",
+    "mirai.udpplain"
+   ],
+   "auc": 0.399,
+   "auc_first900": 0.606,
+   "recall": 0.0902,
+   "fpr": 0.1713
+  },
+  "5": {
+   "classes": [
+    "gafgyt.combo",
+    "gafgyt.junk",
+    "gafgyt.scan",
+    "gafgyt.tcp",
+    "gafgyt.udp",
+    "mirai.ack",
+    "mirai.scan",
+    "mirai.syn",
+    "mirai.udp",
+    "mirai.udpplain"
+   ],
+   "auc": 0.584,
+   "auc_first900": 0.676,
+   "recall": 0.0909,
+   "fpr": 0.1898
+  },
+  "6": {
+   "classes": [
+    "gafgyt.combo",
+    "gafgyt.junk",
+    "gafgyt.scan",
+    "gafgyt.tcp",
+    "gafgyt.udp",
+    "mirai.ack",
+    "mirai.scan",
+    "mirai.syn",
+    "mirai.udp",
+    "mirai.udpplain"
+   ],
+   "auc": 0.36,
+   "auc_first900": 0.45,
+   "recall": 0.0902,
+   "fpr": 0.4483
+  },
+  "7": {
+   "classes": [
+    "gafgyt.combo",
+    "gafgyt.junk",
+    "gafgyt.scan",
+    "gafgyt.tcp",
+    "gafgyt.udp"
+   ],
+   "auc": 0.873,
+   "auc_first900": 0.999,
+   "recall": 0.0,
+   "fpr": 0.0
+  },
+  "8": {
+   "classes": [
+    "gafgyt.combo",
+    "gafgyt.junk",
+    "gafgyt.scan",
+    "gafgyt.tcp",
+    "gafgyt.udp",
+    "mirai.ack",
+    "mirai.scan",
+    "mirai.syn",
+    "mirai.udp",
+    "mirai.udpplain"
+   ],
+   "auc": 0.957,
+   "auc_first900": 0.998,
+   "recall": 0.0,
+   "fpr": 0.0
+  },
+  "9": {
+   "classes": [
+    "gafgyt.combo",
+    "gafgyt.junk",
+    "gafgyt.scan",
+    "gafgyt.tcp",
+    "gafgyt.udp",
+    "mirai.ack",
+    "mirai.scan",
+    "mirai.syn",
+    "mirai.udp",
+    "mirai.udpplain"
+   ],
+   "auc": 0.962,
+   "auc_first900": 0.962,
+   "recall": 0.0,
+   "fpr": 0.0
+  }
+ },
+ "nbaiot_by_class": {
+  "gafgyt.combo": {
+   "devices": 9,
+   "mean_auc": 0.638
+  },
+  "gafgyt.junk": {
+   "devices": 9,
+   "mean_auc": 0.638
+  },
+  "gafgyt.scan": {
+   "devices": 9,
+   "mean_auc": 0.786
+  },
+  "gafgyt.tcp": {
+   "devices": 9,
+   "mean_auc": 0.77
+  },
+  "gafgyt.udp": {
+   "devices": 9,
+   "mean_auc": 0.74
+  },
+  "mirai.ack": {
+   "devices": 7,
+   "mean_auc": 0.706
+  },
+  "mirai.scan": {
+   "devices": 7,
+   "mean_auc": 0.739
+  },
+  "mirai.syn": {
+   "devices": 7,
+   "mean_auc": 0.607
+  },
+  "mirai.udp": {
+   "devices": 7,
+   "mean_auc": 0.727
+  },
+  "mirai.udpplain": {
+   "devices": 7,
+   "mean_auc": 0.702
+  }
+ },
+ "nbaiot_check_mean_auc": 0.725
+}

@@ -1,0 +1,14 @@
+detector,features,AUC,TP,FP,TN,FN,FPR,recall,instances_caught,ms_per_request
+certus_behaviour_world,engine,0.654,73,16,410,157,0.0376,0.317,18/35,0.084
+isolation_forest,engine,0.803,21,20,406,209,0.0469,0.091,10/35,7.573
+one_class_svm,engine,0.667,70,43,383,160,0.1009,0.304,27/35,0.342
+local_outlier_factor,engine,0.603,38,24,402,192,0.0563,0.165,17/35,0.795
+autoencoder,engine,0.6,58,32,394,172,0.0751,0.252,23/35,0.313
+half_space_trees,engine,0.723,35,35,391,195,0.0822,0.152,15/35,0.021
+random_forest,engine,0.918,175,5,421,55,0.0117,0.761,34/35,0.1
+isolation_forest,all,0.762,15,12,414,215,0.0282,0.065,10/35,6.451
+one_class_svm,all,0.932,203,61,365,27,0.1432,0.883,30/35,0.296
+local_outlier_factor,all,0.927,184,17,409,46,0.0399,0.8,23/35,0.726
+autoencoder,all,0.965,201,39,387,29,0.0915,0.874,30/35,0.239
+half_space_trees,all,0.736,24,19,407,206,0.0446,0.104,13/35,0.025
+random_forest,all,0.997,228,0,426,2,0.0,0.991,35/35,0.108

@@ -1,0 +1,4 @@
+amazon_echo  in  engine release=on  AUC 0.958  caught 9/9  normal-day FPR 0.0483 (38.1/day)  [45s]
+chromecast   in  engine release=on  AUC 0.608  caught 17/24  normal-day FPR 0.3457 (154.5/day)  [285s]
+ihome        in  engine release=on  AUC 0.950  caught 3/3  normal-day FPR 0.0067 (12.0/day)  [11s]
+lifx         in  engine release=on  AUC 0.982  caught 13/15  normal-day FPR 0.0000 (0.0/day)  [53s]

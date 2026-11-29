@@ -1,0 +1,33 @@
+2026-11-05T08:45:32.758+00:00 serial lost: ClearCommError failed (PermissionError(13, 'Access is denied.', None, 5))
+2026-11-05T08:46:18.155+00:00 board: Server started. AP IP: 192.168.1.1
+2026-11-05T09:15:44.774+00:00 serial lost: ClearCommError failed (PermissionError(13, 'Access is denied.', None, 5))
+2026-11-05T09:16:23.808+00:00 board: invalid header: 0xffffffff
+2026-11-05T09:16:23.853+00:00 board: invalid header: 0xffffffff
+2026-11-05T09:16:23.897+00:00 board: invalid header: 0xffffffff
+2026-11-05T09:16:23.941+00:00 board: invalid header: 0xffffffff
+2026-11-05T09:16:23.986+00:00 board: invalid header: 0xffffffff
+2026-11-05T09:16:24.030+00:00 board: invalid header: 0xffffffff
+2026-11-05T09:16:24.074+00:00 board: invalid header: 0xffffffff
+2026-11-05T09:16:24.119+00:00 board: ets Jul 29 2019 12:21:46
+2026-11-05T09:16:24.124+00:00 board: rst:0x10 (RTCWDT_RTC_RESET),boot:0x32 (SPI_FAST_FLASH_BOOT)
+2026-11-05T09:16:24.164+00:00 board: invalid header: 0xffffffff
+2026-11-05T09:16:24.208+00:00 board: invalid header: 0xffffffff
+2026-11-05T09:16:24.252+00:00 board: invalid header: 0xffffffff
+2026-11-05T09:16:24.297+00:00 board: invalid header: 0xffffffff
+2026-11-05T09:16:24.341+00:00 board: invalid header: 0xffffffff
+2026-11-05T09:16:24.386+00:00 board: invalid header: 0xffffffff
+2026-11-05T09:16:24.430+00:00 board: invalid header: 0xffffffff
+2026-11-05T09:16:24.475+00:00 board: ets Jul 29 2019 12:21:46
+2026-11-05T09:16:24.481+00:00 board: rst:0x10 (RTCWDT_RTC_RESET),boot:0x12 (SPI_FAST_FLASH_BOOT)
+2026-11-05T09:16:24.483+00:00 board: configsip: 0, SPIWP:0xee
+2026-11-05T09:16:24.489+00:00 board: clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-11-05T09:16:24.492+00:00 board: mode:DIO, clock div:1
+2026-11-05T09:16:24.494+00:00 board: load:0x3fff0030,len:4876
+2026-11-05T09:16:24.497+00:00 board: ho 0 tail 12 room 4
+2026-11-05T09:16:24.497+00:00 board: load:0x40078000,len:16532
+2026-11-05T09:16:24.500+00:00 board: load:0x40080400,len:3500
+2026-11-05T09:16:24.501+00:00 board: entry 0x400805b4
+2026-11-05T09:16:24.794+00:00 board: E (314) esp_core_f��}���͡: Core dump data check failed:
+2026-11-05T09:16:24.795+00:00 board: Calculated checksum='40380712'
+2026-11-05T09:16:24.797+00:00 board: Image checksum='ffffffff'
+2026-11-05T09:16:25.405+00:00 board: Server started. AP IP: 192.168.1.1

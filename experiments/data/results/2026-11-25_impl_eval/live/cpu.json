@@ -1,0 +1,41 @@
+{
+ "wall_s": 13.2,
+ "mib": 45.0,
+ "services": {
+  "client": {
+   "cpu_s": 4.27,
+   "cpu_ms_per_mib": 95.0,
+   "cpu_pct_of_one_core": 32.3
+  },
+  "relay": {
+   "cpu_s": 3.27,
+   "cpu_ms_per_mib": 72.7,
+   "cpu_pct_of_one_core": 24.8
+  },
+  "connector": {
+   "cpu_s": 3.23,
+   "cpu_ms_per_mib": 71.8,
+   "cpu_pct_of_one_core": 24.5
+  },
+  "cte": {
+   "cpu_s": 9.2,
+   "cpu_ms_per_mib": 204.6,
+   "cpu_pct_of_one_core": 69.7
+  },
+  "backend": {
+   "cpu_s": 0.12,
+   "cpu_ms_per_mib": 2.7,
+   "cpu_pct_of_one_core": 0.9
+  },
+  "twin3d": {
+   "cpu_s": 0.52,
+   "cpu_ms_per_mib": 11.6,
+   "cpu_pct_of_one_core": 3.9
+  },
+  "controller": {
+   "cpu_s": 0.08,
+   "cpu_ms_per_mib": 1.8,
+   "cpu_pct_of_one_core": 0.6
+  }
+ }
+}

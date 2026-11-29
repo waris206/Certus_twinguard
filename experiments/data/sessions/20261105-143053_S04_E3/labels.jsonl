@@ -1,0 +1,6 @@
+{"utc": "2026-11-05T09:30:53.232+00:00", "t_ms": 1793871053232, "scenario": "S04", "env": "E3", "step": "setup", "label": "setup", "expect": "normal", "world": "-", "phase": "start"}
+{"utc": "2026-11-05T09:31:02.537+00:00", "t_ms": 1793871062537, "scenario": "S04", "env": "E3", "step": "setup", "label": "setup", "expect": "normal", "world": "-", "phase": "end"}
+{"utc": "2026-11-05T09:31:02.537+00:00", "t_ms": 1793871062537, "scenario": "S04", "env": "E3", "step": "leave", "label": "leave", "expect": "normal", "world": "-", "phase": "start"}
+{"utc": "2026-11-05T09:31:38.539+00:00", "t_ms": 1793871098539, "scenario": "S04", "env": "E3", "step": "leave", "label": "leave", "expect": "normal", "world": "-", "phase": "end"}
+{"utc": "2026-11-05T09:31:38.540+00:00", "t_ms": 1793871098540, "scenario": "S04", "env": "E3", "step": "arm", "label": "arm", "expect": "normal", "world": "-", "phase": "start"}
+{"utc": "2026-11-05T09:32:08.541+00:00", "t_ms": 1793871128541, "scenario": "S04", "env": "E3", "step": "arm", "label": "arm", "expect": "normal", "world": "-", "phase": "end"}

@@ -1,0 +1,56 @@
+deployed: household recall 0.848 FPR 0.038 caught 29/35; lab 9/15 detected, 2/20 false; cost {'user_days': 105, 'challenges_per_user_day_mean': 0.152, 'challenges_per_user_day_p90': 1.0, 'user_days_with_none': 0.876, 'revocations_per_user_day_mean': 0.143, 'user_days_with_a_revocation': 12}
+
+theta_a:
+   0.65: household recall 0.848 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+    0.7: household recall 0.848 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+   0.75: household recall 0.848 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+    0.8: household recall 0.857 FPR 0.038 caught 30/35  lab  9/15 /  2/20  challenges/user/day 0.152
+   0.85: household recall 0.874 FPR 0.038 caught 30/35  lab 12/15 /  5/20  challenges/user/day 0.152
+
+theta_s:
+    0.3: household recall 0.848 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+   0.35: household recall 0.848 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+    0.4: household recall 0.848 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+   0.45: household recall 0.848 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+    0.5: household recall 0.848 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+
+tau_r:
+   0.05: household recall 0.848 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+    0.1: household recall 0.848 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+   0.15: household recall 0.848 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+    0.2: household recall 0.848 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+
+tau_s:
+   0.15: household recall 0.826 FPR 0.038 caught 28/35  lab  7/15 /  2/20  challenges/user/day 0.152
+    0.2: household recall 0.835 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+   0.25: household recall 0.848 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+    0.3: household recall 0.848 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+   0.35: household recall 0.865 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+
+lam:
+    0.0: household recall 0.848 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+    0.3: household recall 0.848 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+    0.5: household recall 0.848 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+    0.7: household recall 0.848 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+    0.8: household recall 0.848 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+    0.9: household recall 0.844 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+
+prior:
+   0.75: household recall 0.848 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+   0.85: household recall 0.848 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+   0.95: household recall 0.848 FPR 0.038 caught 29/35  lab  9/15 /  2/20  challenges/user/day 0.152
+
+fusion:
+  mean             household {'recall': 0.8478, 'fpr': 0.0376, 'caught': '29/35', 'caught_n': 29}  lab {'detected': '9/15', 'detected_n': 9, 'false_alarms': '2/20', 'false_alarms_n': 2}
+  min              household {'recall': 0.8783, 'fpr': 0.0399, 'caught': '30/35', 'caught_n': 30}  lab {'detected': '13/15', 'detected_n': 13, 'false_alarms': '5/20', 'false_alarms_n': 5}
+  max              household {'recall': 0.8435, 'fpr': 0.0376, 'caught': '29/35', 'caught_n': 29}  lab {'detected': '9/15', 'detected_n': 9, 'false_alarms': '2/20', 'false_alarms_n': 2}
+  no_override      household {'recall': 0.8217, 'fpr': 0.0305, 'caught': '28/35', 'caught_n': 28}  lab {'detected': '5/15', 'detected_n': 5, 'false_alarms': '0/20', 'false_alarms_n': 0}
+  override_only    household {'recall': 0.8435, 'fpr': 0.0376, 'caught': '29/35', 'caught_n': 29}  lab {'detected': '9/15', 'detected_n': 9, 'false_alarms': '2/20', 'false_alarms_n': 2}
+  learned_weights  household {'recall': 0.8739, 'fpr': 0.0376, 'caught': '30/35', 'caught_n': 30}  lab not fitted (15 labelled steps)
+
+ablation:
+  all                  {'household': {'recall': 0.8478, 'fpr': 0.0376, 'caught': '29/35', 'caught_n': 29}, 'lab': {'detected': '9/15', 'detected_n': 9, 'false_alarms': '2/20', 'false_alarms_n': 2}}
+  without_identity     {'household': {'recall': 0.8609, 'fpr': 0.0376, 'caught': '30/35', 'caught_n': 30}, 'lab': {'detected': '10/15', 'detected_n': 10, 'false_alarms': '3/20', 'false_alarms_n': 3}}
+  without_device       {'household': {'recall': 0.8565, 'fpr': 0.0352, 'caught': '30/35', 'caught_n': 30}, 'lab': {'detected': '10/15', 'detected_n': 10, 'false_alarms': '3/20', 'false_alarms_n': 3}}
+  without_behavior     {'household': {'recall': 0.1783, 'fpr': 0.0023, 'caught': '6/35', 'caught_n': 6}, 'lab': {'detected': '10/15', 'detected_n': 10, 'false_alarms': '3/20', 'false_alarms_n': 3}}
+  without_environment  {'lab': {'detected': '0/15', 'detected_n': 0, 'false_alarms': '0/20', 'false_alarms_n': 0}}

@@ -1,0 +1,415 @@
+{
+ "seeds": [
+  "seed1",
+  "seed2",
+  "seed3",
+  "seed4",
+  "seed5"
+ ],
+ "unit": "request on a test day, pooled over seeds",
+ "results": [
+  {
+   "detector": "certus_behaviour_world",
+   "features": "engine",
+   "AUC": 0.654,
+   "TP": 73,
+   "FP": 16,
+   "TN": 410,
+   "FN": 157,
+   "FPR": 0.0376,
+   "recall": 0.317,
+   "instances_caught": "18/35",
+   "per_kind_seeds_caught": {
+    "B1_night_unlock": 5,
+    "B2_guest_night": 1,
+    "B3_early_shift": 0,
+    "B4_burst_normal_hour": 2,
+    "B5_resident2_night": 5,
+    "B6_new_resource_for_user": 0,
+    "B7_stolen_token_new_device": 5
+   },
+   "per_kind_requests_flagged": {
+    "B1_night_unlock": "15/15",
+    "B2_guest_night": "2/10",
+    "B3_early_shift": "0/15",
+    "B4_burst_normal_hour": "26/150",
+    "B5_resident2_night": "15/15",
+    "B6_new_resource_for_user": "0/10",
+    "B7_stolen_token_new_device": "15/15"
+   },
+   "ms_per_request": 0.084
+  },
+  {
+   "detector": "isolation_forest",
+   "features": "engine",
+   "AUC": 0.803,
+   "TP": 21,
+   "FP": 20,
+   "TN": 406,
+   "FN": 209,
+   "FPR": 0.0469,
+   "recall": 0.091,
+   "instances_caught": "10/35",
+   "per_kind_seeds_caught": {
+    "B1_night_unlock": 0,
+    "B2_guest_night": 0,
+    "B3_early_shift": 0,
+    "B4_burst_normal_hour": 0,
+    "B5_resident2_night": 5,
+    "B6_new_resource_for_user": 5,
+    "B7_stolen_token_new_device": 0
+   },
+   "per_kind_requests_flagged": {
+    "B1_night_unlock": "0/15",
+    "B2_guest_night": "0/10",
+    "B3_early_shift": "0/15",
+    "B4_burst_normal_hour": "0/150",
+    "B5_resident2_night": "14/15",
+    "B6_new_resource_for_user": "7/10",
+    "B7_stolen_token_new_device": "0/15"
+   },
+   "ms_per_request": 7.573
+  },
+  {
+   "detector": "one_class_svm",
+   "features": "engine",
+   "AUC": 0.667,
+   "TP": 70,
+   "FP": 43,
+   "TN": 383,
+   "FN": 160,
+   "FPR": 0.1009,
+   "recall": 0.304,
+   "instances_caught": "27/35",
+   "per_kind_seeds_caught": {
+    "B1_night_unlock": 4,
+    "B2_guest_night": 5,
+    "B3_early_shift": 4,
+    "B4_burst_normal_hour": 0,
+    "B5_resident2_night": 5,
+    "B6_new_resource_for_user": 5,
+    "B7_stolen_token_new_device": 4
+   },
+   "per_kind_requests_flagged": {
+    "B1_night_unlock": "12/15",
+    "B2_guest_night": "10/10",
+    "B3_early_shift": "12/15",
+    "B4_burst_normal_hour": "0/150",
+    "B5_resident2_night": "15/15",
+    "B6_new_resource_for_user": "9/10",
+    "B7_stolen_token_new_device": "12/15"
+   },
+   "ms_per_request": 0.342
+  },
+  {
+   "detector": "local_outlier_factor",
+   "features": "engine",
+   "AUC": 0.603,
+   "TP": 38,
+   "FP": 24,
+   "TN": 402,
+   "FN": 192,
+   "FPR": 0.0563,
+   "recall": 0.165,
+   "instances_caught": "17/35",
+   "per_kind_seeds_caught": {
+    "B1_night_unlock": 0,
+    "B2_guest_night": 5,
+    "B3_early_shift": 2,
+    "B4_burst_normal_hour": 0,
+    "B5_resident2_night": 5,
+    "B6_new_resource_for_user": 5,
+    "B7_stolen_token_new_device": 0
+   },
+   "per_kind_requests_flagged": {
+    "B1_night_unlock": "0/15",
+    "B2_guest_night": "10/10",
+    "B3_early_shift": "4/15",
+    "B4_burst_normal_hour": "0/150",
+    "B5_resident2_night": "15/15",
+    "B6_new_resource_for_user": "9/10",
+    "B7_stolen_token_new_device": "0/15"
+   },
+   "ms_per_request": 0.795
+  },
+  {
+   "detector": "autoencoder",
+   "features": "engine",
+   "AUC": 0.6,
+   "TP": 58,
+   "FP": 32,
+   "TN": 394,
+   "FN": 172,
+   "FPR": 0.0751,
+   "recall": 0.252,
+   "instances_caught": "23/35",
+   "per_kind_seeds_caught": {
+    "B1_night_unlock": 3,
+    "B2_guest_night": 5,
+    "B3_early_shift": 2,
+    "B4_burst_normal_hour": 0,
+    "B5_resident2_night": 5,
+    "B6_new_resource_for_user": 5,
+    "B7_stolen_token_new_device": 3
+   },
+   "per_kind_requests_flagged": {
+    "B1_night_unlock": "9/15",
+    "B2_guest_night": "10/10",
+    "B3_early_shift": "6/15",
+    "B4_burst_normal_hour": "0/150",
+    "B5_resident2_night": "15/15",
+    "B6_new_resource_for_user": "9/10",
+    "B7_stolen_token_new_device": "9/15"
+   },
+   "ms_per_request": 0.313
+  },
+  {
+   "detector": "half_space_trees",
+   "features": "engine",
+   "AUC": 0.723,
+   "TP": 35,
+   "FP": 35,
+   "TN": 391,
+   "FN": 195,
+   "FPR": 0.0822,
+   "recall": 0.152,
+   "instances_caught": "15/35",
+   "per_kind_seeds_caught": {
+    "B1_night_unlock": 4,
+    "B2_guest_night": 0,
+    "B3_early_shift": 0,
+    "B4_burst_normal_hour": 0,
+    "B5_resident2_night": 5,
+    "B6_new_resource_for_user": 5,
+    "B7_stolen_token_new_device": 1
+   },
+   "per_kind_requests_flagged": {
+    "B1_night_unlock": "8/15",
+    "B2_guest_night": "0/10",
+    "B3_early_shift": "0/15",
+    "B4_burst_normal_hour": "0/150",
+    "B5_resident2_night": "15/15",
+    "B6_new_resource_for_user": "9/10",
+    "B7_stolen_token_new_device": "3/15"
+   },
+   "ms_per_request": 0.021
+  },
+  {
+   "detector": "random_forest",
+   "features": "engine",
+   "AUC": 0.918,
+   "TP": 175,
+   "FP": 5,
+   "TN": 421,
+   "FN": 55,
+   "FPR": 0.0117,
+   "recall": 0.761,
+   "instances_caught": "34/35",
+   "per_kind_seeds_caught": {
+    "B1_night_unlock": 5,
+    "B2_guest_night": 5,
+    "B3_early_shift": 5,
+    "B4_burst_normal_hour": 4,
+    "B5_resident2_night": 5,
+    "B6_new_resource_for_user": 5,
+    "B7_stolen_token_new_device": 5
+   },
+   "per_kind_requests_flagged": {
+    "B1_night_unlock": "15/15",
+    "B2_guest_night": "10/10",
+    "B3_early_shift": "15/15",
+    "B4_burst_normal_hour": "95/150",
+    "B5_resident2_night": "15/15",
+    "B6_new_resource_for_user": "10/10",
+    "B7_stolen_token_new_device": "15/15"
+   },
+   "ms_per_request": 0.1
+  },
+  {
+   "detector": "isolation_forest",
+   "features": "all",
+   "AUC": 0.762,
+   "TP": 15,
+   "FP": 12,
+   "TN": 414,
+   "FN": 215,
+   "FPR": 0.0282,
+   "recall": 0.065,
+   "instances_caught": "10/35",
+   "per_kind_seeds_caught": {
+    "B1_night_unlock": 0,
+    "B2_guest_night": 0,
+    "B3_early_shift": 0,
+    "B4_burst_normal_hour": 0,
+    "B5_resident2_night": 4,
+    "B6_new_resource_for_user": 4,
+    "B7_stolen_token_new_device": 2
+   },
+   "per_kind_requests_flagged": {
+    "B1_night_unlock": "0/15",
+    "B2_guest_night": "0/10",
+    "B3_early_shift": "0/15",
+    "B4_burst_normal_hour": "0/150",
+    "B5_resident2_night": "7/15",
+    "B6_new_resource_for_user": "6/10",
+    "B7_stolen_token_new_device": "2/15"
+   },
+   "ms_per_request": 6.451
+  },
+  {
+   "detector": "one_class_svm",
+   "features": "all",
+   "AUC": 0.932,
+   "TP": 203,
+   "FP": 61,
+   "TN": 365,
+   "FN": 27,
+   "FPR": 0.1432,
+   "recall": 0.883,
+   "instances_caught": "30/35",
+   "per_kind_seeds_caught": {
+    "B1_night_unlock": 4,
+    "B2_guest_night": 5,
+    "B3_early_shift": 2,
+    "B4_burst_normal_hour": 5,
+    "B5_resident2_night": 5,
+    "B6_new_resource_for_user": 5,
+    "B7_stolen_token_new_device": 4
+   },
+   "per_kind_requests_flagged": {
+    "B1_night_unlock": "9/15",
+    "B2_guest_night": "10/10",
+    "B3_early_shift": "2/15",
+    "B4_burst_normal_hour": "146/150",
+    "B5_resident2_night": "15/15",
+    "B6_new_resource_for_user": "9/10",
+    "B7_stolen_token_new_device": "12/15"
+   },
+   "ms_per_request": 0.296
+  },
+  {
+   "detector": "local_outlier_factor",
+   "features": "all",
+   "AUC": 0.927,
+   "TP": 184,
+   "FP": 17,
+   "TN": 409,
+   "FN": 46,
+   "FPR": 0.0399,
+   "recall": 0.8,
+   "instances_caught": "23/35",
+   "per_kind_seeds_caught": {
+    "B1_night_unlock": 1,
+    "B2_guest_night": 5,
+    "B3_early_shift": 0,
+    "B4_burst_normal_hour": 5,
+    "B5_resident2_night": 5,
+    "B6_new_resource_for_user": 5,
+    "B7_stolen_token_new_device": 2
+   },
+   "per_kind_requests_flagged": {
+    "B1_night_unlock": "1/15",
+    "B2_guest_night": "10/10",
+    "B3_early_shift": "0/15",
+    "B4_burst_normal_hour": "146/150",
+    "B5_resident2_night": "14/15",
+    "B6_new_resource_for_user": "9/10",
+    "B7_stolen_token_new_device": "4/15"
+   },
+   "ms_per_request": 0.726
+  },
+  {
+   "detector": "autoencoder",
+   "features": "all",
+   "AUC": 0.965,
+   "TP": 201,
+   "FP": 39,
+   "TN": 387,
+   "FN": 29,
+   "FPR": 0.0915,
+   "recall": 0.874,
+   "instances_caught": "30/35",
+   "per_kind_seeds_caught": {
+    "B1_night_unlock": 4,
+    "B2_guest_night": 5,
+    "B3_early_shift": 2,
+    "B4_burst_normal_hour": 5,
+    "B5_resident2_night": 5,
+    "B6_new_resource_for_user": 5,
+    "B7_stolen_token_new_device": 4
+   },
+   "per_kind_requests_flagged": {
+    "B1_night_unlock": "8/15",
+    "B2_guest_night": "10/10",
+    "B3_early_shift": "3/15",
+    "B4_burst_normal_hour": "144/150",
+    "B5_resident2_night": "15/15",
+    "B6_new_resource_for_user": "9/10",
+    "B7_stolen_token_new_device": "12/15"
+   },
+   "ms_per_request": 0.239
+  },
+  {
+   "detector": "half_space_trees",
+   "features": "all",
+   "AUC": 0.736,
+   "TP": 24,
+   "FP": 19,
+   "TN": 407,
+   "FN": 206,
+   "FPR": 0.0446,
+   "recall": 0.104,
+   "instances_caught": "13/35",
+   "per_kind_seeds_caught": {
+    "B1_night_unlock": 2,
+    "B2_guest_night": 0,
+    "B3_early_shift": 0,
+    "B4_burst_normal_hour": 0,
+    "B5_resident2_night": 5,
+    "B6_new_resource_for_user": 5,
+    "B7_stolen_token_new_device": 1
+   },
+   "per_kind_requests_flagged": {
+    "B1_night_unlock": "2/15",
+    "B2_guest_night": "0/10",
+    "B3_early_shift": "0/15",
+    "B4_burst_normal_hour": "0/150",
+    "B5_resident2_night": "10/15",
+    "B6_new_resource_for_user": "10/10",
+    "B7_stolen_token_new_device": "2/15"
+   },
+   "ms_per_request": 0.025
+  },
+  {
+   "detector": "random_forest",
+   "features": "all",
+   "AUC": 0.997,
+   "TP": 228,
+   "FP": 0,
+   "TN": 426,
+   "FN": 2,
+   "FPR": 0.0,
+   "recall": 0.991,
+   "instances_caught": "35/35",
+   "per_kind_seeds_caught": {
+    "B1_night_unlock": 5,
+    "B2_guest_night": 5,
+    "B3_early_shift": 5,
+    "B4_burst_normal_hour": 5,
+    "B5_resident2_night": 5,
+    "B6_new_resource_for_user": 5,
+    "B7_stolen_token_new_device": 5
+   },
+   "per_kind_requests_flagged": {
+    "B1_night_unlock": "15/15",
+    "B2_guest_night": "10/10",
+    "B3_early_shift": "15/15",
+    "B4_burst_normal_hour": "148/150",
+    "B5_resident2_night": "15/15",
+    "B6_new_resource_for_user": "10/10",
+    "B7_stolen_token_new_device": "15/15"
+   },
+   "ms_per_request": 0.108
+  }
+ ]
+}

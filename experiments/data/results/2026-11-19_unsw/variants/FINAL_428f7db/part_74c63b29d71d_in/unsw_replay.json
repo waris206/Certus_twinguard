@@ -1,0 +1,272 @@
+[
+ {
+  "device": "ihome",
+  "mac": "74:c6:3b:29:d7:1d",
+  "view": "in",
+  "config": "engine",
+  "release": "off",
+  "normal_day_packets": 3563,
+  "attack_day_packets": 13439,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.07864164432529044,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540227823,
+    "packets": 5468,
+    "auc": 0.9677207971899877,
+    "flagged": true,
+    "seconds_to_flag": 12.894663095474243,
+    "share_flagged": 0.995427944403804
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540224603,
+    "packets": 541,
+    "auc": 0.9479020580495855,
+    "flagged": true,
+    "seconds_to_flag": 33.60004210472107,
+    "share_flagged": 0.9537892791127541
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540226210,
+    "packets": 2954,
+    "auc": 0.9661622688794461,
+    "flagged": true,
+    "seconds_to_flag": 14.9600191116333,
+    "share_flagged": 0.992552471225457
+   }
+  ],
+  "infer_ms_median": 0.4788000005646609,
+  "infer_ms_p99": 6.851802000164817,
+  "capture_packets_per_s": 0.08889312462463565,
+  "engine_packets_per_s": 599.2319067813162
+ },
+ {
+  "device": "ihome",
+  "mac": "74:c6:3b:29:d7:1d",
+  "view": "in",
+  "config": "engine",
+  "release": "on",
+  "normal_day_packets": 3563,
+  "attack_day_packets": 13439,
+  "normal_day_fpr": 0.00673778775968557,
+  "normal_day_alarms_per_day": 12.044309062504066,
+  "attack_day_normal_fpr": 0.10098302055406613,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540227823,
+    "packets": 5468,
+    "auc": 0.9506953242621136,
+    "flagged": true,
+    "seconds_to_flag": 24.222702026367188,
+    "share_flagged": 0.9762253108997806
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540224603,
+    "packets": 541,
+    "auc": 0.9471632646656062,
+    "flagged": true,
+    "seconds_to_flag": 17.07202911376953,
+    "share_flagged": 0.9815157116451017
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540226210,
+    "packets": 2954,
+    "auc": 0.9522229215562061,
+    "flagged": true,
+    "seconds_to_flag": 12.37204098701477,
+    "share_flagged": 0.9969532836831415
+   }
+  ],
+  "infer_ms_median": 0.6342000015138183,
+  "infer_ms_p99": 5.376759999235289,
+  "capture_packets_per_s": 0.08889312462463565,
+  "engine_packets_per_s": 591.1644680948481
+ },
+ {
+  "device": "ihome",
+  "mac": "74:c6:3b:29:d7:1d",
+  "view": "in",
+  "config": "engine",
+  "release": "fresh",
+  "normal_day_packets": 3563,
+  "attack_day_packets": 13439,
+  "normal_day_fpr": 0.0016844469399213925,
+  "normal_day_alarms_per_day": 4.014769687501356,
+  "attack_day_normal_fpr": 0.07953529937444147,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540227823,
+    "packets": 5468,
+    "auc": 0.9621478740881221,
+    "flagged": true,
+    "seconds_to_flag": 24.638705015182495,
+    "share_flagged": 0.9754937820043892
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540224603,
+    "packets": 541,
+    "auc": 0.9586397529481532,
+    "flagged": true,
+    "seconds_to_flag": 17.07202911376953,
+    "share_flagged": 0.9815157116451017
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540226210,
+    "packets": 2954,
+    "auc": 0.9635655565861531,
+    "flagged": true,
+    "seconds_to_flag": 12.37204098701477,
+    "share_flagged": 0.9969532836831415
+   }
+  ],
+  "infer_ms_median": 0.6587999996554572,
+  "infer_ms_p99": 11.296486000137586,
+  "capture_packets_per_s": 0.08889312462463565,
+  "engine_packets_per_s": 460.2968018286289
+ },
+ {
+  "device": "ihome",
+  "mac": "74:c6:3b:29:d7:1d",
+  "view": "in",
+  "config": "s4",
+  "release": "off",
+  "normal_day_packets": 3563,
+  "attack_day_packets": 13439,
+  "normal_day_fpr": 0.003368893879842785,
+  "normal_day_alarms_per_day": 2.007384843750678,
+  "attack_day_normal_fpr": 0.11349419124218052,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540227823,
+    "packets": 5468,
+    "auc": 0.9465912404154352,
+    "flagged": true,
+    "seconds_to_flag": 0.2666299343109131,
+    "share_flagged": 0.9987198244330651
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540224603,
+    "packets": 541,
+    "auc": 0.9420462222838916,
+    "flagged": true,
+    "seconds_to_flag": 14.868025064468384,
+    "share_flagged": 0.9852125693160814
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540226210,
+    "packets": 2954,
+    "auc": 0.9458237508947139,
+    "flagged": true,
+    "seconds_to_flag": 12.37204098701477,
+    "share_flagged": 0.9969532836831415
+   }
+  ],
+  "infer_ms_median": 1.2701999985438306,
+  "infer_ms_p99": 126.40178499990748,
+  "capture_packets_per_s": 0.08889312462463565,
+  "engine_packets_per_s": 213.86161074062306
+ },
+ {
+  "device": "ihome",
+  "mac": "74:c6:3b:29:d7:1d",
+  "view": "in",
+  "config": "s4",
+  "release": "on",
+  "normal_day_packets": 3563,
+  "attack_day_packets": 13439,
+  "normal_day_fpr": 0.003368893879842785,
+  "normal_day_alarms_per_day": 2.007384843750678,
+  "attack_day_normal_fpr": 0.06411974977658624,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540227823,
+    "packets": 5468,
+    "auc": 0.9402901796658502,
+    "flagged": true,
+    "seconds_to_flag": 45.62279391288757,
+    "share_flagged": 0.9400146305779078
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540224603,
+    "packets": 541,
+    "auc": 0.9673943926036417,
+    "flagged": true,
+    "seconds_to_flag": 14.868025064468384,
+    "share_flagged": 0.9852125693160814
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540226210,
+    "packets": 2954,
+    "auc": 0.9710065811008596,
+    "flagged": true,
+    "seconds_to_flag": 12.37204098701477,
+    "share_flagged": 0.9969532836831415
+   }
+  ],
+  "infer_ms_median": 0.9968499998649349,
+  "infer_ms_p99": 42.37577699896683,
+  "capture_packets_per_s": 0.08889312462463565,
+  "engine_packets_per_s": 402.27833774562384
+ },
+ {
+  "device": "ihome",
+  "mac": "74:c6:3b:29:d7:1d",
+  "view": "in",
+  "config": "s4",
+  "release": "fresh",
+  "normal_day_packets": 3563,
+  "attack_day_packets": 13439,
+  "normal_day_fpr": 0.003368893879842785,
+  "normal_day_alarms_per_day": 2.007384843750678,
+  "attack_day_normal_fpr": 0.05630026809651475,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540227823,
+    "packets": 5468,
+    "auc": 0.9448900598363179,
+    "flagged": true,
+    "seconds_to_flag": 54.290842056274414,
+    "share_flagged": 0.9252011704462326
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540224603,
+    "packets": 541,
+    "auc": 0.9712085321757115,
+    "flagged": true,
+    "seconds_to_flag": 14.868025064468384,
+    "share_flagged": 0.9852125693160814
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540226210,
+    "packets": 2954,
+    "auc": 0.9748068839876014,
+    "flagged": true,
+    "seconds_to_flag": 12.37204098701477,
+    "share_flagged": 0.9969532836831415
+   }
+  ],
+  "infer_ms_median": 1.01859999995213,
+  "infer_ms_p99": 53.79616699879991,
+  "capture_packets_per_s": 0.08889312462463565,
+  "engine_packets_per_s": 412.50949078683163
+ }
+]

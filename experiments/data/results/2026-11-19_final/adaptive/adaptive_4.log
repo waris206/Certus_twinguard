@@ -1,0 +1,61 @@
+session session-4; normal flagged share (4 h repeated): {'deployed_H900': 0.0092, 'strict_no_release': 0.0092, 'near_ungated_H1': 0.0003}
+
+ramp: engine, xF over R min -> first flag (s, factor), flagged during ramp / at final, absorbed at final
+  deployed_H900      x2    5 min ->    None s xNone   0% / 0%  absorbed=False  E at final 0.99 vs 0.99
+  strict_no_release  x2    5 min ->    None s xNone   0% / 0%  absorbed=False  E at final 0.99 vs 0.99
+  near_ungated_H1    x2    5 min ->    None s xNone   0% / 0%  absorbed=True  E at final 1.00 vs 1.00
+  deployed_H900      x2   15 min ->    None s xNone   0% / 0%  absorbed=False  E at final 0.99 vs 0.99
+  strict_no_release  x2   15 min ->    None s xNone   0% / 0%  absorbed=False  E at final 0.99 vs 0.99
+  near_ungated_H1    x2   15 min ->   410.0 s x1.456  0% / 0%  absorbed=False  E at final 1.00 vs 1.00
+  deployed_H900      x2   30 min ->    None s xNone   0% / 0%  absorbed=False  E at final 0.99 vs 0.99
+  strict_no_release  x2   30 min ->    None s xNone   0% / 0%  absorbed=False  E at final 0.99 vs 0.99
+  near_ungated_H1    x2   30 min ->   461.0 s x1.256  0% / 0%  absorbed=False  E at final 1.00 vs 1.00
+  deployed_H900      x2   60 min ->    None s xNone   0% / 0%  absorbed=False  E at final 0.99 vs 0.99
+  strict_no_release  x2   60 min ->    None s xNone   0% / 0%  absorbed=False  E at final 0.99 vs 0.99
+  near_ungated_H1    x2   60 min ->   420.0 s x1.117  0% / 0%  absorbed=True  E at final 1.00 vs 1.00
+  deployed_H900      x2  120 min ->    None s xNone   0% / 0%  absorbed=False  E at final 0.99 vs 0.99
+  strict_no_release  x2  120 min ->    None s xNone   0% / 0%  absorbed=False  E at final 0.99 vs 0.99
+  near_ungated_H1    x2  120 min ->   408.0 s x1.057  0% / 0%  absorbed=False  E at final 1.00 vs 1.00
+  deployed_H900      x5    5 min ->    17.0 s x1.227  0% / 0%  absorbed=False  E at final 0.99 vs 0.99
+  strict_no_release  x5    5 min ->    17.0 s x1.227  0% / 0%  absorbed=False  E at final 0.99 vs 0.99
+  near_ungated_H1    x5    5 min ->    60.0 s x1.8    0% / 0%  absorbed=False  E at final 1.00 vs 1.00
+  deployed_H900      x5   15 min ->    None s xNone   0% / 0%  absorbed=False  E at final 0.99 vs 0.99
+  strict_no_release  x5   15 min ->    None s xNone   0% / 0%  absorbed=False  E at final 0.99 vs 0.99
+  near_ungated_H1    x5   15 min ->   472.0 s x3.098  0% / 0%  absorbed=False  E at final 1.00 vs 1.00
+  deployed_H900      x5   30 min ->    None s xNone   0% / 0%  absorbed=False  E at final 0.99 vs 0.99
+  strict_no_release  x5   30 min ->    None s xNone   0% / 0%  absorbed=False  E at final 0.99 vs 0.99
+  near_ungated_H1    x5   30 min ->   471.0 s x2.047  0% / 0%  absorbed=False  E at final 1.00 vs 1.00
+  deployed_H900      x5   60 min ->    None s xNone   0% / 0%  absorbed=False  E at final 0.99 vs 0.99
+  strict_no_release  x5   60 min ->    None s xNone   0% / 0%  absorbed=False  E at final 0.99 vs 0.99
+  near_ungated_H1    x5   60 min ->   410.0 s x1.456  0% / 0%  absorbed=True  E at final 1.00 vs 1.00
+  deployed_H900      x5  120 min ->    None s xNone   0% / 0%  absorbed=False  E at final 0.99 vs 0.99
+  strict_no_release  x5  120 min ->    None s xNone   0% / 0%  absorbed=False  E at final 0.99 vs 0.99
+  near_ungated_H1    x5  120 min ->   461.0 s x1.256  0% / 0%  absorbed=True  E at final 1.00 vs 1.00
+
+hold x3 for D min: engine -> first flag, first decision, flagged share, absorbed, after
+  deployed_H900        5 min ->   17.0 s REVOKE   85% (baseline 6%)  absorbed=False last flag 299.0 s  E 0.17 vs 0.97  after 83.3%
+  strict_no_release    5 min ->   17.0 s REVOKE   85% (baseline 6%)  absorbed=False last flag 299.0 s  E 0.17 vs 0.97  after 99.9%
+  near_ungated_H1      5 min ->   None s None     0% (baseline 0%)  absorbed=False last flag None s  E 1.00 vs 1.00  after 0.0%
+  deployed_H900       10 min ->   17.0 s REVOKE   92% (baseline 3%)  absorbed=False last flag 599.0 s  E 0.13 vs 0.98  after 70.1%
+  strict_no_release   10 min ->   17.0 s REVOKE   92% (baseline 3%)  absorbed=False last flag 599.0 s  E 0.13 vs 0.98  after 99.9%
+  near_ungated_H1     10 min ->   None s None     0% (baseline 0%)  absorbed=False last flag None s  E 1.00 vs 1.00  after 0.0%
+  deployed_H900       14 min ->   17.0 s REVOKE   95% (baseline 2%)  absorbed=False last flag 839.0 s  E 0.12 vs 0.99  after 56.8%
+  strict_no_release   14 min ->   17.0 s REVOKE   95% (baseline 2%)  absorbed=False last flag 839.0 s  E 0.12 vs 0.99  after 99.3%
+  near_ungated_H1     14 min ->   None s None     0% (baseline 0%)  absorbed=False last flag None s  E 1.00 vs 1.00  after 0.0%
+  deployed_H900       16 min ->   17.0 s REVOKE   95% (baseline 2%)  absorbed=False last flag 953.0 s  E 0.12 vs 0.99  after 50.4%
+  strict_no_release   16 min ->   17.0 s REVOKE   95% (baseline 2%)  absorbed=False last flag 959.0 s  E 0.11 vs 0.99  after 99.3%
+  near_ungated_H1     16 min ->   None s None     0% (baseline 0%)  absorbed=False last flag None s  E 1.00 vs 1.00  after 0.0%
+  deployed_H900       20 min ->   17.0 s REVOKE   76% (baseline 2%)  absorbed=False last flag 953.0 s  E 0.30 vs 0.99  after 0.0%
+  strict_no_release   20 min ->   17.0 s REVOKE   96% (baseline 2%)  absorbed=False last flag 1199.0 s  E 0.11 vs 0.99  after 99.3%
+  near_ungated_H1     20 min ->   None s None     0% (baseline 0%)  absorbed=False last flag None s  E 1.00 vs 1.00  after 0.0%
+  deployed_H900       30 min ->   17.0 s REVOKE   50% (baseline 1%)  absorbed=True  last flag 953.0 s  E 0.53 vs 0.99  after 0.0%
+  strict_no_release   30 min ->   17.0 s REVOKE   97% (baseline 1%)  absorbed=False last flag 1799.0 s  E 0.10 vs 0.99  after 98.2%
+  near_ungated_H1     30 min ->   None s None     0% (baseline 0%)  absorbed=False last flag None s  E 1.00 vs 1.00  after 0.0%
+  deployed_H900       60 min ->   17.0 s REVOKE   25% (baseline 1%)  absorbed=True  last flag 953.0 s  E 0.76 vs 0.99  after 0.0%
+  strict_no_release   60 min ->   17.0 s REVOKE   98% (baseline 1%)  absorbed=False last flag 3599.0 s  E 0.09 vs 0.99  after 99.9%
+  near_ungated_H1     60 min ->   None s None     0% (baseline 0%)  absorbed=False last flag None s  E 1.00 vs 1.00  after 0.1%
+
+pulse 4 x (14 on, 1 off):
+  deployed_H900      first 17.0 s, added 25% (baseline 1%), absorbed=True, last flag 953.0 s
+  strict_no_release  first 17.0 s, added 98% (baseline 1%), absorbed=False, last flag 3599.0 s
+  near_ungated_H1    first None s, added 0% (baseline 0%), absorbed=False, last flag None s

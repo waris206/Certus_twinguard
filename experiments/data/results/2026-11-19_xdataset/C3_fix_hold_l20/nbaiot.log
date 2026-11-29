@@ -1,0 +1,7 @@
+  certus_engine                    engine     73.3 s  ok
+  certus_engine_flow               s4         96.2 s  ok
+tier              model   features attack_labels online  devices   AUC  AUC_worst_device  AUC_first900 episodes_flagged_900  median_rows_to_flag    FPR     DR  DR_at_1pct_FPR  infer_ms_median  infer_ms_p99  model_MB  peak_RSS_MB  fit_s status
+   C      certus_engine engine (1)            no    yes        9 0.747             0.303         0.827                21/80                  2.0 0.0428 0.0490           0.375            0.142         0.602     0.004        179.4   1.48     ok
+   C certus_engine_flow     s4 (4)            no    yes        9 0.679             0.362         0.971                58/80                  2.0 0.0459 0.2354           0.207            0.225         0.778     0.004        181.4   1.82     ok
+
+Wrote experiments/data/results/2026-11-19_xdataset/C3_fix_hold_l20/nbaiot/model_comparison.csv and model_comparison_detail.json

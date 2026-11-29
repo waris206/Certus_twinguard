@@ -1,0 +1,2 @@
+{"utc": "2026-11-05T09:41:14.618+00:00", "t_ms": 1793871674618, "user": "resident1", "email": "admin@certus.local", "device": "sect-demo-client-1", "action": "unlock", "target": "http://172.28.0.10:8000/api/command", "http": "200", "seconds": 0.219333, "step": "gas_1"}
+{"utc": "2026-11-05T09:41:17.618+00:00", "t_ms": 1793871677618, "user": "resident1", "email": "admin@certus.local", "device": "sect-demo-client-1", "action": "lock", "target": "http://172.28.0.10:8000/api/command", "http": "200", "seconds": 0.250834, "step": "gas_1"}

@@ -1,0 +1,2 @@
+{"utc": "2026-11-05T08:02:34.604+00:00", "t_ms": 1793865754604, "scenario": "T00", "env": "E1", "step": "smoke", "label": "smoke", "expect": "normal", "world": "test", "phase": "start"}
+{"utc": "2026-11-05T08:03:04.607+00:00", "t_ms": 1793865784607, "scenario": "T00", "env": "E1", "step": "smoke", "label": "smoke", "expect": "normal", "world": "test", "phase": "end"}

@@ -1,0 +1,6374 @@
+[
+ {
+  "device": "amazon_echo",
+  "mac": "44:65:0d:56:cc:d3",
+  "view": "in",
+  "config": "engine",
+  "release": "off",
+  "normal_day_packets": 16249,
+  "attack_day_packets": 49065,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.014728855166257531,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540218159,
+    "packets": 5470,
+    "auc": 0.9876228169557674,
+    "flagged": true,
+    "seconds_to_flag": 27.02324604988098,
+    "share_flagged": 0.9720292504570384
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540214943,
+    "packets": 539,
+    "auc": 0.4890649408614149,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540216550,
+    "packets": 2950,
+    "auc": 0.9784229174783171,
+    "flagged": true,
+    "seconds_to_flag": 40.98422598838806,
+    "share_flagged": 0.9474576271186441
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540240592,
+    "packets": 967,
+    "auc": 0.7659247871110171,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540249401,
+    "packets": 3934,
+    "auc": 0.9845269488969243,
+    "flagged": true,
+    "seconds_to_flag": 20.337323904037476,
+    "share_flagged": 0.9616166751398069
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540251009,
+    "packets": 6212,
+    "auc": 0.9871840248653793,
+    "flagged": true,
+    "seconds_to_flag": 15.773376941680908,
+    "share_flagged": 0.9750482936252415
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540305374,
+    "packets": 721,
+    "auc": 0.5223862441543135,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540305984,
+    "packets": 3571,
+    "auc": 0.9941145448054078,
+    "flagged": true,
+    "seconds_to_flag": 22.58965301513672,
+    "share_flagged": 0.9644357322878745
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540306594,
+    "packets": 6777,
+    "auc": 0.9952577549654095,
+    "flagged": true,
+    "seconds_to_flag": 0.5842990875244141,
+    "share_flagged": 1.0
+   }
+  ],
+  "infer_ms_median": 0.222899999926085,
+  "infer_ms_p99": 0.3657000000737298,
+  "capture_packets_per_s": 0.34120273239354254,
+  "engine_packets_per_s": 4873.332853856647
+ },
+ {
+  "device": "amazon_echo",
+  "mac": "44:65:0d:56:cc:d3",
+  "view": "in",
+  "config": "engine",
+  "release": "on",
+  "normal_day_packets": 16249,
+  "attack_day_packets": 49065,
+  "normal_day_fpr": 0.023944007858546168,
+  "normal_day_alarms_per_day": 38.10477966522966,
+  "attack_day_normal_fpr": 0.051327828609685336,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540218159,
+    "packets": 5470,
+    "auc": 0.9780095075408785,
+    "flagged": true,
+    "seconds_to_flag": 18.3554949760437,
+    "share_flagged": 0.986654478976234
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540214943,
+    "packets": 539,
+    "auc": 0.8974844933814552,
+    "flagged": true,
+    "seconds_to_flag": 73.74842596054077,
+    "share_flagged": 0.8849721706864564
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540216550,
+    "packets": 2950,
+    "auc": 0.9778101513357718,
+    "flagged": true,
+    "seconds_to_flag": 25.396195888519287,
+    "share_flagged": 0.9738983050847457
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540240592,
+    "packets": 967,
+    "auc": 0.9707301447661238,
+    "flagged": true,
+    "seconds_to_flag": 41.87809205055237,
+    "share_flagged": 0.9410548086866598
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540249401,
+    "packets": 3934,
+    "auc": 0.9809664360406879,
+    "flagged": true,
+    "seconds_to_flag": 7.015732049942017,
+    "share_flagged": 0.9883070665988816
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540251009,
+    "packets": 6212,
+    "auc": 0.9757388389383349,
+    "flagged": true,
+    "seconds_to_flag": 9.909380912780762,
+    "share_flagged": 0.9845460399227302
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540305374,
+    "packets": 721,
+    "auc": 0.9408000910610094,
+    "flagged": true,
+    "seconds_to_flag": 52.20114707946777,
+    "share_flagged": 0.9195561719833565
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540305984,
+    "packets": 3571,
+    "auc": 0.9827047534032582,
+    "flagged": true,
+    "seconds_to_flag": 0.40554094314575195,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540306594,
+    "packets": 6777,
+    "auc": 0.9827047534032582,
+    "flagged": true,
+    "seconds_to_flag": 0.5842990875244141,
+    "share_flagged": 1.0
+   }
+  ],
+  "infer_ms_median": 0.563800000008996,
+  "infer_ms_p99": 1.3334219999842405,
+  "capture_packets_per_s": 0.34120273239354254,
+  "engine_packets_per_s": 1700.905876262389
+ },
+ {
+  "device": "amazon_echo",
+  "mac": "44:65:0d:56:cc:d3",
+  "view": "in",
+  "config": "engine",
+  "release": "fresh",
+  "normal_day_packets": 16249,
+  "attack_day_packets": 49065,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.07654541397009595,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540218159,
+    "packets": 5470,
+    "auc": 0.005301318955068057,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540214943,
+    "packets": 539,
+    "auc": 0.8948617932900778,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540216550,
+    "packets": 2950,
+    "auc": 0.004994288502490742,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540240592,
+    "packets": 967,
+    "auc": 0.0859212354034396,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540249401,
+    "packets": 3934,
+    "auc": 0.024716543113118293,
+    "flagged": true,
+    "seconds_to_flag": 338.1614189147949,
+    "share_flagged": 0.0012709710218607015
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540251009,
+    "packets": 6212,
+    "auc": 0.019380646201253543,
+    "flagged": true,
+    "seconds_to_flag": 149.9054470062256,
+    "share_flagged": 0.0009658725048293626
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540305374,
+    "packets": 721,
+    "auc": 0.07672888240408493,
+    "flagged": true,
+    "seconds_to_flag": 198.6637361049652,
+    "share_flagged": 0.018030513176144243
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540305984,
+    "packets": 3571,
+    "auc": 0.01804215390024442,
+    "flagged": true,
+    "seconds_to_flag": 488.70984411239624,
+    "share_flagged": 0.0016802016241949033
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540306594,
+    "packets": 6777,
+    "auc": 0.013853896982840704,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   }
+  ],
+  "infer_ms_median": 0.5314999999654901,
+  "infer_ms_p99": 1.1621349999609278,
+  "capture_packets_per_s": 0.34120273239354254,
+  "engine_packets_per_s": 1805.7012386047254
+ },
+ {
+  "device": "amazon_echo",
+  "mac": "44:65:0d:56:cc:d3",
+  "view": "in",
+  "config": "s4",
+  "release": "off",
+  "normal_day_packets": 16249,
+  "attack_day_packets": 49065,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.006192814103994644,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540218159,
+    "packets": 5470,
+    "auc": 0.9908223661798526,
+    "flagged": true,
+    "seconds_to_flag": 34.11522603034973,
+    "share_flagged": 0.959963436928702
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540214943,
+    "packets": 539,
+    "auc": 0.48730752064271365,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540216550,
+    "packets": 2950,
+    "auc": 0.9814331887177121,
+    "flagged": true,
+    "seconds_to_flag": 53.94428205490112,
+    "share_flagged": 0.9254237288135593
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540240592,
+    "packets": 967,
+    "auc": 0.7646316966938657,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540249401,
+    "packets": 3934,
+    "auc": 0.9876429338946443,
+    "flagged": true,
+    "seconds_to_flag": 29.527754068374634,
+    "share_flagged": 0.9440772750381291
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540251009,
+    "packets": 6212,
+    "auc": 0.9904030969351456,
+    "flagged": true,
+    "seconds_to_flag": 22.241368055343628,
+    "share_flagged": 0.9647456535737282
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540305374,
+    "packets": 721,
+    "auc": 0.5207155284401608,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540305984,
+    "packets": 3571,
+    "auc": 0.9972354415178784,
+    "flagged": true,
+    "seconds_to_flag": 35.85341000556946,
+    "share_flagged": 0.9425931111733408
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540306594,
+    "packets": 6777,
+    "auc": 0.9986610131667039,
+    "flagged": true,
+    "seconds_to_flag": 0.5842990875244141,
+    "share_flagged": 1.0
+   }
+  ],
+  "infer_ms_median": 0.6551999999828695,
+  "infer_ms_p99": 1.0694870000747871,
+  "capture_packets_per_s": 0.34120273239354254,
+  "engine_packets_per_s": 1505.5886513000999
+ },
+ {
+  "device": "amazon_echo",
+  "mac": "44:65:0d:56:cc:d3",
+  "view": "in",
+  "config": "s4",
+  "release": "on",
+  "normal_day_packets": 16249,
+  "attack_day_packets": 49065,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.09573755858067395,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540218159,
+    "packets": 5470,
+    "auc": 0.9521447554105145,
+    "flagged": true,
+    "seconds_to_flag": 43.24348306655884,
+    "share_flagged": 0.9444241316270566
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540214943,
+    "packets": 539,
+    "auc": 0.6752956929256863,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540216550,
+    "packets": 2950,
+    "auc": 0.9530356798384138,
+    "flagged": true,
+    "seconds_to_flag": 53.94428205490112,
+    "share_flagged": 0.9254237288135593
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540240592,
+    "packets": 967,
+    "auc": 0.927442352832031,
+    "flagged": true,
+    "seconds_to_flag": 55.92723798751831,
+    "share_flagged": 0.8996897621509824
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540249401,
+    "packets": 3934,
+    "auc": 0.9676136672412368,
+    "flagged": true,
+    "seconds_to_flag": 6.949182987213135,
+    "share_flagged": 0.9885612608032537
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540251009,
+    "packets": 6212,
+    "auc": 0.9640933725971559,
+    "flagged": true,
+    "seconds_to_flag": 10.581407070159912,
+    "share_flagged": 0.9835801674179009
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540305374,
+    "packets": 721,
+    "auc": 0.8987731680162288,
+    "flagged": true,
+    "seconds_to_flag": 198.57936692237854,
+    "share_flagged": 0.33703190013869627
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540305984,
+    "packets": 3571,
+    "auc": 0.8449780822616366,
+    "flagged": true,
+    "seconds_to_flag": 0.40554094314575195,
+    "share_flagged": 0.8073368804256511
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540306594,
+    "packets": 6777,
+    "auc": 0.7309387673503627,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   }
+  ],
+  "infer_ms_median": 0.6928000000243628,
+  "infer_ms_p99": 1.6052960000229197,
+  "capture_packets_per_s": 0.34120273239354254,
+  "engine_packets_per_s": 1583.3605921659444
+ },
+ {
+  "device": "amazon_echo",
+  "mac": "44:65:0d:56:cc:d3",
+  "view": "in",
+  "config": "s4",
+  "release": "fresh",
+  "normal_day_packets": 16249,
+  "attack_day_packets": 49065,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.05607007364427583,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540218159,
+    "packets": 5470,
+    "auc": 0.9651388025900134,
+    "flagged": true,
+    "seconds_to_flag": 43.24348306655884,
+    "share_flagged": 0.9444241316270566
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540214943,
+    "packets": 539,
+    "auc": 0.6776389198839545,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540216550,
+    "packets": 2950,
+    "auc": 0.9659887131731341,
+    "flagged": true,
+    "seconds_to_flag": 53.94428205490112,
+    "share_flagged": 0.9254237288135593
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540240592,
+    "packets": 967,
+    "auc": 0.8899322302346551,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540249401,
+    "packets": 3934,
+    "auc": 0.9778454236023602,
+    "flagged": true,
+    "seconds_to_flag": 9.287745952606201,
+    "share_flagged": 0.9834773767158109
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540251009,
+    "packets": 6212,
+    "auc": 0.9714195852402783,
+    "flagged": true,
+    "seconds_to_flag": 20.87335991859436,
+    "share_flagged": 0.9669993560849968
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540305374,
+    "packets": 721,
+    "auc": 0.9331348479835186,
+    "flagged": true,
+    "seconds_to_flag": 198.57936692237854,
+    "share_flagged": 0.3564493758668516
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540305984,
+    "packets": 3571,
+    "auc": 0.8630413199238004,
+    "flagged": true,
+    "seconds_to_flag": 0.40554094314575195,
+    "share_flagged": 0.8073368804256511
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540306594,
+    "packets": 6777,
+    "auc": 0.9686553816967001,
+    "flagged": true,
+    "seconds_to_flag": 0.8308849334716797,
+    "share_flagged": 0.9545521617234765
+   }
+  ],
+  "infer_ms_median": 0.7320000000845539,
+  "infer_ms_p99": 1.4029869999865243,
+  "capture_packets_per_s": 0.34120273239354254,
+  "engine_packets_per_s": 1514.0629883537174
+ },
+ {
+  "device": "amazon_echo",
+  "mac": "44:65:0d:56:cc:d3",
+  "view": "out",
+  "config": "engine",
+  "release": "off",
+  "normal_day_packets": 27838,
+  "attack_day_packets": 25420,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.0,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540218159,
+    "packets": 334,
+    "auc": 0.49848575328442246,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540214943,
+    "packets": 371,
+    "auc": 0.49848575328442246,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540216550,
+    "packets": 344,
+    "auc": 0.49848575328442246,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540240592,
+    "packets": 132,
+    "auc": 0.49848575328442246,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540249401,
+    "packets": 168,
+    "auc": 0.49848575328442246,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540251009,
+    "packets": 156,
+    "auc": 0.49848575328442246,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540305374,
+    "packets": 183,
+    "auc": 0.49848575328442246,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540305984,
+    "packets": 152,
+    "auc": 0.49848575328442246,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540306594,
+    "packets": 136,
+    "auc": 0.49848575328442246,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   }
+  ],
+  "infer_ms_median": 0.21729999991748628,
+  "infer_ms_p99": 0.3980579999824842,
+  "capture_packets_per_s": 0.2782100723628564,
+  "engine_packets_per_s": 4921.784082696578
+ },
+ {
+  "device": "amazon_echo",
+  "mac": "44:65:0d:56:cc:d3",
+  "view": "out",
+  "config": "engine",
+  "release": "on",
+  "normal_day_packets": 27838,
+  "attack_day_packets": 25420,
+  "normal_day_fpr": 0.03481624758220503,
+  "normal_day_alarms_per_day": 30.081671312013267,
+  "attack_day_normal_fpr": 0.018128305749872037,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540218159,
+    "packets": 334,
+    "auc": 0.14567597444592134,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540214943,
+    "packets": 371,
+    "auc": 0.9449326053574475,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540216550,
+    "packets": 344,
+    "auc": 0.14647224658066924,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540240592,
+    "packets": 132,
+    "auc": 0.23829027779932063,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540249401,
+    "packets": 168,
+    "auc": 0.8994625490530627,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540251009,
+    "packets": 156,
+    "auc": 0.6627864436365546,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540305374,
+    "packets": 183,
+    "auc": 0.47615256632943703,
+    "flagged": true,
+    "seconds_to_flag": 561.7930130958557,
+    "share_flagged": 0.07650273224043716
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540305984,
+    "packets": 152,
+    "auc": 0.3665700572023815,
+    "flagged": true,
+    "seconds_to_flag": 0.35756397247314453,
+    "share_flagged": 0.03289473684210526
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540306594,
+    "packets": 136,
+    "auc": 0.9203634192117386,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   }
+  ],
+  "infer_ms_median": 0.5443000000013853,
+  "infer_ms_p99": 1.5803320000395622,
+  "capture_packets_per_s": 0.2782100723628564,
+  "engine_packets_per_s": 1782.5290763375638
+ },
+ {
+  "device": "amazon_echo",
+  "mac": "44:65:0d:56:cc:d3",
+  "view": "out",
+  "config": "engine",
+  "release": "fresh",
+  "normal_day_packets": 27838,
+  "attack_day_packets": 25420,
+  "normal_day_fpr": 0.004083387062110466,
+  "normal_day_alarms_per_day": 24.065337049610616,
+  "attack_day_normal_fpr": 0.00981061252346016,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540218159,
+    "packets": 334,
+    "auc": 0.9621011772735029,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540214943,
+    "packets": 371,
+    "auc": 0.779949789163234,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540216550,
+    "packets": 344,
+    "auc": 0.15934619558532356,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540240592,
+    "packets": 132,
+    "auc": 0.5039882272649718,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540249401,
+    "packets": 168,
+    "auc": 0.5039882272649718,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540251009,
+    "packets": 156,
+    "auc": 0.5039882272649718,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540305374,
+    "packets": 183,
+    "auc": 0.7910579611640528,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540305984,
+    "packets": 152,
+    "auc": 0.8717795598020815,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540306594,
+    "packets": 136,
+    "auc": 0.4323826741070084,
+    "flagged": true,
+    "seconds_to_flag": 502.3761761188507,
+    "share_flagged": 0.014705882352941176
+   }
+  ],
+  "infer_ms_median": 0.5378000000746397,
+  "infer_ms_p99": 1.286771999947405,
+  "capture_packets_per_s": 0.2782100723628564,
+  "engine_packets_per_s": 1727.1944186199985
+ },
+ {
+  "device": "amazon_echo",
+  "mac": "44:65:0d:56:cc:d3",
+  "view": "out",
+  "config": "s4",
+  "release": "off",
+  "normal_day_packets": 27838,
+  "attack_day_packets": 25420,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.0011943354376386282,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540218159,
+    "packets": 334,
+    "auc": 0.4935377921856339,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540214943,
+    "packets": 371,
+    "auc": 0.4935377921856339,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540216550,
+    "packets": 344,
+    "auc": 0.4935377921856339,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540240592,
+    "packets": 132,
+    "auc": 0.4935377921856339,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540249401,
+    "packets": 168,
+    "auc": 0.4935377921856339,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540251009,
+    "packets": 156,
+    "auc": 0.4935377921856339,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540305374,
+    "packets": 183,
+    "auc": 0.4935377921856339,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540305984,
+    "packets": 152,
+    "auc": 0.4935377921856339,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540306594,
+    "packets": 136,
+    "auc": 0.4935377921856339,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   }
+  ],
+  "infer_ms_median": 0.6499999999505235,
+  "infer_ms_p99": 1.203699999954324,
+  "capture_packets_per_s": 0.2782100723628564,
+  "engine_packets_per_s": 1508.2953482897162
+ },
+ {
+  "device": "amazon_echo",
+  "mac": "44:65:0d:56:cc:d3",
+  "view": "out",
+  "config": "s4",
+  "release": "on",
+  "normal_day_packets": 27838,
+  "attack_day_packets": 25420,
+  "normal_day_fpr": 0.15681639085894405,
+  "normal_day_alarms_per_day": 142.38657754352946,
+  "attack_day_normal_fpr": 0.1788943866234431,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540218159,
+    "packets": 334,
+    "auc": 0.35833894401948535,
+    "flagged": true,
+    "seconds_to_flag": 533.2135961055756,
+    "share_flagged": 0.011976047904191617
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540214943,
+    "packets": 371,
+    "auc": 0.6969136408559297,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540216550,
+    "packets": 344,
+    "auc": 0.35295042515960845,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540240592,
+    "packets": 132,
+    "auc": 0.3349044531649889,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540249401,
+    "packets": 168,
+    "auc": 0.5482889570689221,
+    "flagged": true,
+    "seconds_to_flag": 0.6180310249328613,
+    "share_flagged": 0.08333333333333333
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540251009,
+    "packets": 156,
+    "auc": 0.4700448203903246,
+    "flagged": true,
+    "seconds_to_flag": 149.91714811325073,
+    "share_flagged": 0.1858974358974359
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540305374,
+    "packets": 183,
+    "auc": 0.5778294608335361,
+    "flagged": true,
+    "seconds_to_flag": 198.67553997039795,
+    "share_flagged": 0.2185792349726776
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540305984,
+    "packets": 152,
+    "auc": 0.47016280116559955,
+    "flagged": true,
+    "seconds_to_flag": 0.35756397247314453,
+    "share_flagged": 0.09868421052631579
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540306594,
+    "packets": 136,
+    "auc": 0.3699116856689784,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   }
+  ],
+  "infer_ms_median": 0.8073999999851367,
+  "infer_ms_p99": 1.951057999975774,
+  "capture_packets_per_s": 0.2782100723628564,
+  "engine_packets_per_s": 1062.068378425934
+ },
+ {
+  "device": "amazon_echo",
+  "mac": "44:65:0d:56:cc:d3",
+  "view": "out",
+  "config": "s4",
+  "release": "fresh",
+  "normal_day_packets": 27838,
+  "attack_day_packets": 25420,
+  "normal_day_fpr": 0.1543806862955799,
+  "normal_day_alarms_per_day": 142.38657754352946,
+  "attack_day_normal_fpr": 0.17846783825285786,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540218159,
+    "packets": 334,
+    "auc": 0.35837176525638365,
+    "flagged": true,
+    "seconds_to_flag": 533.2135961055756,
+    "share_flagged": 0.011976047904191617
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540214943,
+    "packets": 371,
+    "auc": 0.6975833562895305,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540216550,
+    "packets": 344,
+    "auc": 0.3529566249905763,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540240592,
+    "packets": 132,
+    "auc": 0.3349044531649889,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540249401,
+    "packets": 168,
+    "auc": 0.5486939241231384,
+    "flagged": true,
+    "seconds_to_flag": 0.6180310249328613,
+    "share_flagged": 0.08333333333333333
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540251009,
+    "packets": 156,
+    "auc": 0.47014598891411724,
+    "flagged": true,
+    "seconds_to_flag": 149.91714811325073,
+    "share_flagged": 0.1858974358974359
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540305374,
+    "packets": 183,
+    "auc": 0.5781797899051151,
+    "flagged": true,
+    "seconds_to_flag": 198.67553997039795,
+    "share_flagged": 0.2185792349726776
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540305984,
+    "packets": 152,
+    "auc": 0.4703205118131449,
+    "flagged": true,
+    "seconds_to_flag": 0.35756397247314453,
+    "share_flagged": 0.09868421052631579
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540306594,
+    "packets": 136,
+    "auc": 0.3698919264429881,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   }
+  ],
+  "infer_ms_median": 1.2643000000025495,
+  "infer_ms_p99": 1.6755860000034772,
+  "capture_packets_per_s": 0.2782100723628564,
+  "engine_packets_per_s": 940.02584786908
+ },
+ {
+  "device": "ihome",
+  "mac": "74:c6:3b:29:d7:1d",
+  "view": "in",
+  "config": "engine",
+  "release": "off",
+  "normal_day_packets": 3563,
+  "attack_day_packets": 13439,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.07864164432529044,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540227823,
+    "packets": 5468,
+    "auc": 0.9677207971899877,
+    "flagged": true,
+    "seconds_to_flag": 12.894663095474243,
+    "share_flagged": 0.995427944403804
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540224603,
+    "packets": 541,
+    "auc": 0.9479020580495855,
+    "flagged": true,
+    "seconds_to_flag": 33.60004210472107,
+    "share_flagged": 0.9537892791127541
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540226210,
+    "packets": 2954,
+    "auc": 0.9661622688794461,
+    "flagged": true,
+    "seconds_to_flag": 14.9600191116333,
+    "share_flagged": 0.992552471225457
+   }
+  ],
+  "infer_ms_median": 0.22699999999531428,
+  "infer_ms_p99": 0.4582219999906681,
+  "capture_packets_per_s": 0.08889312462463565,
+  "engine_packets_per_s": 4698.307556440823
+ },
+ {
+  "device": "ihome",
+  "mac": "74:c6:3b:29:d7:1d",
+  "view": "in",
+  "config": "engine",
+  "release": "on",
+  "normal_day_packets": 3563,
+  "attack_day_packets": 13439,
+  "normal_day_fpr": 0.00673778775968557,
+  "normal_day_alarms_per_day": 12.044309062504066,
+  "attack_day_normal_fpr": 0.09495084897229669,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540227823,
+    "packets": 5468,
+    "auc": 0.9545926032884152,
+    "flagged": true,
+    "seconds_to_flag": 24.222702026367188,
+    "share_flagged": 0.9762253108997806
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540224603,
+    "packets": 541,
+    "auc": 0.9507223986956931,
+    "flagged": true,
+    "seconds_to_flag": 17.07202911376953,
+    "share_flagged": 0.9815157116451017
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540226210,
+    "packets": 2954,
+    "auc": 0.9559680138652669,
+    "flagged": true,
+    "seconds_to_flag": 12.37204098701477,
+    "share_flagged": 0.9969532836831415
+   }
+  ],
+  "infer_ms_median": 0.3067999999757376,
+  "infer_ms_p99": 0.7406920000505592,
+  "capture_packets_per_s": 0.08889312462463565,
+  "engine_packets_per_s": 2851.413340535589
+ },
+ {
+  "device": "ihome",
+  "mac": "74:c6:3b:29:d7:1d",
+  "view": "in",
+  "config": "engine",
+  "release": "fresh",
+  "normal_day_packets": 3563,
+  "attack_day_packets": 13439,
+  "normal_day_fpr": 0.0016844469399213925,
+  "normal_day_alarms_per_day": 4.014769687501356,
+  "attack_day_normal_fpr": 0.07819481680071493,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540227823,
+    "packets": 5468,
+    "auc": 0.9629469827865171,
+    "flagged": true,
+    "seconds_to_flag": 24.638705015182495,
+    "share_flagged": 0.9754937820043892
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540224603,
+    "packets": 541,
+    "auc": 0.9594402845159808,
+    "flagged": true,
+    "seconds_to_flag": 17.07202911376953,
+    "share_flagged": 0.9815157116451017
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540226210,
+    "packets": 2954,
+    "auc": 0.9643498871284025,
+    "flagged": true,
+    "seconds_to_flag": 12.37204098701477,
+    "share_flagged": 0.9969532836831415
+   }
+  ],
+  "infer_ms_median": 0.3021999999646141,
+  "infer_ms_p99": 0.7525839999425469,
+  "capture_packets_per_s": 0.08889312462463565,
+  "engine_packets_per_s": 2918.887027451439
+ },
+ {
+  "device": "ihome",
+  "mac": "74:c6:3b:29:d7:1d",
+  "view": "in",
+  "config": "s4",
+  "release": "off",
+  "normal_day_packets": 3563,
+  "attack_day_packets": 13439,
+  "normal_day_fpr": 0.003368893879842785,
+  "normal_day_alarms_per_day": 2.007384843750678,
+  "attack_day_normal_fpr": 0.11349419124218052,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540227823,
+    "packets": 5468,
+    "auc": 0.9465912404154352,
+    "flagged": true,
+    "seconds_to_flag": 0.2666299343109131,
+    "share_flagged": 0.9987198244330651
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540224603,
+    "packets": 541,
+    "auc": 0.9420462222838916,
+    "flagged": true,
+    "seconds_to_flag": 14.868025064468384,
+    "share_flagged": 0.9852125693160814
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540226210,
+    "packets": 2954,
+    "auc": 0.9458237508947139,
+    "flagged": true,
+    "seconds_to_flag": 12.37204098701477,
+    "share_flagged": 0.9969532836831415
+   }
+  ],
+  "infer_ms_median": 0.6954500000233566,
+  "infer_ms_p99": 2.1769839999603873,
+  "capture_packets_per_s": 0.08889312462463565,
+  "engine_packets_per_s": 1248.5480543473218
+ },
+ {
+  "device": "ihome",
+  "mac": "74:c6:3b:29:d7:1d",
+  "view": "in",
+  "config": "s4",
+  "release": "on",
+  "normal_day_packets": 3563,
+  "attack_day_packets": 13439,
+  "normal_day_fpr": 0.003368893879842785,
+  "normal_day_alarms_per_day": 2.007384843750678,
+  "attack_day_normal_fpr": 0.06411974977658624,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540227823,
+    "packets": 5468,
+    "auc": 0.9402901796658502,
+    "flagged": true,
+    "seconds_to_flag": 45.62279391288757,
+    "share_flagged": 0.9400146305779078
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540224603,
+    "packets": 541,
+    "auc": 0.9673943926036417,
+    "flagged": true,
+    "seconds_to_flag": 14.868025064468384,
+    "share_flagged": 0.9852125693160814
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540226210,
+    "packets": 2954,
+    "auc": 0.9710065811008596,
+    "flagged": true,
+    "seconds_to_flag": 12.37204098701477,
+    "share_flagged": 0.9969532836831415
+   }
+  ],
+  "infer_ms_median": 0.8648000000448519,
+  "infer_ms_p99": 1.7672870000967598,
+  "capture_packets_per_s": 0.08889312462463565,
+  "engine_packets_per_s": 916.7425047053734
+ },
+ {
+  "device": "ihome",
+  "mac": "74:c6:3b:29:d7:1d",
+  "view": "in",
+  "config": "s4",
+  "release": "fresh",
+  "normal_day_packets": 3563,
+  "attack_day_packets": 13439,
+  "normal_day_fpr": 0.003368893879842785,
+  "normal_day_alarms_per_day": 2.007384843750678,
+  "attack_day_normal_fpr": 0.05630026809651475,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540227823,
+    "packets": 5468,
+    "auc": 0.9448900598363179,
+    "flagged": true,
+    "seconds_to_flag": 54.290842056274414,
+    "share_flagged": 0.9252011704462326
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540224603,
+    "packets": 541,
+    "auc": 0.9712085321757115,
+    "flagged": true,
+    "seconds_to_flag": 14.868025064468384,
+    "share_flagged": 0.9852125693160814
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540226210,
+    "packets": 2954,
+    "auc": 0.9748068839876014,
+    "flagged": true,
+    "seconds_to_flag": 12.37204098701477,
+    "share_flagged": 0.9969532836831415
+   }
+  ],
+  "infer_ms_median": 0.8139000000255692,
+  "infer_ms_p99": 1.7230849999361932,
+  "capture_packets_per_s": 0.08889312462463565,
+  "engine_packets_per_s": 1019.2150572966093
+ },
+ {
+  "device": "ihome",
+  "mac": "74:c6:3b:29:d7:1d",
+  "view": "out",
+  "config": "engine",
+  "release": "off",
+  "normal_day_packets": 4440,
+  "attack_day_packets": 6198,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.028269195695786977,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540227823,
+    "packets": 269,
+    "auc": 0.0935775126497786,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540224603,
+    "packets": 228,
+    "auc": 0.8524230396344683,
+    "flagged": true,
+    "seconds_to_flag": 96.58320593833923,
+    "share_flagged": 0.8333333333333334
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540226210,
+    "packets": 218,
+    "auc": 0.48236166164976985,
+    "flagged": true,
+    "seconds_to_flag": 121.11516308784485,
+    "share_flagged": 0.37155963302752293
+   }
+  ],
+  "infer_ms_median": 0.2544999999827269,
+  "infer_ms_p99": 0.7017000000359985,
+  "capture_packets_per_s": 0.05561951123435816,
+  "engine_packets_per_s": 2977.9353132972265
+ },
+ {
+  "device": "ihome",
+  "mac": "74:c6:3b:29:d7:1d",
+  "view": "out",
+  "config": "engine",
+  "release": "on",
+  "normal_day_packets": 4440,
+  "attack_day_packets": 6198,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.028816341418931243,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540227823,
+    "packets": 269,
+    "auc": 0.49597708903559296,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540224603,
+    "packets": 228,
+    "auc": 0.9602671414995633,
+    "flagged": true,
+    "seconds_to_flag": 96.58320593833923,
+    "share_flagged": 0.8333333333333334
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540226210,
+    "packets": 218,
+    "auc": 0.8632114776782951,
+    "flagged": true,
+    "seconds_to_flag": 121.11516308784485,
+    "share_flagged": 0.37155963302752293
+   }
+  ],
+  "infer_ms_median": 0.5422000000407934,
+  "infer_ms_p99": 0.8664040000496691,
+  "capture_packets_per_s": 0.05561951123435816,
+  "engine_packets_per_s": 2051.5383143229965
+ },
+ {
+  "device": "ihome",
+  "mac": "74:c6:3b:29:d7:1d",
+  "view": "out",
+  "config": "engine",
+  "release": "fresh",
+  "normal_day_packets": 4440,
+  "attack_day_packets": 6198,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.028816341418931243,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540227823,
+    "packets": 269,
+    "auc": 0.49591335706784134,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540224603,
+    "packets": 228,
+    "auc": 0.9603167365797313,
+    "flagged": true,
+    "seconds_to_flag": 96.58320593833923,
+    "share_flagged": 0.8333333333333334
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540226210,
+    "packets": 218,
+    "auc": 0.8635268812526458,
+    "flagged": true,
+    "seconds_to_flag": 121.11516308784485,
+    "share_flagged": 0.37155963302752293
+   }
+  ],
+  "infer_ms_median": 0.5436000000145214,
+  "infer_ms_p99": 0.8345670000323928,
+  "capture_packets_per_s": 0.05561951123435816,
+  "engine_packets_per_s": 2077.93754209345
+ },
+ {
+  "device": "ihome",
+  "mac": "74:c6:3b:29:d7:1d",
+  "view": "out",
+  "config": "s4",
+  "release": "off",
+  "normal_day_packets": 4440,
+  "attack_day_packets": 6198,
+  "normal_day_fpr": 0.00405588102748986,
+  "normal_day_alarms_per_day": 4.0147597206856735,
+  "attack_day_normal_fpr": 0.033923034834944375,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540227823,
+    "packets": 269,
+    "auc": 0.963644302395983,
+    "flagged": true,
+    "seconds_to_flag": 67.71024703979492,
+    "share_flagged": 0.6059479553903345
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540224603,
+    "packets": 228,
+    "auc": 0.9808678979045279,
+    "flagged": true,
+    "seconds_to_flag": 98.58605003356934,
+    "share_flagged": 0.881578947368421
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540226210,
+    "packets": 218,
+    "auc": 0.9289191613109411,
+    "flagged": true,
+    "seconds_to_flag": 171.23874306678772,
+    "share_flagged": 0.3853211009174312
+   }
+  ],
+  "infer_ms_median": 0.6981999999879918,
+  "infer_ms_p99": 1.3318630000526355,
+  "capture_packets_per_s": 0.05561951123435816,
+  "engine_packets_per_s": 1419.3834055987716
+ },
+ {
+  "device": "ihome",
+  "mac": "74:c6:3b:29:d7:1d",
+  "view": "out",
+  "config": "s4",
+  "release": "on",
+  "normal_day_packets": 4440,
+  "attack_day_packets": 6198,
+  "normal_day_fpr": 0.00405588102748986,
+  "normal_day_alarms_per_day": 4.0147597206856735,
+  "attack_day_normal_fpr": 0.033740652927229615,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540227823,
+    "packets": 269,
+    "auc": 0.4408574119261496,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540224603,
+    "packets": 228,
+    "auc": 0.9823597499128086,
+    "flagged": true,
+    "seconds_to_flag": 98.58605003356934,
+    "share_flagged": 0.881578947368421
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540226210,
+    "packets": 218,
+    "auc": 0.935655579296809,
+    "flagged": true,
+    "seconds_to_flag": 171.23874306678772,
+    "share_flagged": 0.3853211009174312
+   }
+  ],
+  "infer_ms_median": 1.4177000000472617,
+  "infer_ms_p99": 3.1705039999962987,
+  "capture_packets_per_s": 0.05561951123435816,
+  "engine_packets_per_s": 705.6767956889886
+ },
+ {
+  "device": "ihome",
+  "mac": "74:c6:3b:29:d7:1d",
+  "view": "out",
+  "config": "s4",
+  "release": "fresh",
+  "normal_day_packets": 4440,
+  "attack_day_packets": 6198,
+  "normal_day_fpr": 0.00405588102748986,
+  "normal_day_alarms_per_day": 4.0147597206856735,
+  "attack_day_normal_fpr": 0.037205909173809955,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540227823,
+    "packets": 269,
+    "auc": 0.4372863877330878,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540224603,
+    "packets": 228,
+    "auc": 0.9799495890007711,
+    "flagged": true,
+    "seconds_to_flag": 98.58605003356934,
+    "share_flagged": 0.881578947368421
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540226210,
+    "packets": 218,
+    "auc": 0.9312558249267544,
+    "flagged": true,
+    "seconds_to_flag": 171.23874306678772,
+    "share_flagged": 0.3853211009174312
+   }
+  ],
+  "infer_ms_median": 1.4080999999919186,
+  "infer_ms_p99": 2.2168430000237955,
+  "capture_packets_per_s": 0.05561951123435816,
+  "engine_packets_per_s": 741.4894120355417
+ },
+ {
+  "device": "lifx",
+  "mac": "d0:73:d5:01:83:08",
+  "view": "in",
+  "config": "engine",
+  "release": "off",
+  "normal_day_packets": 9743,
+  "attack_day_packets": 68534,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.0271256658117972,
+  "episodes": [
+   {
+    "label": "PingOfDeath1L2D",
+    "start": 1540259613,
+    "packets": 636,
+    "auc": 0.9662007069733278,
+    "flagged": true,
+    "seconds_to_flag": 38.04533290863037,
+    "share_flagged": 0.940251572327044
+   },
+   {
+    "label": "PingOfDeath10L2D",
+    "start": 1540261222,
+    "packets": 4059,
+    "auc": 0.9863907395507894,
+    "flagged": true,
+    "seconds_to_flag": 5.7956109046936035,
+    "share_flagged": 0.9903917220990391
+   },
+   {
+    "label": "PingOfDeath100L2D",
+    "start": 1540262834,
+    "packets": 8013,
+    "auc": 0.9885541341542129,
+    "flagged": true,
+    "seconds_to_flag": 3.1783649921417236,
+    "share_flagged": 0.9956320978410084
+   },
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540232657,
+    "packets": 5475,
+    "auc": 0.9874863054235117,
+    "flagged": true,
+    "seconds_to_flag": 14.613830089569092,
+    "share_flagged": 0.9930593607305936
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540229442,
+    "packets": 540,
+    "auc": 0.9609205921249717,
+    "flagged": true,
+    "seconds_to_flag": 47.865070104599,
+    "share_flagged": 0.9277777777777778
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540231049,
+    "packets": 2952,
+    "auc": 0.9847663557272779,
+    "flagged": true,
+    "seconds_to_flag": 17.996527910232544,
+    "share_flagged": 0.986449864498645
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540244228,
+    "packets": 881,
+    "auc": 0.9723473276502763,
+    "flagged": true,
+    "seconds_to_flag": 32.25776290893555,
+    "share_flagged": 0.9557321225879682
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540252626,
+    "packets": 3810,
+    "auc": 0.9866457454063063,
+    "flagged": true,
+    "seconds_to_flag": 7.379705905914307,
+    "share_flagged": 0.9908136482939632
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540254243,
+    "packets": 6177,
+    "auc": 0.9877257070813578,
+    "flagged": true,
+    "seconds_to_flag": 4.847510099411011,
+    "share_flagged": 0.9936862554638174
+   },
+   {
+    "label": "Smurf1L2D2L",
+    "start": 1540279892,
+    "packets": 636,
+    "auc": 0.9661994662338967,
+    "flagged": true,
+    "seconds_to_flag": 37.48122811317444,
+    "share_flagged": 0.940251572327044
+   },
+   {
+    "label": "Smurf10L2D2L",
+    "start": 1540281500,
+    "packets": 4048,
+    "auc": 0.986495173424918,
+    "flagged": true,
+    "seconds_to_flag": 6.116419076919556,
+    "share_flagged": 0.9903656126482213
+   },
+   {
+    "label": "Smurf100L2D2L",
+    "start": 1540283108,
+    "packets": 10274,
+    "auc": 0.988887612193697,
+    "flagged": true,
+    "seconds_to_flag": 4.964988946914673,
+    "share_flagged": 0.9964960093439751
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540300287,
+    "packets": 647,
+    "auc": 0.963608310416713,
+    "flagged": true,
+    "seconds_to_flag": 39.20970606803894,
+    "share_flagged": 0.9350850077279753
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540300897,
+    "packets": 3512,
+    "auc": 0.9902840797001381,
+    "flagged": true,
+    "seconds_to_flag": 0.9301109313964844,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540301508,
+    "packets": 6736,
+    "auc": 0.9902840797001381,
+    "flagged": true,
+    "seconds_to_flag": 0.08612608909606934,
+    "share_flagged": 1.0
+   }
+  ],
+  "infer_ms_median": 0.24559999997109117,
+  "infer_ms_p99": 0.612796000027631,
+  "capture_packets_per_s": 0.40893857774802506,
+  "engine_packets_per_s": 3836.591182191425
+ },
+ {
+  "device": "lifx",
+  "mac": "d0:73:d5:01:83:08",
+  "view": "in",
+  "config": "engine",
+  "release": "on",
+  "normal_day_packets": 9743,
+  "attack_day_packets": 68534,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.01992503452357467,
+  "episodes": [
+   {
+    "label": "PingOfDeath1L2D",
+    "start": 1540259613,
+    "packets": 636,
+    "auc": 0.9138000933036052,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "PingOfDeath10L2D",
+    "start": 1540261222,
+    "packets": 4059,
+    "auc": 0.9896538024097219,
+    "flagged": true,
+    "seconds_to_flag": 7.431598901748657,
+    "share_flagged": 0.9876816949987681
+   },
+   {
+    "label": "PingOfDeath100L2D",
+    "start": 1540262834,
+    "packets": 8013,
+    "auc": 0.9906827647920817,
+    "flagged": true,
+    "seconds_to_flag": 4.198358058929443,
+    "share_flagged": 0.9938849369774118
+   },
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540232657,
+    "packets": 5475,
+    "auc": 0.9905015984887998,
+    "flagged": true,
+    "seconds_to_flag": 13.005840063095093,
+    "share_flagged": 0.9957990867579909
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540229442,
+    "packets": 540,
+    "auc": 0.9734432425125856,
+    "flagged": true,
+    "seconds_to_flag": 54.49307107925415,
+    "share_flagged": 0.9166666666666666
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540231049,
+    "packets": 2952,
+    "auc": 0.9912554144406112,
+    "flagged": true,
+    "seconds_to_flag": 17.00479507446289,
+    "share_flagged": 0.9881436314363143
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540244228,
+    "packets": 881,
+    "auc": 0.9884636846926713,
+    "flagged": true,
+    "seconds_to_flag": 34.640060901641846,
+    "share_flagged": 0.9511918274687855
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540252626,
+    "packets": 3810,
+    "auc": 0.9891382387617803,
+    "flagged": true,
+    "seconds_to_flag": 15.35575008392334,
+    "share_flagged": 0.9771653543307086
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540254243,
+    "packets": 6177,
+    "auc": 0.989806958293184,
+    "flagged": true,
+    "seconds_to_flag": 8.931725025177002,
+    "share_flagged": 0.986401165614376
+   },
+   {
+    "label": "Smurf1L2D2L",
+    "start": 1540279892,
+    "packets": 636,
+    "auc": 0.9646723486328913,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Smurf10L2D2L",
+    "start": 1540281500,
+    "packets": 4048,
+    "auc": 0.9890448324973079,
+    "flagged": true,
+    "seconds_to_flag": 12.712450981140137,
+    "share_flagged": 0.9792490118577075
+   },
+   {
+    "label": "Smurf100L2D2L",
+    "start": 1540283108,
+    "packets": 10274,
+    "auc": 0.9908670748575249,
+    "flagged": true,
+    "seconds_to_flag": 5.6246490478515625,
+    "share_flagged": 0.9954253455324119
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540300287,
+    "packets": 647,
+    "auc": 0.9812212792672861,
+    "flagged": true,
+    "seconds_to_flag": 43.52957892417908,
+    "share_flagged": 0.9289026275115919
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540300897,
+    "packets": 3512,
+    "auc": 0.9914576340802169,
+    "flagged": true,
+    "seconds_to_flag": 0.9301109313964844,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540301508,
+    "packets": 6736,
+    "auc": 0.9914677451173801,
+    "flagged": true,
+    "seconds_to_flag": 0.08612608909606934,
+    "share_flagged": 1.0
+   }
+  ],
+  "infer_ms_median": 0.560500000005959,
+  "infer_ms_p99": 1.6170920000331577,
+  "capture_packets_per_s": 0.40893857774802506,
+  "engine_packets_per_s": 1596.8912810659328
+ },
+ {
+  "device": "lifx",
+  "mac": "d0:73:d5:01:83:08",
+  "view": "in",
+  "config": "engine",
+  "release": "fresh",
+  "normal_day_packets": 9743,
+  "attack_day_packets": 68534,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.030183468139672518,
+  "episodes": [
+   {
+    "label": "PingOfDeath1L2D",
+    "start": 1540259613,
+    "packets": 636,
+    "auc": 0.9087559446927991,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "PingOfDeath10L2D",
+    "start": 1540261222,
+    "packets": 4059,
+    "auc": 0.98433435539542,
+    "flagged": true,
+    "seconds_to_flag": 7.431598901748657,
+    "share_flagged": 0.9876816949987681
+   },
+   {
+    "label": "PingOfDeath100L2D",
+    "start": 1540262834,
+    "packets": 8013,
+    "auc": 0.9853591139885948,
+    "flagged": true,
+    "seconds_to_flag": 4.198358058929443,
+    "share_flagged": 0.9938849369774118
+   },
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540232657,
+    "packets": 5475,
+    "auc": 0.4436279345038469,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540229442,
+    "packets": 540,
+    "auc": 0.9635119608659755,
+    "flagged": true,
+    "seconds_to_flag": 54.49307107925415,
+    "share_flagged": 0.9166666666666666
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540231049,
+    "packets": 2952,
+    "auc": 0.9858541724473272,
+    "flagged": true,
+    "seconds_to_flag": 17.00479507446289,
+    "share_flagged": 0.9881436314363143
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540244228,
+    "packets": 881,
+    "auc": 0.983173690024316,
+    "flagged": true,
+    "seconds_to_flag": 34.640060901641846,
+    "share_flagged": 0.9511918274687855
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540252626,
+    "packets": 3810,
+    "auc": 0.9838038481035205,
+    "flagged": true,
+    "seconds_to_flag": 15.35575008392334,
+    "share_flagged": 0.9771653543307086
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540254243,
+    "packets": 6177,
+    "auc": 0.9844825717866631,
+    "flagged": true,
+    "seconds_to_flag": 8.931725025177002,
+    "share_flagged": 0.986401165614376
+   },
+   {
+    "label": "Smurf1L2D2L",
+    "start": 1540279892,
+    "packets": 636,
+    "auc": 0.9550594097058083,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Smurf10L2D2L",
+    "start": 1540281500,
+    "packets": 4048,
+    "auc": 0.9837238694942598,
+    "flagged": true,
+    "seconds_to_flag": 12.712450981140137,
+    "share_flagged": 0.9792490118577075
+   },
+   {
+    "label": "Smurf100L2D2L",
+    "start": 1540283108,
+    "packets": 10274,
+    "auc": 0.9855426254537681,
+    "flagged": true,
+    "seconds_to_flag": 5.6246490478515625,
+    "share_flagged": 0.9954253455324119
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540300287,
+    "packets": 647,
+    "auc": 0.9759246661908019,
+    "flagged": true,
+    "seconds_to_flag": 43.52957892417908,
+    "share_flagged": 0.9289026275115919
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540300897,
+    "packets": 3512,
+    "auc": 0.9861251573389728,
+    "flagged": true,
+    "seconds_to_flag": 0.9301109313964844,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540301508,
+    "packets": 6736,
+    "auc": 0.9861412507397909,
+    "flagged": true,
+    "seconds_to_flag": 0.08612608909606934,
+    "share_flagged": 1.0
+   }
+  ],
+  "infer_ms_median": 0.5646999999271429,
+  "infer_ms_p99": 1.3694440000563222,
+  "capture_packets_per_s": 0.40893857774802506,
+  "engine_packets_per_s": 1415.2311728778247
+ },
+ {
+  "device": "lifx",
+  "mac": "d0:73:d5:01:83:08",
+  "view": "in",
+  "config": "s4",
+  "release": "off",
+  "normal_day_packets": 9743,
+  "attack_day_packets": 68534,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.0139080686525942,
+  "episodes": [
+   {
+    "label": "PingOfDeath1L2D",
+    "start": 1540259613,
+    "packets": 636,
+    "auc": 0.9734849330807188,
+    "flagged": true,
+    "seconds_to_flag": 84.25769090652466,
+    "share_flagged": 0.43553459119496857
+   },
+   {
+    "label": "PingOfDeath10L2D",
+    "start": 1540261222,
+    "packets": 4059,
+    "auc": 0.9927470481146821,
+    "flagged": true,
+    "seconds_to_flag": 5.647603988647461,
+    "share_flagged": 0.9906380881990638
+   },
+   {
+    "label": "PingOfDeath100L2D",
+    "start": 1540262834,
+    "packets": 8013,
+    "auc": 0.9927473719281922,
+    "flagged": true,
+    "seconds_to_flag": 3.1783649921417236,
+    "share_flagged": 0.9956320978410084
+   },
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540232657,
+    "packets": 5475,
+    "auc": 0.9927163319704065,
+    "flagged": true,
+    "seconds_to_flag": 13.005840063095093,
+    "share_flagged": 0.9957990867579909
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540229442,
+    "packets": 540,
+    "auc": 0.9662218788131197,
+    "flagged": true,
+    "seconds_to_flag": 66.60107088088989,
+    "share_flagged": 0.8962962962962963
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540231049,
+    "packets": 2952,
+    "auc": 0.9919102162515017,
+    "flagged": true,
+    "seconds_to_flag": 14.016525030136108,
+    "share_flagged": 0.9932249322493225
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540244228,
+    "packets": 881,
+    "auc": 0.9777277878556286,
+    "flagged": true,
+    "seconds_to_flag": 47.891988039016724,
+    "share_flagged": 0.9284903518728718
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540252626,
+    "packets": 3810,
+    "auc": 0.9926015992427856,
+    "flagged": true,
+    "seconds_to_flag": 9.160269975662231,
+    "share_flagged": 0.9876640419947507
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540254243,
+    "packets": 6177,
+    "auc": 0.9931058403901504,
+    "flagged": true,
+    "seconds_to_flag": 2.5755319595336914,
+    "share_flagged": 0.9970859640602234
+   },
+   {
+    "label": "Smurf1L2D2L",
+    "start": 1540279892,
+    "packets": 636,
+    "auc": 0.9608154325651915,
+    "flagged": true,
+    "seconds_to_flag": 62.697272062301636,
+    "share_flagged": 0.3663522012578616
+   },
+   {
+    "label": "Smurf10L2D2L",
+    "start": 1540281500,
+    "packets": 4048,
+    "auc": 0.9924195070477997,
+    "flagged": true,
+    "seconds_to_flag": 4.008433103561401,
+    "share_flagged": 0.9940711462450593
+   },
+   {
+    "label": "Smurf100L2D2L",
+    "start": 1540283108,
+    "packets": 10274,
+    "auc": 0.9932065585248661,
+    "flagged": true,
+    "seconds_to_flag": 4.448653936386108,
+    "share_flagged": 0.9973720070079813
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540300287,
+    "packets": 647,
+    "auc": 0.9620661456140196,
+    "flagged": true,
+    "seconds_to_flag": 60.82968711853027,
+    "share_flagged": 0.6089644513137558
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540300897,
+    "packets": 3512,
+    "auc": 0.9937988728215771,
+    "flagged": true,
+    "seconds_to_flag": 4.193721055984497,
+    "share_flagged": 0.994874715261959
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540301508,
+    "packets": 6736,
+    "auc": 0.9938843953442493,
+    "flagged": true,
+    "seconds_to_flag": 0.08612608909606934,
+    "share_flagged": 1.0
+   }
+  ],
+  "infer_ms_median": 0.5700999998907719,
+  "infer_ms_p99": 1.256823999983681,
+  "capture_packets_per_s": 0.40893857774802506,
+  "engine_packets_per_s": 2018.8069598026939
+ },
+ {
+  "device": "lifx",
+  "mac": "d0:73:d5:01:83:08",
+  "view": "in",
+  "config": "s4",
+  "release": "on",
+  "normal_day_packets": 9743,
+  "attack_day_packets": 68534,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.01824817518248175,
+  "episodes": [
+   {
+    "label": "PingOfDeath1L2D",
+    "start": 1540259613,
+    "packets": 636,
+    "auc": 0.978318388626886,
+    "flagged": true,
+    "seconds_to_flag": 83.20938491821289,
+    "share_flagged": 0.46226415094339623
+   },
+   {
+    "label": "PingOfDeath10L2D",
+    "start": 1540261222,
+    "packets": 4059,
+    "auc": 0.9924712531976196,
+    "flagged": true,
+    "seconds_to_flag": 4.463586091995239,
+    "share_flagged": 0.9926090169992609
+   },
+   {
+    "label": "PingOfDeath100L2D",
+    "start": 1540262834,
+    "packets": 8013,
+    "auc": 0.9928070315900402,
+    "flagged": true,
+    "seconds_to_flag": 2.298362970352173,
+    "share_flagged": 0.9971296642955197
+   },
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540232657,
+    "packets": 5475,
+    "auc": 0.9920057183470842,
+    "flagged": true,
+    "seconds_to_flag": 13.325818061828613,
+    "share_flagged": 0.9952511415525114
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540229442,
+    "packets": 540,
+    "auc": 0.9828911941138219,
+    "flagged": true,
+    "seconds_to_flag": 68.80508089065552,
+    "share_flagged": 0.8925925925925926
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540231049,
+    "packets": 2952,
+    "auc": 0.9916307396946528,
+    "flagged": true,
+    "seconds_to_flag": 13.028528928756714,
+    "share_flagged": 0.9949186991869918
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540244228,
+    "packets": 881,
+    "auc": 0.9908489854760267,
+    "flagged": true,
+    "seconds_to_flag": 39.115747928619385,
+    "share_flagged": 0.9443813847900113
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540252626,
+    "packets": 3810,
+    "auc": 0.9925091998142174,
+    "flagged": true,
+    "seconds_to_flag": 9.567713022232056,
+    "share_flagged": 0.9868766404199475
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540254243,
+    "packets": 6177,
+    "auc": 0.9926407194764381,
+    "flagged": true,
+    "seconds_to_flag": 3.2755229473114014,
+    "share_flagged": 0.9959527278614214
+   },
+   {
+    "label": "Smurf1L2D2L",
+    "start": 1540279892,
+    "packets": 636,
+    "auc": 0.9819367725389623,
+    "flagged": true,
+    "seconds_to_flag": 55.3252899646759,
+    "share_flagged": 0.9072327044025157
+   },
+   {
+    "label": "Smurf10L2D2L",
+    "start": 1540281500,
+    "packets": 4048,
+    "auc": 0.9922831111491457,
+    "flagged": true,
+    "seconds_to_flag": 4.468420028686523,
+    "share_flagged": 0.9933300395256917
+   },
+   {
+    "label": "Smurf100L2D2L",
+    "start": 1540283108,
+    "packets": 10274,
+    "auc": 0.9927034133551116,
+    "flagged": true,
+    "seconds_to_flag": 4.560647964477539,
+    "share_flagged": 0.9971773408604244
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540300287,
+    "packets": 647,
+    "auc": 0.9861407933729373,
+    "flagged": true,
+    "seconds_to_flag": 40.29759502410889,
+    "share_flagged": 0.9335394126738794
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540300897,
+    "packets": 3512,
+    "auc": 0.9929966462813178,
+    "flagged": true,
+    "seconds_to_flag": 0.9301109313964844,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540301508,
+    "packets": 6736,
+    "auc": 0.9929966462813178,
+    "flagged": true,
+    "seconds_to_flag": 0.08612608909606934,
+    "share_flagged": 1.0
+   }
+  ],
+  "infer_ms_median": 0.7407999999031745,
+  "infer_ms_p99": 1.5389480000249034,
+  "capture_packets_per_s": 0.40893857774802506,
+  "engine_packets_per_s": 1435.33581391872
+ },
+ {
+  "device": "lifx",
+  "mac": "d0:73:d5:01:83:08",
+  "view": "in",
+  "config": "s4",
+  "release": "fresh",
+  "normal_day_packets": 9743,
+  "attack_day_packets": 68534,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.017360426119550208,
+  "episodes": [
+   {
+    "label": "PingOfDeath1L2D",
+    "start": 1540259613,
+    "packets": 636,
+    "auc": 0.9792346746967323,
+    "flagged": true,
+    "seconds_to_flag": 82.43362092971802,
+    "share_flagged": 0.5455974842767296
+   },
+   {
+    "label": "PingOfDeath10L2D",
+    "start": 1540261222,
+    "packets": 4059,
+    "auc": 0.9924565752409797,
+    "flagged": true,
+    "seconds_to_flag": 5.351794004440308,
+    "share_flagged": 0.991130820399113
+   },
+   {
+    "label": "PingOfDeath100L2D",
+    "start": 1540262834,
+    "packets": 8013,
+    "auc": 0.9928572988404594,
+    "flagged": true,
+    "seconds_to_flag": 2.298362970352173,
+    "share_flagged": 0.9971296642955197
+   },
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540232657,
+    "packets": 5475,
+    "auc": 0.992137065572722,
+    "flagged": true,
+    "seconds_to_flag": 13.325818061828613,
+    "share_flagged": 0.9952511415525114
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540229442,
+    "packets": 540,
+    "auc": 0.9836326289793443,
+    "flagged": true,
+    "seconds_to_flag": 58.89705991744995,
+    "share_flagged": 0.9092592592592592
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540231049,
+    "packets": 2952,
+    "auc": 0.9916524422321557,
+    "flagged": true,
+    "seconds_to_flag": 13.428509950637817,
+    "share_flagged": 0.9942411924119241
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540244228,
+    "packets": 881,
+    "auc": 0.990907709701466,
+    "flagged": true,
+    "seconds_to_flag": 39.06405806541443,
+    "share_flagged": 0.945516458569807
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540252626,
+    "packets": 3810,
+    "auc": 0.9925647197286372,
+    "flagged": true,
+    "seconds_to_flag": 9.567713022232056,
+    "share_flagged": 0.9868766404199475
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540254243,
+    "packets": 6177,
+    "auc": 0.9926892564015326,
+    "flagged": true,
+    "seconds_to_flag": 3.2755229473114014,
+    "share_flagged": 0.9959527278614214
+   },
+   {
+    "label": "Smurf1L2D2L",
+    "start": 1540279892,
+    "packets": 636,
+    "auc": 0.9829132344712155,
+    "flagged": true,
+    "seconds_to_flag": 55.3252899646759,
+    "share_flagged": 0.9072327044025157
+   },
+   {
+    "label": "Smurf10L2D2L",
+    "start": 1540281500,
+    "packets": 4048,
+    "auc": 0.992324633009138,
+    "flagged": true,
+    "seconds_to_flag": 4.6164491176605225,
+    "share_flagged": 0.9930830039525692
+   },
+   {
+    "label": "Smurf100L2D2L",
+    "start": 1540283108,
+    "packets": 10274,
+    "auc": 0.9927522815091392,
+    "flagged": true,
+    "seconds_to_flag": 4.560647964477539,
+    "share_flagged": 0.9971773408604244
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540300287,
+    "packets": 647,
+    "auc": 0.98621259996896,
+    "flagged": true,
+    "seconds_to_flag": 40.29759502410889,
+    "share_flagged": 0.9335394126738794
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540300897,
+    "packets": 3512,
+    "auc": 0.9930459656737028,
+    "flagged": true,
+    "seconds_to_flag": 0.9301109313964844,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540301508,
+    "packets": 6736,
+    "auc": 0.9930459656737028,
+    "flagged": true,
+    "seconds_to_flag": 0.08612608909606934,
+    "share_flagged": 1.0
+   }
+  ],
+  "infer_ms_median": 0.2570999999988999,
+  "infer_ms_p99": 1.374239999940988,
+  "capture_packets_per_s": 0.40893857774802506,
+  "engine_packets_per_s": 2651.112785263024
+ },
+ {
+  "device": "lifx",
+  "mac": "d0:73:d5:01:83:08",
+  "view": "out",
+  "config": "engine",
+  "release": "off",
+  "normal_day_packets": 15205,
+  "attack_day_packets": 38600,
+  "normal_day_fpr": 1.0,
+  "normal_day_alarms_per_day": 2.005559414441092,
+  "attack_day_normal_fpr": 1.0,
+  "episodes": [
+   {
+    "label": "PingOfDeath1L2D",
+    "start": 1540259613,
+    "packets": 642,
+    "auc": 0.5,
+    "flagged": true,
+    "seconds_to_flag": 0.12055706977844238,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "PingOfDeath10L2D",
+    "start": 1540261222,
+    "packets": 4065,
+    "auc": 0.5,
+    "flagged": true,
+    "seconds_to_flag": 0.5622050762176514,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "PingOfDeath100L2D",
+    "start": 1540262834,
+    "packets": 8019,
+    "auc": 0.5,
+    "flagged": true,
+    "seconds_to_flag": 0.4642000198364258,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540232657,
+    "packets": 35,
+    "auc": 0.5,
+    "flagged": true,
+    "seconds_to_flag": 0.37500810623168945,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540229442,
+    "packets": 36,
+    "auc": 0.5,
+    "flagged": true,
+    "seconds_to_flag": 0.28938889503479004,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540231049,
+    "packets": 35,
+    "auc": 0.5,
+    "flagged": true,
+    "seconds_to_flag": 0.36520910263061523,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540244228,
+    "packets": 76,
+    "auc": 0.5,
+    "flagged": true,
+    "seconds_to_flag": 2.710742950439453,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540252626,
+    "packets": 74,
+    "auc": 0.5,
+    "flagged": true,
+    "seconds_to_flag": 2.345278024673462,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540254243,
+    "packets": 72,
+    "auc": 0.5,
+    "flagged": true,
+    "seconds_to_flag": 0.7009189128875732,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "Smurf1L2D2L",
+    "start": 1540279892,
+    "packets": 645,
+    "auc": 0.5,
+    "flagged": true,
+    "seconds_to_flag": 0.7000319957733154,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "Smurf10L2D2L",
+    "start": 1540281500,
+    "packets": 4054,
+    "auc": 0.5,
+    "flagged": true,
+    "seconds_to_flag": 0.403886079788208,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "Smurf100L2D2L",
+    "start": 1540283108,
+    "packets": 10286,
+    "auc": 0.5,
+    "flagged": true,
+    "seconds_to_flag": 2.474181890487671,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540300287,
+    "packets": 74,
+    "auc": 0.5,
+    "flagged": true,
+    "seconds_to_flag": 6.40698504447937,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540300897,
+    "packets": 69,
+    "auc": 0.5,
+    "flagged": true,
+    "seconds_to_flag": 22.00870108604431,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540301508,
+    "packets": 70,
+    "auc": 0.5,
+    "flagged": true,
+    "seconds_to_flag": 2.6487300395965576,
+    "share_flagged": 1.0
+   }
+  ],
+  "infer_ms_median": 0.23620000001756125,
+  "infer_ms_p99": 0.6154000000151427,
+  "capture_packets_per_s": 0.2810906307539696,
+  "engine_packets_per_s": 4172.87728416475
+ },
+ {
+  "device": "lifx",
+  "mac": "d0:73:d5:01:83:08",
+  "view": "out",
+  "config": "engine",
+  "release": "on",
+  "normal_day_packets": 15205,
+  "attack_day_packets": 38600,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.028991109393119444,
+  "episodes": [
+   {
+    "label": "PingOfDeath1L2D",
+    "start": 1540259613,
+    "packets": 642,
+    "auc": 0.9802175567509245,
+    "flagged": true,
+    "seconds_to_flag": 25.42984700202942,
+    "share_flagged": 0.9610591900311527
+   },
+   {
+    "label": "PingOfDeath10L2D",
+    "start": 1540261222,
+    "packets": 4065,
+    "auc": 0.9852654320899606,
+    "flagged": true,
+    "seconds_to_flag": 3.1977930068969727,
+    "share_flagged": 0.9948339483394834
+   },
+   {
+    "label": "PingOfDeath100L2D",
+    "start": 1540262834,
+    "packets": 8019,
+    "auc": 0.985585849860929,
+    "flagged": true,
+    "seconds_to_flag": 2.886775016784668,
+    "share_flagged": 0.996009477490959
+   },
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540232657,
+    "packets": 35,
+    "auc": 0.4775802087359876,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540229442,
+    "packets": 36,
+    "auc": 0.557912425374737,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540231049,
+    "packets": 35,
+    "auc": 0.4775802087359876,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540244228,
+    "packets": 76,
+    "auc": 0.503182028563872,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540252626,
+    "packets": 74,
+    "auc": 0.4775802087359876,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540254243,
+    "packets": 72,
+    "auc": 0.4775802087359876,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Smurf1L2D2L",
+    "start": 1540279892,
+    "packets": 645,
+    "auc": 0.9813081507717478,
+    "flagged": true,
+    "seconds_to_flag": 14.38792610168457,
+    "share_flagged": 0.9736434108527132
+   },
+   {
+    "label": "Smurf10L2D2L",
+    "start": 1540281500,
+    "packets": 4054,
+    "auc": 0.9848833128108762,
+    "flagged": true,
+    "seconds_to_flag": 4.011781930923462,
+    "share_flagged": 0.9938332511100147
+   },
+   {
+    "label": "Smurf100L2D2L",
+    "start": 1540283108,
+    "packets": 10286,
+    "auc": 0.985784923811387,
+    "flagged": true,
+    "seconds_to_flag": 4.50760293006897,
+    "share_flagged": 0.9969861948279215
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540300287,
+    "packets": 74,
+    "auc": 0.5100293567630251,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540300897,
+    "packets": 69,
+    "auc": 0.4845296717702223,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540301508,
+    "packets": 70,
+    "auc": 0.4775802087359876,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   }
+  ],
+  "infer_ms_median": 0.5930999999463893,
+  "infer_ms_p99": 1.831080000006295,
+  "capture_packets_per_s": 0.2810906307539696,
+  "engine_packets_per_s": 1417.0527855678406
+ },
+ {
+  "device": "lifx",
+  "mac": "d0:73:d5:01:83:08",
+  "view": "out",
+  "config": "engine",
+  "release": "fresh",
+  "normal_day_packets": 15205,
+  "attack_day_packets": 38600,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.02241979126401237,
+  "episodes": [
+   {
+    "label": "PingOfDeath1L2D",
+    "start": 1540259613,
+    "packets": 642,
+    "auc": 0.9843527787511726,
+    "flagged": true,
+    "seconds_to_flag": 37.01910591125488,
+    "share_flagged": 0.9439252336448598
+   },
+   {
+    "label": "PingOfDeath10L2D",
+    "start": 1540261222,
+    "packets": 4065,
+    "auc": 0.9898382773932107,
+    "flagged": true,
+    "seconds_to_flag": 4.468172073364258,
+    "share_flagged": 0.9923739237392374
+   },
+   {
+    "label": "PingOfDeath100L2D",
+    "start": 1540262834,
+    "packets": 8019,
+    "auc": 0.9901728369995633,
+    "flagged": true,
+    "seconds_to_flag": 3.9057769775390625,
+    "share_flagged": 0.9942636238932535
+   },
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540232657,
+    "packets": 35,
+    "auc": 0.4775802087359876,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540229442,
+    "packets": 36,
+    "auc": 0.5578963192028519,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540231049,
+    "packets": 35,
+    "auc": 0.4775802087359876,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540244228,
+    "packets": 76,
+    "auc": 0.503182028563872,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540252626,
+    "packets": 74,
+    "auc": 0.4775802087359876,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540254243,
+    "packets": 72,
+    "auc": 0.4775802087359876,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Smurf1L2D2L",
+    "start": 1540279892,
+    "packets": 645,
+    "auc": 0.9855365078223557,
+    "flagged": true,
+    "seconds_to_flag": 22.79316997528076,
+    "share_flagged": 0.9612403100775194
+   },
+   {
+    "label": "Smurf10L2D2L",
+    "start": 1540281500,
+    "packets": 4054,
+    "auc": 0.9894423685731607,
+    "flagged": true,
+    "seconds_to_flag": 5.376785039901733,
+    "share_flagged": 0.9913665515540208
+   },
+   {
+    "label": "Smurf100L2D2L",
+    "start": 1540283108,
+    "packets": 10286,
+    "auc": 0.9903866728909207,
+    "flagged": true,
+    "seconds_to_flag": 5.201351881027222,
+    "share_flagged": 0.995819560567762
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540300287,
+    "packets": 74,
+    "auc": 0.5100293567630251,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540300897,
+    "packets": 69,
+    "auc": 0.4845296717702223,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540301508,
+    "packets": 70,
+    "auc": 0.4775802087359876,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   }
+  ],
+  "infer_ms_median": 0.5491000000574786,
+  "infer_ms_p99": 1.3312919999452786,
+  "capture_packets_per_s": 0.2810906307539696,
+  "engine_packets_per_s": 1525.8327482845348
+ },
+ {
+  "device": "lifx",
+  "mac": "d0:73:d5:01:83:08",
+  "view": "out",
+  "config": "s4",
+  "release": "off",
+  "normal_day_packets": 15205,
+  "attack_day_packets": 38600,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.004541940471588713,
+  "episodes": [
+   {
+    "label": "PingOfDeath1L2D",
+    "start": 1540259613,
+    "packets": 642,
+    "auc": 0.9537953065109878,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "PingOfDeath10L2D",
+    "start": 1540261222,
+    "packets": 4065,
+    "auc": 0.9927211989553216,
+    "flagged": true,
+    "seconds_to_flag": 16.039040088653564,
+    "share_flagged": 0.9731857318573186
+   },
+   {
+    "label": "PingOfDeath100L2D",
+    "start": 1540262834,
+    "packets": 8019,
+    "auc": 0.9963210562968613,
+    "flagged": true,
+    "seconds_to_flag": 7.566725015640259,
+    "share_flagged": 0.9881531363012844
+   },
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540232657,
+    "packets": 35,
+    "auc": 0.6490474349770832,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540229442,
+    "packets": 36,
+    "auc": 0.6175441845982047,
+    "flagged": true,
+    "seconds_to_flag": 337.0819709300995,
+    "share_flagged": 0.19444444444444445
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540231049,
+    "packets": 35,
+    "auc": 0.7642387762990778,
+    "flagged": true,
+    "seconds_to_flag": 231.0662190914154,
+    "share_flagged": 0.2
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540244228,
+    "packets": 76,
+    "auc": 0.491254348666409,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540252626,
+    "packets": 74,
+    "auc": 0.491254348666409,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540254243,
+    "packets": 72,
+    "auc": 0.491254348666409,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Smurf1L2D2L",
+    "start": 1540279892,
+    "packets": 645,
+    "auc": 0.9477198155356389,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Smurf10L2D2L",
+    "start": 1540281500,
+    "packets": 4054,
+    "auc": 0.9934439855152198,
+    "flagged": true,
+    "seconds_to_flag": 16.3556649684906,
+    "share_flagged": 0.9731129748396645
+   },
+   {
+    "label": "Smurf100L2D2L",
+    "start": 1540283108,
+    "packets": 10286,
+    "auc": 0.9962047886946661,
+    "flagged": true,
+    "seconds_to_flag": 8.835928916931152,
+    "share_flagged": 0.9896947307019249
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540300287,
+    "packets": 74,
+    "auc": 0.491254348666409,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540300897,
+    "packets": 69,
+    "auc": 0.491254348666409,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540301508,
+    "packets": 70,
+    "auc": 0.491254348666409,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   }
+  ],
+  "infer_ms_median": 0.6624999999758074,
+  "infer_ms_p99": 1.4347919999727308,
+  "capture_packets_per_s": 0.2810906307539696,
+  "engine_packets_per_s": 1366.8773598692796
+ },
+ {
+  "device": "lifx",
+  "mac": "d0:73:d5:01:83:08",
+  "view": "out",
+  "config": "s4",
+  "release": "on",
+  "normal_day_packets": 15205,
+  "attack_day_packets": 38600,
+  "normal_day_fpr": 0.0007968127490039841,
+  "normal_day_alarms_per_day": 2.005559414441092,
+  "attack_day_normal_fpr": 0.018940858136838035,
+  "episodes": [
+   {
+    "label": "PingOfDeath1L2D",
+    "start": 1540259613,
+    "packets": 642,
+    "auc": 0.9912025680764234,
+    "flagged": true,
+    "seconds_to_flag": 14.891426086425781,
+    "share_flagged": 0.9766355140186916
+   },
+   {
+    "label": "PingOfDeath10L2D",
+    "start": 1540261222,
+    "packets": 4065,
+    "auc": 0.9934476764558909,
+    "flagged": true,
+    "seconds_to_flag": 4.172110080718994,
+    "share_flagged": 0.9928659286592866
+   },
+   {
+    "label": "PingOfDeath100L2D",
+    "start": 1540262834,
+    "packets": 8019,
+    "auc": 0.9938121328871375,
+    "flagged": true,
+    "seconds_to_flag": 1.327549934387207,
+    "share_flagged": 0.9985035540591096
+   },
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540232657,
+    "packets": 35,
+    "auc": 0.7517725992600365,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540229442,
+    "packets": 36,
+    "auc": 0.6297110552763819,
+    "flagged": true,
+    "seconds_to_flag": 337.0819709300995,
+    "share_flagged": 0.2222222222222222
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540231049,
+    "packets": 35,
+    "auc": 0.756344911370037,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540244228,
+    "packets": 76,
+    "auc": 0.5450074257929323,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540252626,
+    "packets": 74,
+    "auc": 0.4741979126401237,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540254243,
+    "packets": 72,
+    "auc": 0.4741979126401237,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Smurf1L2D2L",
+    "start": 1540279892,
+    "packets": 645,
+    "auc": 0.9906062812572103,
+    "flagged": true,
+    "seconds_to_flag": 29.085154056549072,
+    "share_flagged": 0.951937984496124
+   },
+   {
+    "label": "Smurf10L2D2L",
+    "start": 1540281500,
+    "packets": 4054,
+    "auc": 0.9935003610897263,
+    "flagged": true,
+    "seconds_to_flag": 2.672800064086914,
+    "share_flagged": 0.9960532807104094
+   },
+   {
+    "label": "Smurf100L2D2L",
+    "start": 1540283108,
+    "packets": 10286,
+    "auc": 0.993824418311964,
+    "flagged": true,
+    "seconds_to_flag": 3.5411839485168457,
+    "share_flagged": 0.9986389266964807
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540300287,
+    "packets": 74,
+    "auc": 0.5524987202122881,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540300897,
+    "packets": 69,
+    "auc": 0.4741979126401237,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540301508,
+    "packets": 70,
+    "auc": 0.4741979126401237,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   }
+  ],
+  "infer_ms_median": 0.7402999999612803,
+  "infer_ms_p99": 1.694700000030025,
+  "capture_packets_per_s": 0.2810906307539696,
+  "engine_packets_per_s": 1240.7318621247648
+ },
+ {
+  "device": "lifx",
+  "mac": "d0:73:d5:01:83:08",
+  "view": "out",
+  "config": "s4",
+  "release": "fresh",
+  "normal_day_packets": 15205,
+  "attack_day_packets": 38600,
+  "normal_day_fpr": 0.0009296148738379814,
+  "normal_day_alarms_per_day": 2.005559414441092,
+  "attack_day_normal_fpr": 0.018650947042906842,
+  "episodes": [
+   {
+    "label": "PingOfDeath1L2D",
+    "start": 1540259613,
+    "packets": 642,
+    "auc": 0.9905775883972944,
+    "flagged": true,
+    "seconds_to_flag": 14.891426086425781,
+    "share_flagged": 0.9766355140186916
+   },
+   {
+    "label": "PingOfDeath10L2D",
+    "start": 1540261222,
+    "packets": 4065,
+    "auc": 0.9928248133467032,
+    "flagged": true,
+    "seconds_to_flag": 4.024117946624756,
+    "share_flagged": 0.9931119311193112
+   },
+   {
+    "label": "PingOfDeath100L2D",
+    "start": 1540262834,
+    "packets": 8019,
+    "auc": 0.9931843235863337,
+    "flagged": true,
+    "seconds_to_flag": 1.327549934387207,
+    "share_flagged": 0.9985035540591096
+   },
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540232657,
+    "packets": 35,
+    "auc": 0.7518140151305981,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540229442,
+    "packets": 36,
+    "auc": 0.6294828845080102,
+    "flagged": true,
+    "seconds_to_flag": 337.0819709300995,
+    "share_flagged": 0.2222222222222222
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540231049,
+    "packets": 35,
+    "auc": 0.7561102214368546,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice1L2D",
+    "start": 1540244228,
+    "packets": 76,
+    "auc": 0.5448828148841373,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10L2D",
+    "start": 1540252626,
+    "packets": 74,
+    "auc": 0.4741012756088133,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice100L2D",
+    "start": 1540254243,
+    "packets": 72,
+    "auc": 0.4741012756088133,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Smurf1L2D2L",
+    "start": 1540279892,
+    "packets": 645,
+    "auc": 0.9900105027223176,
+    "flagged": true,
+    "seconds_to_flag": 29.085154056549072,
+    "share_flagged": 0.951937984496124
+   },
+   {
+    "label": "Smurf10L2D2L",
+    "start": 1540281500,
+    "packets": 4054,
+    "auc": 0.9928732573153803,
+    "flagged": true,
+    "seconds_to_flag": 2.672800064086914,
+    "share_flagged": 0.9960532807104094
+   },
+   {
+    "label": "Smurf100L2D2L",
+    "start": 1540283108,
+    "packets": 10286,
+    "auc": 0.993196846006307,
+    "flagged": true,
+    "seconds_to_flag": 3.5411839485168457,
+    "share_flagged": 0.9986389266964807
+   },
+   {
+    "label": "UdpDevice1W2D",
+    "start": 1540300287,
+    "packets": 74,
+    "auc": 0.5522453744815554,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice10W2D",
+    "start": 1540300897,
+    "packets": 69,
+    "auc": 0.4741012756088133,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "UdpDevice100W2D",
+    "start": 1540301508,
+    "packets": 70,
+    "auc": 0.4741012756088133,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   }
+  ],
+  "infer_ms_median": 0.7739000000128726,
+  "infer_ms_p99": 1.63069599996561,
+  "capture_packets_per_s": 0.2810906307539696,
+  "engine_packets_per_s": 1156.0195231056875
+ },
+ {
+  "device": "chromecast",
+  "mac": "f4:f5:d8:8f:0a:3c",
+  "view": "in",
+  "config": "engine",
+  "release": "off",
+  "normal_day_packets": 164268,
+  "attack_day_packets": 336359,
+  "normal_day_fpr": 0.07796964281219322,
+  "normal_day_alarms_per_day": 70.21043328220308,
+  "attack_day_normal_fpr": 0.1084465910367292,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540222987,
+    "packets": 6495,
+    "auc": 0.9226840444105222,
+    "flagged": true,
+    "seconds_to_flag": 62.42786192893982,
+    "share_flagged": 0.9240954580446498
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540219772,
+    "packets": 846,
+    "auc": 0.34174497984449687,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540221380,
+    "packets": 3804,
+    "auc": 0.7985636977166256,
+    "flagged": true,
+    "seconds_to_flag": 56.22284698486328,
+    "share_flagged": 0.24369085173501578
+   },
+   {
+    "label": "TcpSynDevice1L2D",
+    "start": 1540269173,
+    "packets": 2272,
+    "auc": 0.5066237044444585,
+    "flagged": true,
+    "seconds_to_flag": 547.4820580482483,
+    "share_flagged": 0.08626760563380281
+   },
+   {
+    "label": "TcpSynDevice10L2D",
+    "start": 1540270783,
+    "packets": 9378,
+    "auc": 0.9514073867614667,
+    "flagged": true,
+    "seconds_to_flag": 34.89990711212158,
+    "share_flagged": 0.9475367882277671
+   },
+   {
+    "label": "TcpSynDevice100L2D",
+    "start": 1540272392,
+    "packets": 20571,
+    "auc": 0.9652405767428477,
+    "flagged": true,
+    "seconds_to_flag": 13.938736915588379,
+    "share_flagged": 0.9786106654999757
+   },
+   {
+    "label": "TcpSynReflection100L2D2L",
+    "start": 1540277898,
+    "packets": 21080,
+    "auc": 0.9646282282628226,
+    "flagged": true,
+    "seconds_to_flag": 13.461865901947021,
+    "share_flagged": 0.977561669829222
+   },
+   {
+    "label": "TcpSynReflection1L2D2L",
+    "start": 1540274680,
+    "packets": 2414,
+    "auc": 0.5434871998304184,
+    "flagged": true,
+    "seconds_to_flag": 1.0977559089660645,
+    "share_flagged": 0.2203811101905551
+   },
+   {
+    "label": "TcpSynReflection10L2D2L",
+    "start": 1540276290,
+    "packets": 9044,
+    "auc": 0.9609596635365683,
+    "flagged": true,
+    "seconds_to_flag": 34.769834995269775,
+    "share_flagged": 0.9469261388766033
+   },
+   {
+    "label": "Ssdp100L2D2L",
+    "start": 1540288528,
+    "packets": 980,
+    "auc": 0.41989078944318753,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp1L2D2L",
+    "start": 1540285311,
+    "packets": 625,
+    "auc": 0.3894068566151235,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp10L2D2L",
+    "start": 1540286919,
+    "packets": 725,
+    "auc": 0.3718487719710477,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp100L2D2W",
+    "start": 1540291862,
+    "packets": 1161,
+    "auc": 0.4752257954579792,
+    "flagged": true,
+    "seconds_to_flag": 587.3471429347992,
+    "share_flagged": 0.06373815676141258
+   },
+   {
+    "label": "Ssdp1L2D2W",
+    "start": 1540290643,
+    "packets": 2142,
+    "auc": 0.5561602081229196,
+    "flagged": true,
+    "seconds_to_flag": 110.37668490409851,
+    "share_flagged": 0.12464985994397759
+   },
+   {
+    "label": "Ssdp10L2D2W",
+    "start": 1540291252,
+    "packets": 1518,
+    "auc": 0.5444384337295374,
+    "flagged": true,
+    "seconds_to_flag": 229.06465697288513,
+    "share_flagged": 0.13504611330698288
+   },
+   {
+    "label": "Ssdp100W2D2W",
+    "start": 1540315870,
+    "packets": 12742,
+    "auc": 0.9586108409633344,
+    "flagged": true,
+    "seconds_to_flag": 23.236268997192383,
+    "share_flagged": 0.9639773975827971
+   },
+   {
+    "label": "Ssdp1W2D2W",
+    "start": 1540313470,
+    "packets": 1951,
+    "auc": 0.44223729990096383,
+    "flagged": true,
+    "seconds_to_flag": 562.2315270900726,
+    "share_flagged": 0.08918503331624808
+   },
+   {
+    "label": "Ssdp10W2D2W",
+    "start": 1540314670,
+    "packets": 5518,
+    "auc": 0.884242389255625,
+    "flagged": true,
+    "seconds_to_flag": 57.852729082107544,
+    "share_flagged": 0.9108372598767669
+   },
+   {
+    "label": "TcpSynReflection100W2D2W",
+    "start": 1540311495,
+    "packets": 24391,
+    "auc": 0.9665473490930315,
+    "flagged": true,
+    "seconds_to_flag": 12.109133958816528,
+    "share_flagged": 0.9815915706613095
+   },
+   {
+    "label": "TcpSynReflection1W2D2W",
+    "start": 1540309095,
+    "packets": 2076,
+    "auc": 0.4652730601345701,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynReflection10W2D2W",
+    "start": 1540310295,
+    "packets": 9757,
+    "auc": 0.9526883861149916,
+    "flagged": true,
+    "seconds_to_flag": 32.71834397315979,
+    "share_flagged": 0.9512145126575792
+   },
+   {
+    "label": "TcpSynDevice1W2D",
+    "start": 1540293174,
+    "packets": 2292,
+    "auc": 0.4916373240682859,
+    "flagged": true,
+    "seconds_to_flag": 124.45584392547607,
+    "share_flagged": 0.0693717277486911
+   },
+   {
+    "label": "TcpSynDevice10W2D",
+    "start": 1540293784,
+    "packets": 9578,
+    "auc": 0.972885569346593,
+    "flagged": true,
+    "seconds_to_flag": 5.865329027175903,
+    "share_flagged": 0.9921695552307371
+   },
+   {
+    "label": "TcpSynDevice100W2D",
+    "start": 1540294394,
+    "packets": 24745,
+    "auc": 0.9745092166186179,
+    "flagged": true,
+    "seconds_to_flag": 0.7494189739227295,
+    "share_flagged": 1.0
+   }
+  ],
+  "infer_ms_median": 0.4157000000759581,
+  "infer_ms_p99": 0.6889739999746771,
+  "capture_packets_per_s": 2.615826193656155,
+  "engine_packets_per_s": 2735.0276849873976
+ },
+ {
+  "device": "chromecast",
+  "mac": "f4:f5:d8:8f:0a:3c",
+  "view": "in",
+  "config": "engine",
+  "release": "on",
+  "normal_day_packets": 164268,
+  "attack_day_packets": 336359,
+  "normal_day_fpr": 0.3043899614871498,
+  "normal_day_alarms_per_day": 112.33669325152493,
+  "attack_day_normal_fpr": 0.20489348159796322,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540222987,
+    "packets": 6495,
+    "auc": 0.4326058901893552,
+    "flagged": true,
+    "seconds_to_flag": 126.2247040271759,
+    "share_flagged": 0.19414934565050038
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540219772,
+    "packets": 846,
+    "auc": 0.594719147980241,
+    "flagged": true,
+    "seconds_to_flag": 0.6429369449615479,
+    "share_flagged": 0.49527186761229314
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540221380,
+    "packets": 3804,
+    "auc": 0.8919705265931869,
+    "flagged": true,
+    "seconds_to_flag": 0.8948619365692139,
+    "share_flagged": 0.9960567823343849
+   },
+   {
+    "label": "TcpSynDevice1L2D",
+    "start": 1540269173,
+    "packets": 2272,
+    "auc": 0.3578030387872808,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice10L2D",
+    "start": 1540270783,
+    "packets": 9378,
+    "auc": 0.5977313597836819,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice100L2D",
+    "start": 1540272392,
+    "packets": 20571,
+    "auc": 0.7085272436203143,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynReflection100L2D2L",
+    "start": 1540277898,
+    "packets": 21080,
+    "auc": 0.9138187562136001,
+    "flagged": true,
+    "seconds_to_flag": 30.385677099227905,
+    "share_flagged": 0.9499525616698292
+   },
+   {
+    "label": "TcpSynReflection1L2D2L",
+    "start": 1540274680,
+    "packets": 2414,
+    "auc": 0.8957963910213,
+    "flagged": true,
+    "seconds_to_flag": 1.0977559089660645,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "TcpSynReflection10L2D2L",
+    "start": 1540276290,
+    "packets": 9044,
+    "auc": 0.922800678922211,
+    "flagged": true,
+    "seconds_to_flag": 0.8438360691070557,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "Ssdp100L2D2L",
+    "start": 1540288528,
+    "packets": 980,
+    "auc": 0.6059951064929323,
+    "flagged": true,
+    "seconds_to_flag": 48.017422914505005,
+    "share_flagged": 0.47551020408163264
+   },
+   {
+    "label": "Ssdp1L2D2L",
+    "start": 1540285311,
+    "packets": 625,
+    "auc": 0.4360054663222135,
+    "flagged": true,
+    "seconds_to_flag": 124.11831498146057,
+    "share_flagged": 0.3136
+   },
+   {
+    "label": "Ssdp10L2D2L",
+    "start": 1540286919,
+    "packets": 725,
+    "auc": 0.5347781431460316,
+    "flagged": true,
+    "seconds_to_flag": 208.84069395065308,
+    "share_flagged": 0.34620689655172415
+   },
+   {
+    "label": "Ssdp100L2D2W",
+    "start": 1540291862,
+    "packets": 1161,
+    "auc": 0.30164004715726533,
+    "flagged": true,
+    "seconds_to_flag": 468.7020490169525,
+    "share_flagged": 0.06201550387596899
+   },
+   {
+    "label": "Ssdp1L2D2W",
+    "start": 1540290643,
+    "packets": 2142,
+    "auc": 0.5617334116077655,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp10L2D2W",
+    "start": 1540291252,
+    "packets": 1518,
+    "auc": 0.5730795375352169,
+    "flagged": true,
+    "seconds_to_flag": 510.1170699596405,
+    "share_flagged": 0.001976284584980237
+   },
+   {
+    "label": "Ssdp100W2D2W",
+    "start": 1540315870,
+    "packets": 12742,
+    "auc": 0.9194376887666343,
+    "flagged": true,
+    "seconds_to_flag": 0.6123089790344238,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "Ssdp1W2D2W",
+    "start": 1540313470,
+    "packets": 1951,
+    "auc": 0.7934818055399073,
+    "flagged": true,
+    "seconds_to_flag": 0.3092811107635498,
+    "share_flagged": 0.7775499743721168
+   },
+   {
+    "label": "Ssdp10W2D2W",
+    "start": 1540314670,
+    "packets": 5518,
+    "auc": 0.8957203865603116,
+    "flagged": true,
+    "seconds_to_flag": 0.4485659599304199,
+    "share_flagged": 0.9427328742297933
+   },
+   {
+    "label": "TcpSynReflection100W2D2W",
+    "start": 1540311495,
+    "packets": 24391,
+    "auc": 0.8423833655451988,
+    "flagged": true,
+    "seconds_to_flag": 49.4052619934082,
+    "share_flagged": 0.9213644377024313
+   },
+   {
+    "label": "TcpSynReflection1W2D2W",
+    "start": 1540309095,
+    "packets": 2076,
+    "auc": 0.697437119512081,
+    "flagged": true,
+    "seconds_to_flag": 0.48559093475341797,
+    "share_flagged": 0.6970134874759152
+   },
+   {
+    "label": "TcpSynReflection10W2D2W",
+    "start": 1540310295,
+    "packets": 9757,
+    "auc": 0.8437280016625857,
+    "flagged": true,
+    "seconds_to_flag": 0.700908899307251,
+    "share_flagged": 0.9491647022650405
+   },
+   {
+    "label": "TcpSynDevice1W2D",
+    "start": 1540293174,
+    "packets": 2292,
+    "auc": 0.8356562041855413,
+    "flagged": true,
+    "seconds_to_flag": 0.6262381076812744,
+    "share_flagged": 0.6732111692844677
+   },
+   {
+    "label": "TcpSynDevice10W2D",
+    "start": 1540293784,
+    "packets": 9578,
+    "auc": 0.9205171238091144,
+    "flagged": true,
+    "seconds_to_flag": 0.6683509349822998,
+    "share_flagged": 0.9936312382543329
+   },
+   {
+    "label": "TcpSynDevice100W2D",
+    "start": 1540294394,
+    "packets": 24745,
+    "auc": 0.922800678922211,
+    "flagged": true,
+    "seconds_to_flag": 0.7494189739227295,
+    "share_flagged": 1.0
+   }
+  ],
+  "infer_ms_median": 0.17100000002301385,
+  "infer_ms_p99": 0.93760000001339,
+  "capture_packets_per_s": 2.615826193656155,
+  "engine_packets_per_s": 4496.013486421468
+ },
+ {
+  "device": "chromecast",
+  "mac": "f4:f5:d8:8f:0a:3c",
+  "view": "in",
+  "config": "engine",
+  "release": "fresh",
+  "normal_day_packets": 164268,
+  "attack_day_packets": 336359,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.022089932232580777,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540222987,
+    "packets": 6495,
+    "auc": 0.6548767447919691,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540219772,
+    "packets": 846,
+    "auc": 0.6350678161008052,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540221380,
+    "packets": 3804,
+    "auc": 0.616816559823268,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice1L2D",
+    "start": 1540269173,
+    "packets": 2272,
+    "auc": 0.5334872370635384,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice10L2D",
+    "start": 1540270783,
+    "packets": 9378,
+    "auc": 0.7305801299341114,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice100L2D",
+    "start": 1540272392,
+    "packets": 20571,
+    "auc": 0.9367919468629123,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynReflection100L2D2L",
+    "start": 1540277898,
+    "packets": 21080,
+    "auc": 0.9452499073517755,
+    "flagged": true,
+    "seconds_to_flag": 167.58327388763428,
+    "share_flagged": 0.0008064516129032258
+   },
+   {
+    "label": "TcpSynReflection1L2D2L",
+    "start": 1540274680,
+    "packets": 2414,
+    "auc": 0.9637601948373403,
+    "flagged": true,
+    "seconds_to_flag": 1.0977559089660645,
+    "share_flagged": 0.3475559237779619
+   },
+   {
+    "label": "TcpSynReflection10L2D2L",
+    "start": 1540276290,
+    "packets": 9044,
+    "auc": 0.9912051883363819,
+    "flagged": true,
+    "seconds_to_flag": 3.870171070098877,
+    "share_flagged": 0.9932551968155683
+   },
+   {
+    "label": "Ssdp100L2D2L",
+    "start": 1540288528,
+    "packets": 980,
+    "auc": 0.6676630663872123,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp1L2D2L",
+    "start": 1540285311,
+    "packets": 625,
+    "auc": 0.7298634318020143,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp10L2D2L",
+    "start": 1540286919,
+    "packets": 725,
+    "auc": 0.7435256401152825,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp100L2D2W",
+    "start": 1540291862,
+    "packets": 1161,
+    "auc": 0.5843463596286803,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp1L2D2W",
+    "start": 1540290643,
+    "packets": 2142,
+    "auc": 0.48610710836183413,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp10L2D2W",
+    "start": 1540291252,
+    "packets": 1518,
+    "auc": 0.517918612420832,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp100W2D2W",
+    "start": 1540315870,
+    "packets": 12742,
+    "auc": 0.9042833470923926,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp1W2D2W",
+    "start": 1540313470,
+    "packets": 1951,
+    "auc": 0.9277911899815475,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp10W2D2W",
+    "start": 1540314670,
+    "packets": 5518,
+    "auc": 0.7992196132749445,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynReflection100W2D2W",
+    "start": 1540311495,
+    "packets": 24391,
+    "auc": 0.9594605286669013,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynReflection1W2D2W",
+    "start": 1540309095,
+    "packets": 2076,
+    "auc": 0.602183962511536,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynReflection10W2D2W",
+    "start": 1540310295,
+    "packets": 9757,
+    "auc": 0.8557803656010422,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice1W2D",
+    "start": 1540293174,
+    "packets": 2292,
+    "auc": 0.7184631728065378,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice10W2D",
+    "start": 1540293784,
+    "packets": 9578,
+    "auc": 0.910206225120753,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice100W2D",
+    "start": 1540294394,
+    "packets": 24745,
+    "auc": 0.8943242036738087,
+    "flagged": true,
+    "seconds_to_flag": 598.0817189216614,
+    "share_flagged": 0.018266316427561123
+   }
+  ],
+  "infer_ms_median": 0.2127999999856911,
+  "infer_ms_p99": 0.8392220000496281,
+  "capture_packets_per_s": 2.615826193656155,
+  "engine_packets_per_s": 3433.7606508760405
+ },
+ {
+  "device": "chromecast",
+  "mac": "f4:f5:d8:8f:0a:3c",
+  "view": "in",
+  "config": "s4",
+  "release": "off",
+  "normal_day_packets": 164268,
+  "attack_day_packets": 336359,
+  "normal_day_fpr": 0.08523170639615375,
+  "normal_day_alarms_per_day": 72.21644566169459,
+  "attack_day_normal_fpr": 0.11667103473236237,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540222987,
+    "packets": 6495,
+    "auc": 0.9156315479853178,
+    "flagged": true,
+    "seconds_to_flag": 60.8878059387207,
+    "share_flagged": 0.9262509622786759
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540219772,
+    "packets": 846,
+    "auc": 0.22235638424001897,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540221380,
+    "packets": 3804,
+    "auc": 0.7312863243507346,
+    "flagged": true,
+    "seconds_to_flag": 53.38761591911316,
+    "share_flagged": 0.2557833859095689
+   },
+   {
+    "label": "TcpSynDevice1L2D",
+    "start": 1540269173,
+    "packets": 2272,
+    "auc": 0.40937033668338485,
+    "flagged": true,
+    "seconds_to_flag": 547.4810318946838,
+    "share_flagged": 0.09198943661971831
+   },
+   {
+    "label": "TcpSynDevice10L2D",
+    "start": 1540270783,
+    "packets": 9378,
+    "auc": 0.9451223386834798,
+    "flagged": true,
+    "seconds_to_flag": 33.86081004142761,
+    "share_flagged": 0.9489230113030497
+   },
+   {
+    "label": "TcpSynDevice100L2D",
+    "start": 1540272392,
+    "packets": 20571,
+    "auc": 0.9615445419449175,
+    "flagged": true,
+    "seconds_to_flag": 13.529860973358154,
+    "share_flagged": 0.9792426231102037
+   },
+   {
+    "label": "TcpSynReflection100L2D2L",
+    "start": 1540277898,
+    "packets": 21080,
+    "auc": 0.960804055274775,
+    "flagged": true,
+    "seconds_to_flag": 13.229774951934814,
+    "share_flagged": 0.9781783681214421
+   },
+   {
+    "label": "TcpSynReflection1L2D2L",
+    "start": 1540274680,
+    "packets": 2414,
+    "auc": 0.4552088338139343,
+    "flagged": true,
+    "seconds_to_flag": 1.0977559089660645,
+    "share_flagged": 0.22576636288318144
+   },
+   {
+    "label": "TcpSynReflection10L2D2L",
+    "start": 1540276290,
+    "packets": 9044,
+    "auc": 0.9563879664810309,
+    "flagged": true,
+    "seconds_to_flag": 18.873755931854248,
+    "share_flagged": 0.9488058381247235
+   },
+   {
+    "label": "Ssdp100L2D2L",
+    "start": 1540288528,
+    "packets": 980,
+    "auc": 0.41892817855735653,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp1L2D2L",
+    "start": 1540285311,
+    "packets": 625,
+    "auc": 0.32122293359292126,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp10L2D2L",
+    "start": 1540286919,
+    "packets": 725,
+    "auc": 0.32280663068069093,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp100L2D2W",
+    "start": 1540291862,
+    "packets": 1161,
+    "auc": 0.4989832059994079,
+    "flagged": true,
+    "seconds_to_flag": 587.3453381061554,
+    "share_flagged": 0.07493540051679587
+   },
+   {
+    "label": "Ssdp1L2D2W",
+    "start": 1540290643,
+    "packets": 2142,
+    "auc": 0.5875226998708178,
+    "flagged": true,
+    "seconds_to_flag": 110.37516808509827,
+    "share_flagged": 0.13678804855275445
+   },
+   {
+    "label": "Ssdp10L2D2W",
+    "start": 1540291252,
+    "packets": 1518,
+    "auc": 0.5208500218847244,
+    "flagged": true,
+    "seconds_to_flag": 229.06217789649963,
+    "share_flagged": 0.15217391304347827
+   },
+   {
+    "label": "Ssdp100W2D2W",
+    "start": 1540315870,
+    "packets": 12742,
+    "auc": 0.9537206701117588,
+    "flagged": true,
+    "seconds_to_flag": 22.53648805618286,
+    "share_flagged": 0.9649976455815413
+   },
+   {
+    "label": "Ssdp1W2D2W",
+    "start": 1540313470,
+    "packets": 1951,
+    "auc": 0.34182468097144375,
+    "flagged": true,
+    "seconds_to_flag": 562.2238581180573,
+    "share_flagged": 0.09584828293182983
+   },
+   {
+    "label": "Ssdp10W2D2W",
+    "start": 1540314670,
+    "packets": 5518,
+    "auc": 0.8763791432939643,
+    "flagged": true,
+    "seconds_to_flag": 56.28867292404175,
+    "share_flagged": 0.9131931859369337
+   },
+   {
+    "label": "TcpSynReflection100W2D2W",
+    "start": 1540311495,
+    "packets": 24391,
+    "auc": 0.9630533195611538,
+    "flagged": true,
+    "seconds_to_flag": 11.750664949417114,
+    "share_flagged": 0.9821245541388217
+   },
+   {
+    "label": "TcpSynReflection1W2D2W",
+    "start": 1540309095,
+    "packets": 2076,
+    "auc": 0.3690019442401084,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynReflection10W2D2W",
+    "start": 1540310295,
+    "packets": 9757,
+    "auc": 0.9467413944030961,
+    "flagged": true,
+    "seconds_to_flag": 31.89320707321167,
+    "share_flagged": 0.9525468894127294
+   },
+   {
+    "label": "TcpSynDevice1W2D",
+    "start": 1540293174,
+    "packets": 2292,
+    "auc": 0.40845776739330325,
+    "flagged": true,
+    "seconds_to_flag": 124.454598903656,
+    "share_flagged": 0.07504363001745201
+   },
+   {
+    "label": "TcpSynDevice10W2D",
+    "start": 1540293784,
+    "packets": 9578,
+    "auc": 0.9709705332109769,
+    "flagged": true,
+    "seconds_to_flag": 4.866419076919556,
+    "share_flagged": 0.9937356441845897
+   },
+   {
+    "label": "TcpSynDevice100W2D",
+    "start": 1540294394,
+    "packets": 24745,
+    "auc": 0.9724967863516667,
+    "flagged": true,
+    "seconds_to_flag": 0.7494189739227295,
+    "share_flagged": 1.0
+   }
+  ],
+  "infer_ms_median": 0.2945999999610649,
+  "infer_ms_p99": 0.8181999999965228,
+  "capture_packets_per_s": 2.615826193656155,
+  "engine_packets_per_s": 2725.3318108094245
+ },
+ {
+  "device": "chromecast",
+  "mac": "f4:f5:d8:8f:0a:3c",
+  "view": "in",
+  "config": "s4",
+  "release": "on",
+  "normal_day_packets": 164268,
+  "attack_day_packets": 336359,
+  "normal_day_fpr": 0.4393988974752687,
+  "normal_day_alarms_per_day": 116.34871801050797,
+  "attack_day_normal_fpr": 0.27201193105944316,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540222987,
+    "packets": 6495,
+    "auc": 0.6309890650593722,
+    "flagged": true,
+    "seconds_to_flag": 53.15709590911865,
+    "share_flagged": 0.4859122401847575
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540219772,
+    "packets": 846,
+    "auc": 0.9211532941455439,
+    "flagged": true,
+    "seconds_to_flag": 0.6429369449615479,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540221380,
+    "packets": 3804,
+    "auc": 0.6075299935917976,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice1L2D",
+    "start": 1540269173,
+    "packets": 2272,
+    "auc": 0.5469822543595845,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice10L2D",
+    "start": 1540270783,
+    "packets": 9378,
+    "auc": 0.9143144969586203,
+    "flagged": true,
+    "seconds_to_flag": 9.686059951782227,
+    "share_flagged": 0.9868841970569417
+   },
+   {
+    "label": "TcpSynDevice100L2D",
+    "start": 1540272392,
+    "packets": 20571,
+    "auc": 0.8195462864253239,
+    "flagged": true,
+    "seconds_to_flag": 21.770473957061768,
+    "share_flagged": 0.9378737057022021
+   },
+   {
+    "label": "TcpSynReflection100L2D2L",
+    "start": 1540277898,
+    "packets": 21080,
+    "auc": 0.6355536984467898,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynReflection1L2D2L",
+    "start": 1540274680,
+    "packets": 2414,
+    "auc": 0.48584064414353645,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynReflection10L2D2L",
+    "start": 1540276290,
+    "packets": 9044,
+    "auc": 0.6366429587810422,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp100L2D2L",
+    "start": 1540288528,
+    "packets": 980,
+    "auc": 0.2396178018925568,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp1L2D2L",
+    "start": 1540285311,
+    "packets": 625,
+    "auc": 0.4880268923084603,
+    "flagged": true,
+    "seconds_to_flag": 2.1382639408111572,
+    "share_flagged": 0.2144
+   },
+   {
+    "label": "Ssdp10L2D2L",
+    "start": 1540286919,
+    "packets": 725,
+    "auc": 0.7013663094320525,
+    "flagged": true,
+    "seconds_to_flag": 1.0442581176757812,
+    "share_flagged": 0.5365517241379311
+   },
+   {
+    "label": "Ssdp100L2D2W",
+    "start": 1540291862,
+    "packets": 1161,
+    "auc": 0.24873221287046607,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp1L2D2W",
+    "start": 1540290643,
+    "packets": 2142,
+    "auc": 0.25767165353292965,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp10L2D2W",
+    "start": 1540291252,
+    "packets": 1518,
+    "auc": 0.25907225581431637,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp100W2D2W",
+    "start": 1540315870,
+    "packets": 12742,
+    "auc": 0.6853651078912227,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp1W2D2W",
+    "start": 1540313470,
+    "packets": 1951,
+    "auc": 0.7137882732126358,
+    "flagged": true,
+    "seconds_to_flag": 0.3092811107635498,
+    "share_flagged": 0.6422347514095336
+   },
+   {
+    "label": "Ssdp10W2D2W",
+    "start": 1540314670,
+    "packets": 5518,
+    "auc": 0.8113770926801582,
+    "flagged": true,
+    "seconds_to_flag": 0.4578690528869629,
+    "share_flagged": 0.9055817325117796
+   },
+   {
+    "label": "TcpSynReflection100W2D2W",
+    "start": 1540311495,
+    "packets": 24391,
+    "auc": 0.8261410714132003,
+    "flagged": true,
+    "seconds_to_flag": 0.8329920768737793,
+    "share_flagged": 0.9999180025419212
+   },
+   {
+    "label": "TcpSynReflection1W2D2W",
+    "start": 1540309095,
+    "packets": 2076,
+    "auc": 0.724587046459699,
+    "flagged": true,
+    "seconds_to_flag": 0.48559093475341797,
+    "share_flagged": 0.6358381502890174
+   },
+   {
+    "label": "TcpSynReflection10W2D2W",
+    "start": 1540310295,
+    "packets": 9757,
+    "auc": 0.8190699216157618,
+    "flagged": true,
+    "seconds_to_flag": 0.556973934173584,
+    "share_flagged": 0.9798093676334939
+   },
+   {
+    "label": "TcpSynDevice1W2D",
+    "start": 1540293174,
+    "packets": 2292,
+    "auc": 0.2492218777211247,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice10W2D",
+    "start": 1540293784,
+    "packets": 9578,
+    "auc": 0.5378278710986485,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice100W2D",
+    "start": 1540294394,
+    "packets": 24745,
+    "auc": 0.5902661168151672,
+    "flagged": true,
+    "seconds_to_flag": 355.9620170593262,
+    "share_flagged": 0.17773287532834917
+   }
+  ],
+  "infer_ms_median": 0.19569999994928367,
+  "infer_ms_p99": 0.6393000001025939,
+  "capture_packets_per_s": 2.615826193656155,
+  "engine_packets_per_s": 3952.3909422250276
+ },
+ {
+  "device": "chromecast",
+  "mac": "f4:f5:d8:8f:0a:3c",
+  "view": "in",
+  "config": "s4",
+  "release": "fresh",
+  "normal_day_packets": 164268,
+  "attack_day_packets": 336359,
+  "normal_day_fpr": 0.2629697686711808,
+  "normal_day_alarms_per_day": 80.24049517966067,
+  "attack_day_normal_fpr": 0.18269746776991527,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540222987,
+    "packets": 6495,
+    "auc": 0.9286979668044877,
+    "flagged": true,
+    "seconds_to_flag": 13.603779077529907,
+    "share_flagged": 0.9964588144726713
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540219772,
+    "packets": 846,
+    "auc": 0.37457950176081284,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540221380,
+    "packets": 3804,
+    "auc": 0.5320810016149835,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice1L2D",
+    "start": 1540269173,
+    "packets": 2272,
+    "auc": 0.6286838361091205,
+    "flagged": true,
+    "seconds_to_flag": 1.7086749076843262,
+    "share_flagged": 0.2244718309859155
+   },
+   {
+    "label": "TcpSynDevice10L2D",
+    "start": 1540270783,
+    "packets": 9378,
+    "auc": 0.837229330073718,
+    "flagged": true,
+    "seconds_to_flag": 1.6058869361877441,
+    "share_flagged": 0.6597355512902537
+   },
+   {
+    "label": "TcpSynDevice100L2D",
+    "start": 1540272392,
+    "packets": 20571,
+    "auc": 0.9327154568402375,
+    "flagged": true,
+    "seconds_to_flag": 6.382368087768555,
+    "share_flagged": 0.991006757085217
+   },
+   {
+    "label": "TcpSynReflection100L2D2L",
+    "start": 1540277898,
+    "packets": 21080,
+    "auc": 0.9353400060184344,
+    "flagged": true,
+    "seconds_to_flag": 0.2183089256286621,
+    "share_flagged": 0.9998576850094877
+   },
+   {
+    "label": "TcpSynReflection1L2D2L",
+    "start": 1540274680,
+    "packets": 2414,
+    "auc": 0.7406250137972249,
+    "flagged": true,
+    "seconds_to_flag": 1.0977559089660645,
+    "share_flagged": 0.3848384424192212
+   },
+   {
+    "label": "TcpSynReflection10L2D2L",
+    "start": 1540276290,
+    "packets": 9044,
+    "auc": 0.9228542741112989,
+    "flagged": true,
+    "seconds_to_flag": 33.872756004333496,
+    "share_flagged": 0.9483635559486953
+   },
+   {
+    "label": "Ssdp100L2D2L",
+    "start": 1540288528,
+    "packets": 980,
+    "auc": 0.5384874088914461,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp1L2D2L",
+    "start": 1540285311,
+    "packets": 625,
+    "auc": 0.7727275550064273,
+    "flagged": true,
+    "seconds_to_flag": 2.1382639408111572,
+    "share_flagged": 0.6
+   },
+   {
+    "label": "Ssdp10L2D2L",
+    "start": 1540286919,
+    "packets": 725,
+    "auc": 0.7446247788532256,
+    "flagged": true,
+    "seconds_to_flag": 1.0442581176757812,
+    "share_flagged": 0.56
+   },
+   {
+    "label": "Ssdp100L2D2W",
+    "start": 1540291862,
+    "packets": 1161,
+    "auc": 0.6546889597002484,
+    "flagged": true,
+    "seconds_to_flag": 465.59015703201294,
+    "share_flagged": 0.6124031007751938
+   },
+   {
+    "label": "Ssdp1L2D2W",
+    "start": 1540290643,
+    "packets": 2142,
+    "auc": 0.557409440244704,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp10L2D2W",
+    "start": 1540291252,
+    "packets": 1518,
+    "auc": 0.6667896721530329,
+    "flagged": true,
+    "seconds_to_flag": 229.00191497802734,
+    "share_flagged": 0.5480895915678524
+   },
+   {
+    "label": "Ssdp100W2D2W",
+    "start": 1540315870,
+    "packets": 12742,
+    "auc": 0.8955114820792546,
+    "flagged": true,
+    "seconds_to_flag": 0.6214089393615723,
+    "share_flagged": 0.9728457071103438
+   },
+   {
+    "label": "Ssdp1W2D2W",
+    "start": 1540313470,
+    "packets": 1951,
+    "auc": 0.5836462863538321,
+    "flagged": true,
+    "seconds_to_flag": 0.34026503562927246,
+    "share_flagged": 0.010763710917478216
+   },
+   {
+    "label": "Ssdp10W2D2W",
+    "start": 1540314670,
+    "packets": 5518,
+    "auc": 0.7815807581931606,
+    "flagged": true,
+    "seconds_to_flag": 0.4578690528869629,
+    "share_flagged": 0.006342877854295034
+   },
+   {
+    "label": "TcpSynReflection100W2D2W",
+    "start": 1540311495,
+    "packets": 24391,
+    "auc": 0.9346427068266469,
+    "flagged": true,
+    "seconds_to_flag": 0.8329920768737793,
+    "share_flagged": 0.9964331105735722
+   },
+   {
+    "label": "TcpSynReflection1W2D2W",
+    "start": 1540309095,
+    "packets": 2076,
+    "auc": 0.7633502780136149,
+    "flagged": true,
+    "seconds_to_flag": 0.48559093475341797,
+    "share_flagged": 0.5467244701348748
+   },
+   {
+    "label": "TcpSynReflection10W2D2W",
+    "start": 1540310295,
+    "packets": 9757,
+    "auc": 0.9148452074465638,
+    "flagged": true,
+    "seconds_to_flag": 0.700908899307251,
+    "share_flagged": 0.9308188992518192
+   },
+   {
+    "label": "TcpSynDevice1W2D",
+    "start": 1540293174,
+    "packets": 2292,
+    "auc": 0.6585371570689994,
+    "flagged": true,
+    "seconds_to_flag": 124.43025207519531,
+    "share_flagged": 0.23821989528795812
+   },
+   {
+    "label": "TcpSynDevice10W2D",
+    "start": 1540293784,
+    "packets": 9578,
+    "auc": 0.9355356576435953,
+    "flagged": true,
+    "seconds_to_flag": 0.6662321090698242,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "TcpSynDevice100W2D",
+    "start": 1540294394,
+    "packets": 24745,
+    "auc": 0.9135069077031968,
+    "flagged": true,
+    "seconds_to_flag": 0.7494189739227295,
+    "share_flagged": 0.9624166498282481
+   }
+  ],
+  "infer_ms_median": 0.6952000001092529,
+  "infer_ms_p99": 1.5542739999909818,
+  "capture_packets_per_s": 2.615826193656155,
+  "engine_packets_per_s": 1466.2684136773066
+ },
+ {
+  "device": "chromecast",
+  "mac": "f4:f5:d8:8f:0a:3c",
+  "view": "out",
+  "config": "engine",
+  "release": "off",
+  "normal_day_packets": 119377,
+  "attack_day_packets": 387274,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.009992969299273494,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540222987,
+    "packets": 4016,
+    "auc": 0.5872303637570645,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540219772,
+    "packets": 3779,
+    "auc": 0.5203119976548207,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540221380,
+    "packets": 3690,
+    "auc": 0.5608370179413067,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice1L2D",
+    "start": 1540269173,
+    "packets": 1329,
+    "auc": 0.48801499882821653,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice10L2D",
+    "start": 1540270783,
+    "packets": 4891,
+    "auc": 0.6454068575422294,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice100L2D",
+    "start": 1540272392,
+    "packets": 10479,
+    "auc": 0.9674152590560612,
+    "flagged": true,
+    "seconds_to_flag": 51.812742948532104,
+    "share_flagged": 0.91401851321691
+   },
+   {
+    "label": "TcpSynReflection100L2D2L",
+    "start": 1540277898,
+    "packets": 10736,
+    "auc": 0.96651341814298,
+    "flagged": true,
+    "seconds_to_flag": 51.28141808509827,
+    "share_flagged": 0.914865871833085
+   },
+   {
+    "label": "TcpSynReflection1L2D2L",
+    "start": 1540274680,
+    "packets": 1407,
+    "auc": 0.48801499882821653,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynReflection10L2D2L",
+    "start": 1540276290,
+    "packets": 4720,
+    "auc": 0.5768473622955834,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp100L2D2L",
+    "start": 1540288528,
+    "packets": 44345,
+    "auc": 0.9904389122689202,
+    "flagged": true,
+    "seconds_to_flag": 13.343487024307251,
+    "share_flagged": 0.9797722403878678
+   },
+   {
+    "label": "Ssdp1L2D2L",
+    "start": 1540285311,
+    "packets": 2829,
+    "auc": 0.48801499882821653,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp10L2D2L",
+    "start": 1540286919,
+    "packets": 18214,
+    "auc": 0.9817908968573481,
+    "flagged": true,
+    "seconds_to_flag": 31.52622389793396,
+    "share_flagged": 0.9502031404414187
+   },
+   {
+    "label": "Ssdp100L2D2W",
+    "start": 1540291862,
+    "packets": 44898,
+    "auc": 0.9965971408483713,
+    "flagged": true,
+    "seconds_to_flag": 1.0161058902740479,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "Ssdp1L2D2W",
+    "start": 1540290643,
+    "packets": 3554,
+    "auc": 0.5137175024619322,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp10L2D2W",
+    "start": 1540291252,
+    "packets": 18658,
+    "auc": 0.9868111068240202,
+    "flagged": true,
+    "seconds_to_flag": 26.61373805999756,
+    "share_flagged": 0.9581412798799442
+   },
+   {
+    "label": "Ssdp100W2D2W",
+    "start": 1540315870,
+    "packets": 45161,
+    "auc": 0.9907428562218199,
+    "flagged": true,
+    "seconds_to_flag": 12.578845024108887,
+    "share_flagged": 0.9805805894466464
+   },
+   {
+    "label": "Ssdp1W2D2W",
+    "start": 1540313470,
+    "packets": 2844,
+    "auc": 0.48801499882821653,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp10W2D2W",
+    "start": 1540314670,
+    "packets": 17612,
+    "auc": 0.9812825394790958,
+    "flagged": true,
+    "seconds_to_flag": 31.67840600013733,
+    "share_flagged": 0.9481603452191687
+   },
+   {
+    "label": "TcpSynReflection100W2D2W",
+    "start": 1540311495,
+    "packets": 12378,
+    "auc": 0.9751801568307856,
+    "flagged": true,
+    "seconds_to_flag": 44.55048108100891,
+    "share_flagged": 0.928340604297948
+   },
+   {
+    "label": "TcpSynReflection1W2D2W",
+    "start": 1540309095,
+    "packets": 1187,
+    "auc": 0.48801499882821653,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynReflection10W2D2W",
+    "start": 1540310295,
+    "packets": 5058,
+    "auc": 0.6016254800304284,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice1W2D",
+    "start": 1540293174,
+    "packets": 1306,
+    "auc": 0.48801499882821653,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice10W2D",
+    "start": 1540293784,
+    "packets": 4944,
+    "auc": 0.5695661187346559,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice100W2D",
+    "start": 1540294394,
+    "packets": 12564,
+    "auc": 0.9858153579662287,
+    "flagged": true,
+    "seconds_to_flag": 41.41096091270447,
+    "share_flagged": 0.9334606813116841
+   }
+  ],
+  "infer_ms_median": 0.42170000006080954,
+  "infer_ms_p99": 0.6917500000440668,
+  "capture_packets_per_s": 2.647072828910901,
+  "engine_packets_per_s": 2708.4273026298406
+ },
+ {
+  "device": "chromecast",
+  "mac": "f4:f5:d8:8f:0a:3c",
+  "view": "out",
+  "config": "engine",
+  "release": "on",
+  "normal_day_packets": 119377,
+  "attack_day_packets": 387274,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.1414014530114835,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540222987,
+    "packets": 4016,
+    "auc": 0.5498628616539233,
+    "flagged": true,
+    "seconds_to_flag": 85.61509394645691,
+    "share_flagged": 0.010209163346613545
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540219772,
+    "packets": 3779,
+    "auc": 0.45333648082823974,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540221380,
+    "packets": 3690,
+    "auc": 0.4540414830396253,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice1L2D",
+    "start": 1540269173,
+    "packets": 1329,
+    "auc": 0.4269944697816533,
+    "flagged": true,
+    "seconds_to_flag": 5.43700909614563,
+    "share_flagged": 0.08878856282919488
+   },
+   {
+    "label": "TcpSynDevice10L2D",
+    "start": 1540270783,
+    "packets": 4891,
+    "auc": 0.6172306839846886,
+    "flagged": true,
+    "seconds_to_flag": 0.684312105178833,
+    "share_flagged": 0.022490288284604375
+   },
+   {
+    "label": "TcpSynDevice100L2D",
+    "start": 1540272392,
+    "packets": 10479,
+    "auc": 0.5992039785039518,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynReflection100L2D2L",
+    "start": 1540277898,
+    "packets": 10736,
+    "auc": 0.7259089931149427,
+    "flagged": true,
+    "seconds_to_flag": 13.200989961624146,
+    "share_flagged": 0.009035022354694486
+   },
+   {
+    "label": "TcpSynReflection1L2D2L",
+    "start": 1540274680,
+    "packets": 1407,
+    "auc": 0.4468569636334048,
+    "flagged": true,
+    "seconds_to_flag": 39.25756311416626,
+    "share_flagged": 0.08315565031982942
+   },
+   {
+    "label": "TcpSynReflection10L2D2L",
+    "start": 1540276290,
+    "packets": 4720,
+    "auc": 0.3365925559973466,
+    "flagged": true,
+    "seconds_to_flag": 24.209080934524536,
+    "share_flagged": 0.023940677966101696
+   },
+   {
+    "label": "Ssdp100L2D2L",
+    "start": 1540288528,
+    "packets": 44345,
+    "auc": 0.1498987830125777,
+    "flagged": true,
+    "seconds_to_flag": 87.20197296142578,
+    "share_flagged": 0.00031570639305445933
+   },
+   {
+    "label": "Ssdp1L2D2L",
+    "start": 1540285311,
+    "packets": 2829,
+    "auc": 0.883431848469553,
+    "flagged": true,
+    "seconds_to_flag": 0.3725419044494629,
+    "share_flagged": 0.8911276069282432
+   },
+   {
+    "label": "Ssdp10L2D2L",
+    "start": 1540286919,
+    "packets": 18214,
+    "auc": 0.8928614007530552,
+    "flagged": true,
+    "seconds_to_flag": 2.0241189002990723,
+    "share_flagged": 0.9284616229274185
+   },
+   {
+    "label": "Ssdp100L2D2W",
+    "start": 1540291862,
+    "packets": 44898,
+    "auc": 0.9465901101476447,
+    "flagged": true,
+    "seconds_to_flag": 1.0161058902740479,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "Ssdp1L2D2W",
+    "start": 1540290643,
+    "packets": 3554,
+    "auc": 0.7713407576618614,
+    "flagged": true,
+    "seconds_to_flag": 0.16506505012512207,
+    "share_flagged": 0.3024760832864378
+   },
+   {
+    "label": "Ssdp10L2D2W",
+    "start": 1540291252,
+    "packets": 18658,
+    "auc": 0.9429909998137758,
+    "flagged": true,
+    "seconds_to_flag": 11.255292892456055,
+    "share_flagged": 0.9824740057884017
+   },
+   {
+    "label": "Ssdp100W2D2W",
+    "start": 1540315870,
+    "packets": 45161,
+    "auc": 0.823674337514745,
+    "flagged": true,
+    "seconds_to_flag": 88.53772902488708,
+    "share_flagged": 0.387480348087952
+   },
+   {
+    "label": "Ssdp1W2D2W",
+    "start": 1540313470,
+    "packets": 2844,
+    "auc": 0.8508192826443873,
+    "flagged": true,
+    "seconds_to_flag": 0.31110405921936035,
+    "share_flagged": 0.8238396624472574
+   },
+   {
+    "label": "Ssdp10W2D2W",
+    "start": 1540314670,
+    "packets": 17612,
+    "auc": 0.34084138762580707,
+    "flagged": true,
+    "seconds_to_flag": 466.3416669368744,
+    "share_flagged": 0.0002271178741766977
+   },
+   {
+    "label": "TcpSynReflection100W2D2W",
+    "start": 1540311495,
+    "packets": 12378,
+    "auc": 0.6604655204659203,
+    "flagged": true,
+    "seconds_to_flag": 6.8741230964660645,
+    "share_flagged": 0.004362578768783325
+   },
+   {
+    "label": "TcpSynReflection1W2D2W",
+    "start": 1540309095,
+    "packets": 1187,
+    "auc": 0.21237414384288505,
+    "flagged": true,
+    "seconds_to_flag": 118.67702102661133,
+    "share_flagged": 0.04802021903959562
+   },
+   {
+    "label": "TcpSynReflection10W2D2W",
+    "start": 1540310295,
+    "packets": 5058,
+    "auc": 0.2554566661134403,
+    "flagged": true,
+    "seconds_to_flag": 2.4584460258483887,
+    "share_flagged": 0.012850929221035983
+   },
+   {
+    "label": "TcpSynDevice1W2D",
+    "start": 1540293174,
+    "packets": 1306,
+    "auc": 0.5159000642776161,
+    "flagged": true,
+    "seconds_to_flag": 2.7007899284362793,
+    "share_flagged": 0.08728943338437979
+   },
+   {
+    "label": "TcpSynDevice10W2D",
+    "start": 1540293784,
+    "packets": 4944,
+    "auc": 0.8351558471994376,
+    "flagged": true,
+    "seconds_to_flag": 25.65322208404541,
+    "share_flagged": 0.19781553398058252
+   },
+   {
+    "label": "TcpSynDevice100W2D",
+    "start": 1540294394,
+    "packets": 12564,
+    "auc": 0.689312192584047,
+    "flagged": true,
+    "seconds_to_flag": 7.959824085235596,
+    "share_flagged": 0.64207258834766
+   }
+  ],
+  "infer_ms_median": 0.15599999994719838,
+  "infer_ms_p99": 0.9727500000167311,
+  "capture_packets_per_s": 2.647072828910901,
+  "engine_packets_per_s": 4790.038273924958
+ },
+ {
+  "device": "chromecast",
+  "mac": "f4:f5:d8:8f:0a:3c",
+  "view": "out",
+  "config": "engine",
+  "release": "fresh",
+  "normal_day_packets": 119377,
+  "attack_day_packets": 387274,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.10430747597843919,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540222987,
+    "packets": 4016,
+    "auc": 0.6824860588113915,
+    "flagged": true,
+    "seconds_to_flag": 85.61331510543823,
+    "share_flagged": 0.010956175298804782
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540219772,
+    "packets": 3779,
+    "auc": 0.6524684630870847,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540221380,
+    "packets": 3690,
+    "auc": 0.6531141240871045,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice1L2D",
+    "start": 1540269173,
+    "packets": 1329,
+    "auc": 0.2426144613772591,
+    "flagged": true,
+    "seconds_to_flag": 5.441328048706055,
+    "share_flagged": 0.06471030850263355
+   },
+   {
+    "label": "TcpSynDevice10L2D",
+    "start": 1540270783,
+    "packets": 4891,
+    "auc": 0.19257563082366913,
+    "flagged": true,
+    "seconds_to_flag": 21.640360116958618,
+    "share_flagged": 0.012471887139644245
+   },
+   {
+    "label": "TcpSynDevice100L2D",
+    "start": 1540272392,
+    "packets": 10479,
+    "auc": 0.5612396379800793,
+    "flagged": true,
+    "seconds_to_flag": 21.754446029663086,
+    "share_flagged": 0.006107453001240577
+   },
+   {
+    "label": "TcpSynReflection100L2D2L",
+    "start": 1540277898,
+    "packets": 10736,
+    "auc": 0.42477679708098437,
+    "flagged": true,
+    "seconds_to_flag": 13.204490900039673,
+    "share_flagged": 0.0066132637853949326
+   },
+   {
+    "label": "TcpSynReflection1L2D2L",
+    "start": 1540274680,
+    "packets": 1407,
+    "auc": 0.30583856971461953,
+    "flagged": true,
+    "seconds_to_flag": 39.266088008880615,
+    "share_flagged": 0.06396588486140725
+   },
+   {
+    "label": "TcpSynReflection10L2D2L",
+    "start": 1540276290,
+    "packets": 4720,
+    "auc": 0.17781184335439895,
+    "flagged": true,
+    "seconds_to_flag": 24.209080934524536,
+    "share_flagged": 0.01673728813559322
+   },
+   {
+    "label": "Ssdp100L2D2L",
+    "start": 1540288528,
+    "packets": 44345,
+    "auc": 0.958038907967052,
+    "flagged": true,
+    "seconds_to_flag": 19.777283906936646,
+    "share_flagged": 0.9683617093246139
+   },
+   {
+    "label": "Ssdp1L2D2L",
+    "start": 1540285311,
+    "packets": 2829,
+    "auc": 0.9050766314899676,
+    "flagged": true,
+    "seconds_to_flag": 0.3724489212036133,
+    "share_flagged": 0.9165782962177448
+   },
+   {
+    "label": "Ssdp10L2D2L",
+    "start": 1540286919,
+    "packets": 18214,
+    "auc": 0.9597496819895249,
+    "flagged": true,
+    "seconds_to_flag": 2.0240390300750732,
+    "share_flagged": 0.9877566706928737
+   },
+   {
+    "label": "Ssdp100L2D2W",
+    "start": 1540291862,
+    "packets": 44898,
+    "auc": 0.8750282281898183,
+    "flagged": true,
+    "seconds_to_flag": 1.0161058902740479,
+    "share_flagged": 0.8979464564123123
+   },
+   {
+    "label": "Ssdp1L2D2W",
+    "start": 1540290643,
+    "packets": 3554,
+    "auc": 0.4444924146638973,
+    "flagged": true,
+    "seconds_to_flag": 36.1530339717865,
+    "share_flagged": 0.015194147439504783
+   },
+   {
+    "label": "Ssdp10L2D2W",
+    "start": 1540291252,
+    "packets": 18658,
+    "auc": 0.9106558570846726,
+    "flagged": true,
+    "seconds_to_flag": 56.10699510574341,
+    "share_flagged": 0.9101189838139137
+   },
+   {
+    "label": "Ssdp100W2D2W",
+    "start": 1540315870,
+    "packets": 45161,
+    "auc": 0.9624532920877459,
+    "flagged": true,
+    "seconds_to_flag": 0.6140038967132568,
+    "share_flagged": 0.9975864130555125
+   },
+   {
+    "label": "Ssdp1W2D2W",
+    "start": 1540313470,
+    "packets": 2844,
+    "auc": 0.8993574094455306,
+    "flagged": true,
+    "seconds_to_flag": 0.31101202964782715,
+    "share_flagged": 0.9166666666666666
+   },
+   {
+    "label": "Ssdp10W2D2W",
+    "start": 1540314670,
+    "packets": 17612,
+    "auc": 0.9601343606882007,
+    "flagged": true,
+    "seconds_to_flag": 0.4501988887786865,
+    "share_flagged": 0.9908585055643879
+   },
+   {
+    "label": "TcpSynReflection100W2D2W",
+    "start": 1540311495,
+    "packets": 12378,
+    "auc": 0.4536932471230908,
+    "flagged": true,
+    "seconds_to_flag": 6.870604991912842,
+    "share_flagged": 0.00589756018742931
+   },
+   {
+    "label": "TcpSynReflection1W2D2W",
+    "start": 1540309095,
+    "packets": 1187,
+    "auc": 0.38812441793359787,
+    "flagged": true,
+    "seconds_to_flag": 40.821927070617676,
+    "share_flagged": 0.09182813816343724
+   },
+   {
+    "label": "TcpSynReflection10W2D2W",
+    "start": 1540310295,
+    "packets": 5058,
+    "auc": 0.1399093218455001,
+    "flagged": true,
+    "seconds_to_flag": 2.455043077468872,
+    "share_flagged": 0.016805061289047053
+   },
+   {
+    "label": "TcpSynDevice1W2D",
+    "start": 1540293174,
+    "packets": 1306,
+    "auc": 0.5082350500708633,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice10W2D",
+    "start": 1540293784,
+    "packets": 4944,
+    "auc": 0.8717610777146506,
+    "flagged": true,
+    "seconds_to_flag": 241.45328092575073,
+    "share_flagged": 0.11872977346278317
+   },
+   {
+    "label": "TcpSynDevice100W2D",
+    "start": 1540294394,
+    "packets": 12564,
+    "auc": 0.4642743683393288,
+    "flagged": true,
+    "seconds_to_flag": 17.809421062469482,
+    "share_flagged": 0.0070837312957656795
+   }
+  ],
+  "infer_ms_median": 0.2251000000796921,
+  "infer_ms_p99": 0.8679000000029191,
+  "capture_packets_per_s": 2.647072828910901,
+  "engine_packets_per_s": 3333.8871112986785
+ },
+ {
+  "device": "chromecast",
+  "mac": "f4:f5:d8:8f:0a:3c",
+  "view": "out",
+  "config": "s4",
+  "release": "off",
+  "normal_day_packets": 119377,
+  "attack_day_packets": 387274,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.01241153034919147,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540222987,
+    "packets": 4016,
+    "auc": 0.5901436158342959,
+    "flagged": true,
+    "seconds_to_flag": 215.72314596176147,
+    "share_flagged": 0.00398406374501992
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540219772,
+    "packets": 3779,
+    "auc": 0.518526833469013,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540221380,
+    "packets": 3690,
+    "auc": 0.5860403106210579,
+    "flagged": true,
+    "seconds_to_flag": 293.03915905952454,
+    "share_flagged": 0.01707317073170732
+   },
+   {
+    "label": "TcpSynDevice1L2D",
+    "start": 1540269173,
+    "packets": 1329,
+    "auc": 0.4859526599484415,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice10L2D",
+    "start": 1540270783,
+    "packets": 4891,
+    "auc": 0.6434505239771907,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice100L2D",
+    "start": 1540272392,
+    "packets": 10479,
+    "auc": 0.9661819855408251,
+    "flagged": true,
+    "seconds_to_flag": 50.1272509098053,
+    "share_flagged": 0.9166905239049528
+   },
+   {
+    "label": "TcpSynReflection100L2D2L",
+    "start": 1540277898,
+    "packets": 10736,
+    "auc": 0.9653899205492399,
+    "flagged": true,
+    "seconds_to_flag": 50.369431018829346,
+    "share_flagged": 0.9163561847988078
+   },
+   {
+    "label": "TcpSynReflection1L2D2L",
+    "start": 1540274680,
+    "packets": 1407,
+    "auc": 0.4859526599484415,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynReflection10L2D2L",
+    "start": 1540276290,
+    "packets": 4720,
+    "auc": 0.5749108074183823,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp100L2D2L",
+    "start": 1540288528,
+    "packets": 44345,
+    "auc": 0.9898094496983051,
+    "flagged": true,
+    "seconds_to_flag": 13.323069095611572,
+    "share_flagged": 0.9801555981508625
+   },
+   {
+    "label": "Ssdp1L2D2L",
+    "start": 1540285311,
+    "packets": 2829,
+    "auc": 0.4859526599484415,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp10L2D2L",
+    "start": 1540286919,
+    "packets": 18214,
+    "auc": 0.98115141884358,
+    "flagged": true,
+    "seconds_to_flag": 31.514101028442383,
+    "share_flagged": 0.9511364884155046
+   },
+   {
+    "label": "Ssdp100L2D2W",
+    "start": 1540291862,
+    "packets": 44898,
+    "auc": 0.995973752050621,
+    "flagged": true,
+    "seconds_to_flag": 1.0161058902740479,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "Ssdp1L2D2W",
+    "start": 1540290643,
+    "packets": 3554,
+    "auc": 0.5182596305499311,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp10L2D2W",
+    "start": 1540291252,
+    "packets": 18658,
+    "auc": 0.9861785027765201,
+    "flagged": true,
+    "seconds_to_flag": 25.996484994888306,
+    "share_flagged": 0.9592668024439919
+   },
+   {
+    "label": "Ssdp100W2D2W",
+    "start": 1540315870,
+    "packets": 45161,
+    "auc": 0.990114248795992,
+    "flagged": true,
+    "seconds_to_flag": 12.36181092262268,
+    "share_flagged": 0.9809570204379885
+   },
+   {
+    "label": "Ssdp1W2D2W",
+    "start": 1540313470,
+    "packets": 2844,
+    "auc": 0.4859526599484415,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp10W2D2W",
+    "start": 1540314670,
+    "packets": 17612,
+    "auc": 0.9806697832256497,
+    "flagged": true,
+    "seconds_to_flag": 31.11418104171753,
+    "share_flagged": 0.9491255961844197
+   },
+   {
+    "label": "TcpSynReflection100W2D2W",
+    "start": 1540311495,
+    "packets": 12378,
+    "auc": 0.9745013975254826,
+    "flagged": true,
+    "seconds_to_flag": 43.77788209915161,
+    "share_flagged": 0.9296332202294393
+   },
+   {
+    "label": "TcpSynReflection1W2D2W",
+    "start": 1540309095,
+    "packets": 1187,
+    "auc": 0.48883796001878804,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynReflection10W2D2W",
+    "start": 1540310295,
+    "packets": 5058,
+    "auc": 0.5996205191561342,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice1W2D",
+    "start": 1540293174,
+    "packets": 1306,
+    "auc": 0.4859526599484415,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice10W2D",
+    "start": 1540293784,
+    "packets": 4944,
+    "auc": 0.5677602354715916,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice100W2D",
+    "start": 1540294394,
+    "packets": 12564,
+    "auc": 0.9851165105669052,
+    "flagged": true,
+    "seconds_to_flag": 39.81915593147278,
+    "share_flagged": 0.9359280483922318
+   }
+  ],
+  "infer_ms_median": 0.28100000008635106,
+  "infer_ms_p99": 0.7902499999659085,
+  "capture_packets_per_s": 2.647072828910901,
+  "engine_packets_per_s": 2781.1803109760554
+ },
+ {
+  "device": "chromecast",
+  "mac": "f4:f5:d8:8f:0a:3c",
+  "view": "out",
+  "config": "s4",
+  "release": "on",
+  "normal_day_packets": 119377,
+  "attack_day_packets": 387274,
+  "normal_day_fpr": 0.21027997177912,
+  "normal_day_alarms_per_day": 74.20825425187158,
+  "attack_day_normal_fpr": 0.271863135692524,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540222987,
+    "packets": 4016,
+    "auc": 0.48571715948486344,
+    "flagged": true,
+    "seconds_to_flag": 1.0429720878601074,
+    "share_flagged": 0.20293824701195218
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540219772,
+    "packets": 3779,
+    "auc": 0.6302323182403862,
+    "flagged": true,
+    "seconds_to_flag": 22.377224922180176,
+    "share_flagged": 0.33500926170944695
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540221380,
+    "packets": 3690,
+    "auc": 0.5361031575912197,
+    "flagged": true,
+    "seconds_to_flag": 51.33349895477295,
+    "share_flagged": 0.23712737127371275
+   },
+   {
+    "label": "TcpSynDevice1L2D",
+    "start": 1540269173,
+    "packets": 1329,
+    "auc": 0.479102532022135,
+    "flagged": true,
+    "seconds_to_flag": 5.43700909614563,
+    "share_flagged": 0.10759969902182091
+   },
+   {
+    "label": "TcpSynDevice10L2D",
+    "start": 1540270783,
+    "packets": 4891,
+    "auc": 0.500449776057831,
+    "flagged": true,
+    "seconds_to_flag": 0.7053370475769043,
+    "share_flagged": 0.1474136168472705
+   },
+   {
+    "label": "TcpSynDevice100L2D",
+    "start": 1540272392,
+    "packets": 10479,
+    "auc": 0.5389118250115238,
+    "flagged": true,
+    "seconds_to_flag": 0.8170359134674072,
+    "share_flagged": 0.14791487737379522
+   },
+   {
+    "label": "TcpSynReflection100L2D2L",
+    "start": 1540277898,
+    "packets": 10736,
+    "auc": 0.4508598118265956,
+    "flagged": true,
+    "seconds_to_flag": 0.12142109870910645,
+    "share_flagged": 0.06818181818181818
+   },
+   {
+    "label": "TcpSynReflection1L2D2L",
+    "start": 1540274680,
+    "packets": 1407,
+    "auc": 0.4568407418863365,
+    "flagged": true,
+    "seconds_to_flag": 76.7535080909729,
+    "share_flagged": 0.08315565031982942
+   },
+   {
+    "label": "TcpSynReflection10L2D2L",
+    "start": 1540276290,
+    "packets": 4720,
+    "auc": 0.4962372186230154,
+    "flagged": true,
+    "seconds_to_flag": 1.4634740352630615,
+    "share_flagged": 0.06949152542372881
+   },
+   {
+    "label": "Ssdp100L2D2L",
+    "start": 1540288528,
+    "packets": 44345,
+    "auc": 0.9119396941493244,
+    "flagged": true,
+    "seconds_to_flag": 24.073134899139404,
+    "share_flagged": 0.961032810914421
+   },
+   {
+    "label": "Ssdp1L2D2L",
+    "start": 1540285311,
+    "packets": 2829,
+    "auc": 0.4601570728294275,
+    "flagged": true,
+    "seconds_to_flag": 0.37209105491638184,
+    "share_flagged": 0.5061859314245316
+   },
+   {
+    "label": "Ssdp10L2D2L",
+    "start": 1540286919,
+    "packets": 18214,
+    "auc": 0.5157393987051169,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp100L2D2W",
+    "start": 1540291862,
+    "packets": 44898,
+    "auc": 0.9245558940707758,
+    "flagged": true,
+    "seconds_to_flag": 1.0161058902740479,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "Ssdp1L2D2W",
+    "start": 1540290643,
+    "packets": 3554,
+    "auc": 0.5282963231321132,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp10L2D2W",
+    "start": 1540291252,
+    "packets": 18658,
+    "auc": 0.9088523927908576,
+    "flagged": true,
+    "seconds_to_flag": 26.406723022460938,
+    "share_flagged": 0.9584628577553864
+   },
+   {
+    "label": "Ssdp100W2D2W",
+    "start": 1540315870,
+    "packets": 45161,
+    "auc": 0.9200149511691335,
+    "flagged": true,
+    "seconds_to_flag": 7.730148077011108,
+    "share_flagged": 0.9876663492836739
+   },
+   {
+    "label": "Ssdp1W2D2W",
+    "start": 1540313470,
+    "packets": 2844,
+    "auc": 0.5625898342593884,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "Ssdp10W2D2W",
+    "start": 1540314670,
+    "packets": 17612,
+    "auc": 0.5947183379080704,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynReflection100W2D2W",
+    "start": 1540311495,
+    "packets": 12378,
+    "auc": 0.6355783765227079,
+    "flagged": true,
+    "seconds_to_flag": 0.7820289134979248,
+    "share_flagged": 0.30529972531911453
+   },
+   {
+    "label": "TcpSynReflection1W2D2W",
+    "start": 1540309095,
+    "packets": 1187,
+    "auc": 0.7740403784534788,
+    "flagged": true,
+    "seconds_to_flag": 0.4863309860229492,
+    "share_flagged": 0.7160909856781803
+   },
+   {
+    "label": "TcpSynReflection10W2D2W",
+    "start": 1540310295,
+    "packets": 5058,
+    "auc": 0.6020067956953615,
+    "flagged": true,
+    "seconds_to_flag": 0.5577270984649658,
+    "share_flagged": 0.30624752866745747
+   },
+   {
+    "label": "TcpSynDevice1W2D",
+    "start": 1540293174,
+    "packets": 1306,
+    "auc": 0.47984066616158555,
+    "flagged": false,
+    "seconds_to_flag": null,
+    "share_flagged": 0.0
+   },
+   {
+    "label": "TcpSynDevice10W2D",
+    "start": 1540293784,
+    "packets": 4944,
+    "auc": 0.6524567738943332,
+    "flagged": true,
+    "seconds_to_flag": 241.4247670173645,
+    "share_flagged": 0.12843851132686085
+   },
+   {
+    "label": "TcpSynDevice100W2D",
+    "start": 1540294394,
+    "packets": 12564,
+    "auc": 0.8154997206895026,
+    "flagged": true,
+    "seconds_to_flag": 20.84444499015808,
+    "share_flagged": 0.8425660617637695
+   }
+  ],
+  "infer_ms_median": 0.19720000000233995,
+  "infer_ms_p99": 0.6045499999345338,
+  "capture_packets_per_s": 2.647072828910901,
+  "engine_packets_per_s": 4031.702088271425
+ },
+ {
+  "device": "chromecast",
+  "mac": "f4:f5:d8:8f:0a:3c",
+  "view": "out",
+  "config": "s4",
+  "release": "fresh",
+  "normal_day_packets": 119377,
+  "attack_day_packets": 387274,
+  "normal_day_fpr": 0.0,
+  "normal_day_alarms_per_day": 0.0,
+  "attack_day_normal_fpr": 0.22490742910710101,
+  "episodes": [
+   {
+    "label": "ArpSpoof100L2D",
+    "start": 1540222987,
+    "packets": 4016,
+    "auc": 0.4539008239365015,
+    "flagged": true,
+    "seconds_to_flag": 56.393316984176636,
+    "share_flagged": 0.1919820717131474
+   },
+   {
+    "label": "ArpSpoof1L2D",
+    "start": 1540219772,
+    "packets": 3779,
+    "auc": 0.5927843788831412,
+    "flagged": true,
+    "seconds_to_flag": 51.24936509132385,
+    "share_flagged": 0.23630590103201904
+   },
+   {
+    "label": "ArpSpoof10L2D",
+    "start": 1540221380,
+    "packets": 3690,
+    "auc": 0.5028646923544464,
+    "flagged": true,
+    "seconds_to_flag": 62.075313091278076,
+    "share_flagged": 0.17777777777777778
+   },
+   {
+    "label": "TcpSynDevice1L2D",
+    "start": 1540269173,
+    "packets": 1329,
+    "auc": 0.4877884152320916,
+    "flagged": true,
+    "seconds_to_flag": 5.43700909614563,
+    "share_flagged": 0.1143717080511663
+   },
+   {
+    "label": "TcpSynDevice10L2D",
+    "start": 1540270783,
+    "packets": 4891,
+    "auc": 0.44834152272050026,
+    "flagged": true,
+    "seconds_to_flag": 1.0142440795898438,
+    "share_flagged": 0.0848497239828256
+   },
+   {
+    "label": "TcpSynDevice100L2D",
+    "start": 1540272392,
+    "packets": 10479,
+    "auc": 0.6353346638817604,
+    "flagged": true,
+    "seconds_to_flag": 1.051084041595459,
+    "share_flagged": 0.10945700925660845
+   },
+   {
+    "label": "TcpSynReflection100L2D2L",
+    "start": 1540277898,
+    "packets": 10736,
+    "auc": 0.647713822975827,
+    "flagged": true,
+    "seconds_to_flag": 0.21815109252929688,
+    "share_flagged": 0.07768256333830105
+   },
+   {
+    "label": "TcpSynReflection1L2D2L",
+    "start": 1540274680,
+    "packets": 1407,
+    "auc": 0.40043221903139564,
+    "flagged": true,
+    "seconds_to_flag": 39.25756311416626,
+    "share_flagged": 0.08599857853589196
+   },
+   {
+    "label": "TcpSynReflection10L2D2L",
+    "start": 1540276290,
+    "packets": 4720,
+    "auc": 0.40836467291353035,
+    "flagged": true,
+    "seconds_to_flag": 23.996059894561768,
+    "share_flagged": 0.061016949152542375
+   },
+   {
+    "label": "Ssdp100L2D2L",
+    "start": 1540288528,
+    "packets": 44345,
+    "auc": 0.7749989987058195,
+    "flagged": true,
+    "seconds_to_flag": 52.74534010887146,
+    "share_flagged": 0.9111963017251099
+   },
+   {
+    "label": "Ssdp1L2D2L",
+    "start": 1540285311,
+    "packets": 2829,
+    "auc": 0.8775728533270905,
+    "flagged": true,
+    "seconds_to_flag": 0.3725419044494629,
+    "share_flagged": 0.9151643690349947
+   },
+   {
+    "label": "Ssdp10L2D2L",
+    "start": 1540286919,
+    "packets": 18214,
+    "auc": 0.8843407071756252,
+    "flagged": true,
+    "seconds_to_flag": 2.0241189002990723,
+    "share_flagged": 0.9307126386296256
+   },
+   {
+    "label": "Ssdp100L2D2W",
+    "start": 1540291862,
+    "packets": 44898,
+    "auc": 0.6939762095752847,
+    "flagged": true,
+    "seconds_to_flag": 1.0161058902740479,
+    "share_flagged": 0.6224998886364649
+   },
+   {
+    "label": "Ssdp1L2D2W",
+    "start": 1540290643,
+    "packets": 3554,
+    "auc": 0.4743234022102856,
+    "flagged": true,
+    "seconds_to_flag": 65.23576307296753,
+    "share_flagged": 0.033202025886325266
+   },
+   {
+    "label": "Ssdp10L2D2W",
+    "start": 1540291252,
+    "packets": 18658,
+    "auc": 0.9021123772613668,
+    "flagged": true,
+    "seconds_to_flag": 6.542182922363281,
+    "share_flagged": 0.9783470897202272
+   },
+   {
+    "label": "Ssdp100W2D2W",
+    "start": 1540315870,
+    "packets": 45161,
+    "auc": 0.9172252167799391,
+    "flagged": true,
+    "seconds_to_flag": 0.6137349605560303,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "Ssdp1W2D2W",
+    "start": 1540313470,
+    "packets": 2844,
+    "auc": 0.9172252167799391,
+    "flagged": true,
+    "seconds_to_flag": 0.3107640743255615,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "Ssdp10W2D2W",
+    "start": 1540314670,
+    "packets": 17612,
+    "auc": 0.9172252167799391,
+    "flagged": true,
+    "seconds_to_flag": 0.4500429630279541,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "TcpSynReflection100W2D2W",
+    "start": 1540311495,
+    "packets": 12378,
+    "auc": 0.6523263008528744,
+    "flagged": true,
+    "seconds_to_flag": 0.7820289134979248,
+    "share_flagged": 0.401761189206657
+   },
+   {
+    "label": "TcpSynReflection1W2D2W",
+    "start": 1540309095,
+    "packets": 1187,
+    "auc": 0.7224748974763516,
+    "flagged": true,
+    "seconds_to_flag": 0.4863309860229492,
+    "share_flagged": 0.6293176074136478
+   },
+   {
+    "label": "TcpSynReflection10W2D2W",
+    "start": 1540310295,
+    "packets": 5058,
+    "auc": 0.6076055075397709,
+    "flagged": true,
+    "seconds_to_flag": 0.5577270984649658,
+    "share_flagged": 0.3185053380782918
+   },
+   {
+    "label": "TcpSynDevice1W2D",
+    "start": 1540293174,
+    "packets": 1306,
+    "auc": 0.5979631927205151,
+    "flagged": true,
+    "seconds_to_flag": 0.6269180774688721,
+    "share_flagged": 0.5490045941807045
+   },
+   {
+    "label": "TcpSynDevice10W2D",
+    "start": 1540293784,
+    "packets": 4944,
+    "auc": 0.8869091765433981,
+    "flagged": true,
+    "seconds_to_flag": 0.667172908782959,
+    "share_flagged": 1.0
+   },
+   {
+    "label": "TcpSynDevice100W2D",
+    "start": 1540294394,
+    "packets": 12564,
+    "auc": 0.8469197782348517,
+    "flagged": true,
+    "seconds_to_flag": 3.340651035308838,
+    "share_flagged": 0.8679560649474689
+   }
+  ],
+  "infer_ms_median": 0.6977999998980522,
+  "infer_ms_p99": 1.4494999998078129,
+  "capture_packets_per_s": 2.647072828910901,
+  "engine_packets_per_s": 1479.9172069258225
+ }
+]

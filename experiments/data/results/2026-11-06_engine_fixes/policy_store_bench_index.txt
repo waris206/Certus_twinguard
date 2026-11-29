@@ -1,0 +1,11 @@
+etcd: http://bench-etcd:2379
+Seeding 2000 policies (etcd-only; primary + atomic secondary indexes)...
+
+================ RESULTS — etcd-only, 2000 policies ================
+[WRITE]  sequential (1 writer):        305.35 ops/s  (worst case)
+[WRITE]  concurrent (50 writers):      1645.26 ops/s  <- realistic; etcd batches commits
+[READ]   findByUser  NEW prefix-scan index : p50 0.77  p95 1.65  p99 4.23 ms
+[READ]   findByUser  OLD getAll()+filter   : p50 12.40  p95 17.25  p99 20.57 ms
+[READ]   speedup (p50): 16.02x faster, (p95): 10.46x faster
+[CORRECT] index == getAll+filter for 50/50 sampled users ✓
+[CONSIST] atomic update reconciled indexes: OK ✓

@@ -1,0 +1,16 @@
+{
+  "participant": "LAB",
+  "environment": "DAY",
+  "scenario": "ALL",
+  "operator": "",
+  "notes": "whole lab day; scenario labels in experiments/data/sessions",
+  "port": "COM7",
+  "baud": 115200,
+  "sink": "stdout",
+  "code_version": "7b64af4+uncommitted",
+  "session_id": "20261105-130154_LAB_DAY_ALL",
+  "start_utc": "2026-11-05T08:01:54.653+00:00",
+  "start_ms": 1793865714653,
+  "host": "DESKTOP-2S2U6AQ",
+  "clock": "host wall clock, UTC; all host_ts fields share it"
+}

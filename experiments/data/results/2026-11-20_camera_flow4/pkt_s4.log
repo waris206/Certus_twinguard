@@ -1,0 +1,9 @@
+packet cols=4 (s4): normal s3 51.1% s4 61.3%  flagged during attack 8/8, detected 8/8, AUC 0.4337, FPR 0.5774, recall 0.8727
+   D1_flood_x20           detected=True  latency=0.4 s  flagged=99.0%
+   D2_oversized_x10       detected=True  latency=0.4 s  flagged=99.3%
+   D3_slow_drift_to_x2    detected=True  latency=307.8 s  flagged=47.1%
+   D4_hijack_beacon       detected=True  latency=20.0 s  flagged=93.3%
+   D5_flood_x2            detected=True  latency=37.9 s  flagged=48.4%
+   D5_flood_x3            detected=True  latency=6.1 s  flagged=89.5%
+   D5_flood_x5            detected=True  latency=3.6 s  flagged=94.8%
+   D5_flood_x10           detected=True  latency=1.4 s  flagged=97.8%

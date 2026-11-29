@@ -1,0 +1,28 @@
+{
+  "scenario": "S01",
+  "title": "Empty room: baseline of the environment",
+  "env": "E1",
+  "env_text": "lab, room lights ON, window closed, fan/AC as usual",
+  "start_utc": "2026-11-05T08:06:10.278+00:00",
+  "start_ms": 1793865970278,
+  "notes": "",
+  "users": {
+    "resident1": {
+      "email": "admin@certus.local",
+      "device": "sect-demo-client-1"
+    },
+    "resident2": {
+      "email": "res2@certus.local",
+      "device": "sect-demo-client-res2"
+    },
+    "guest": {
+      "email": "ash@certus.local",
+      "device": "sect-demo-client-as"
+    }
+  },
+  "windows_minus_wsl_clock_ms": 33,
+  "engine": "observe-only while collecting; judged offline from the recorded inputs",
+  "completed": true,
+  "end_utc": "2026-11-05T08:16:27.666+00:00",
+  "end_ms": 1793866587666
+}

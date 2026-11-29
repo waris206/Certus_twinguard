@@ -1,0 +1,57 @@
+Trust engine observe-only for steps 1-7 (scores and logs, sends nothing); enforcing for step 8
+
+== 1. Client -> relay -> gateway (PEP) -> twin, over the end-to-end encrypted session
+  {"status":"Backend is running"} HTTP 200
+  PASS  the twin answers through the tunnel
+  PASS  client verified the gateway's signed E2E handshake (relay only forwards ciphertext)
+
+== 2. PEP enforces the policy per packet
+  PASS  port 9000 on the same resource is dropped (policy allows 8000 only)
+
+== 3. Telemetry emitter: the gateway reports each session event to the engine
+  engine events: 13 -> 20
+  PASS  the request reached the engine as telemetry
+
+== 4. Client command -> twin -> MQTT home/device/control
+  HTTP 200, MQTT: light:on
+  PASS  the command came out on the broker
+  (the ESP32 firmware does not read commands, so it stops at the broker)
+
+== 5. ESP32 -> bridge -> twin (needs: bash run.sh sensors COMx)
+  twin: {'motion': 0.0, 'temperature': 22.3, 'contact': 0.0, 'light': 1.0, 'light_level': 3167.0, 'flame': 0.0, 'smoke': 0.0, 'humidity': 49.0}
+  PASS  the twin has ESP32-only readings (light_level, flame, smoke, humidity)
+  FAIL  they are live: the values changed within 8 s
+
+== 6. Twin -> engine: physical state every second (environment evidence)
+  engine: {'motion': 0.0, 'temperature': 22.3, 'contact': 0.0, 'light': 1.0, 'light_level': 3167.0, 'flame': 0.0, 'smoke': 0.0, 'humidity': 49.0}  age 0.7 s
+  PASS  the engine's view is fresh
+  PASS  the engine sees the ESP32's readings
+
+== 6b. The 3D twin: through the tunnel, and showing the same ESP32 readings
+  PASS  the remote user reaches the 3D twin through the tunnel (home-view, 172.28.0.11:8090)
+  3D twin live readings: {'home-pir-01': False, 'home-temp-01': 22.3, 'home-door-01': False, 'home-light-01': True, 'home-lux-01': 3167, 'home-flame-01': False, 'home-hum-01': 49}
+  PASS  the 3D twin gets the ESP32 over MQTT (live readings)
+
+== 7. Console policy change -> etcd -> gateway, and the audit log
+  PASS  policy deleted: the next request is dropped
+  PASS  policy created again: the next request passes
+  audit: policy.update policy.create policy.delete
+  PASS  both changes are in the audit log
+  engine so far: 0 decisions logged, none enforced
+
+== 8. Engine REVOKE from the real sensors: alarm armed, then a remote unlock
+  trust engine: fresh, enforcing
+  ESP32 PIR says occupancy=False (keep away from the PIR for this step)
+  MongoDB isRevoked: true
+  PASS  the engine's REVOKE is stored in MongoDB
+  PASS  the next request is dropped at the gateway
+  audit: 07:02:43 REVOKE reason: dangerous_precondition: actuation on 6aec25064d44ff0f89f709e7 while occupancy=False and alarm_armed=True (state age handled upstream by state_provider)
+  PASS  the decision and its reason are in the audit log
+  (dangerous_precondition = the safety rule: nobody home and alarm armed. env_precondition = a state
+   the engine has rarely seen for this resource, learned in this run)
+
+== 9. Restore Access (admin) -> access returns
+  PASS  Restore Access accepted
+  PASS  after a fresh sign-in the client reaches the twin again
+
+== Result: 18 passed, 1 failed

@@ -1,0 +1,82 @@
+{
+ "full (all worlds, rule on)": {
+  "detected": "9/15",
+  "false_alarms": "2/20",
+  "false_revocations": 2,
+  "f1": 0.692,
+  "per_scenario": {
+   "Remote unlock, home empty and armed": "3/3",
+   "Light sensor covered": "0/2",
+   "Temperature/humidity sensor warmed": "2/2",
+   "Sensor board unplugged": "2/2",
+   "Spoofed 80 C reading": "0/2",
+   "Flame near an unlock": "0/1",
+   "Gas near an unlock": "1/2",
+   "Slow warming": "1/1"
+  }
+ },
+ "all worlds, learned physical evidence only (rule off)": {
+  "detected": "9/15",
+  "false_alarms": "2/20",
+  "false_revocations": 2,
+  "f1": 0.692,
+  "per_scenario": {
+   "Remote unlock, home empty and armed": "3/3",
+   "Light sensor covered": "0/2",
+   "Temperature/humidity sensor warmed": "2/2",
+   "Sensor board unplugged": "2/2",
+   "Spoofed 80 C reading": "0/2",
+   "Flame near an unlock": "0/1",
+   "Gas near an unlock": "1/2",
+   "Slow warming": "1/1"
+  }
+ },
+ "Environment world alone, rule on": {
+  "detected": "13/15",
+  "false_alarms": "5/20",
+  "false_revocations": 5,
+  "f1": 0.788,
+  "per_scenario": {
+   "Remote unlock, home empty and armed": "3/3",
+   "Light sensor covered": "2/2",
+   "Temperature/humidity sensor warmed": "2/2",
+   "Sensor board unplugged": "2/2",
+   "Spoofed 80 C reading": "2/2",
+   "Flame near an unlock": "0/1",
+   "Gas near an unlock": "1/2",
+   "Slow warming": "1/1"
+  }
+ },
+ "Environment world alone, learned only (rule off)": {
+  "detected": "13/15",
+  "false_alarms": "5/20",
+  "false_revocations": 5,
+  "f1": 0.788,
+  "per_scenario": {
+   "Remote unlock, home empty and armed": "3/3",
+   "Light sensor covered": "2/2",
+   "Temperature/humidity sensor warmed": "2/2",
+   "Sensor board unplugged": "2/2",
+   "Spoofed 80 C reading": "2/2",
+   "Flame near an unlock": "0/1",
+   "Gas near an unlock": "1/2",
+   "Slow warming": "1/1"
+  }
+ },
+ "without Environment (digital-only zero trust)": {
+  "detected": "0/15",
+  "false_alarms": "0/20",
+  "false_revocations": 0,
+  "f1": 0.0,
+  "per_scenario": {
+   "Remote unlock, home empty and armed": "0/3",
+   "Light sensor covered": "0/2",
+   "Temperature/humidity sensor warmed": "0/2",
+   "Sensor board unplugged": "0/2",
+   "Spoofed 80 C reading": "0/2",
+   "Flame near an unlock": "0/1",
+   "Gas near an unlock": "0/2",
+   "Slow warming": "0/1"
+  }
+ }
+}

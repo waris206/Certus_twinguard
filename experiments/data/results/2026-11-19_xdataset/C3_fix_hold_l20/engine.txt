@@ -1,0 +1,3 @@
+engine from continuous-trust-engine\cte\__init__.py
+CTE_DEVICE_HOLD_RESET=1
+CTE_DEVICE_PH_LAMBDA=20

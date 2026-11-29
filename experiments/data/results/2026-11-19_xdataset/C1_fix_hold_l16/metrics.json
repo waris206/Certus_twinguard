@@ -1,0 +1,41 @@
+{
+  "Environment: lab day": {
+    "unit": "labelled lab step",
+    "TP": 9,
+    "FP": 2,
+    "TN": 18,
+    "FN": 6,
+    "accuracy": 0.7714,
+    "precision": 0.8182,
+    "recall": 0.6,
+    "FPR": 0.1,
+    "F1": 0.6923,
+    "AUC": 0.825
+  },
+  "Behaviour: 3 users": {
+    "unit": "request on a test day, 5 seeds",
+    "TP": 195,
+    "FP": 16,
+    "TN": 410,
+    "FN": 35,
+    "accuracy": 0.9223,
+    "precision": 0.9242,
+    "recall": 0.8478,
+    "FPR": 0.0376,
+    "F1": 0.8844,
+    "AUC": 0.9306
+  },
+  "Device: camera": {
+    "unit": "camera event (second_sum), 8 injected attacks pooled",
+    "TP": 271,
+    "FP": 23,
+    "TN": 5577,
+    "FN": 839,
+    "accuracy": 0.8715,
+    "precision": 0.9218,
+    "recall": 0.2441,
+    "FPR": 0.0041,
+    "F1": 0.386,
+    "AUC": 0.6342
+  }
+}

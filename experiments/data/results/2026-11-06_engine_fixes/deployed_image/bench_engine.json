@@ -1,0 +1,34 @@
+{
+  "python": "3.12.16",
+  "machine": "x86_64",
+  "lab_day_all_four_worlds": {
+    "telemetry_event": {
+      "n": 1040,
+      "mean_us": 295.4,
+      "p50_us": 277.6,
+      "p95_us": 474.5,
+      "p99_us": 660.9,
+      "max_us": 1076.3
+    },
+    "state_snapshot": {
+      "n": 6232,
+      "mean_us": 81.2,
+      "p50_us": 79.7,
+      "p95_us": 195.1,
+      "p99_us": 288.0,
+      "max_us": 5427.4
+    }
+  },
+  "behaviour_three_worlds": {
+    "telemetry_event": {
+      "n": 2267,
+      "mean_us": 200.9,
+      "p50_us": 182.8,
+      "p95_us": 348.9,
+      "p99_us": 446.5,
+      "max_us": 1019.9
+    }
+  },
+  "lab_peak_traced_mib": 0.63,
+  "behaviour_peak_traced_mib": 0.31
+}

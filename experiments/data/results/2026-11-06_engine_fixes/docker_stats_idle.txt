@@ -1,0 +1,15 @@
+sect-demo-backend-1|0.00%|59.17MiB / 15.46GiB
+sect-demo-cte-1|0.00%|83.9MiB / 15.46GiB
+sect-demo-connector-1|0.00%|5.043MiB / 15.46GiB
+sect-demo-etcd-workbench-1|0.00%|343.3MiB / 15.46GiB
+sect-demo-mongo-express-1|0.00%|38.08MiB / 15.46GiB
+sect-demo-twin3d-1|0.00%|78.93MiB / 256MiB
+sect-demo-controller-1|0.00%|107.8MiB / 15.46GiB
+sect-demo-mongo-1|0.00%|319.6MiB / 15.46GiB
+sect-demo-etcd-1|0.00%|32.25MiB / 15.46GiB
+sect-demo-relay-1|0.00%|3.844MiB / 15.46GiB
+awk: line 1: syntax error at or near ,
+awk: line 1: syntax error at or near ,
+awk: line 1: syntax error at or near ,
+awk: line 1: syntax error at or near ,
+awk: line 1: syntax error at or near ,

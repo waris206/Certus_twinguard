@@ -1,0 +1,647 @@
+{
+  "task": "Fix 3: relative band-width floor, applied cumulatively on top of Fix 1+2 (round 6)",
+  "change": "hi = lo + max(gap*3.0, BAND_FLOOR_STD_MULT*floor_std, 4.0) - the old fixed 4.0 floor is kept as a hard minimum (so devices whose spread doesn't justify widening see no change at all - this avoided a regression a pure 0.5-floor first attempt caused on the simulator's near-silent devices, caught and reverted before this report), but a device whose OWN natural spread is wide can now widen its band proportionally. floor_std is the WARM-UP sample's std, fixed once and reused for every later recalibration - NOT the rolling reservoir's own std, which was tried first and found circular: only events that already pass the CURRENT band enter the reservoir, so a band that narrows admits an even narrower sample next time, with nothing to stop it. The warm-up sample is taken before any gating exists, so it stays representative.",
+  "second_bug_found_and_fixed_during_this_measurement": "The saturation on devices 3/4/8/9 turned out not to be a band-width problem at all: held-out benign test events were scoring persisted severity ~12.0-28.0 - exactly Page-Hinkley's CUSUM_FORCE floor, not a calibration artifact. Root cause: Fix 1 left ph_payload.update() unconditional ('needs to see everything to detect drift', per Fix 1's own reasoning) - but once st.payload freezes under Fix 1's gate, a persistent bias in z_payload can no longer be absorbed into a new baseline, so PH's own cumulative drift statistic never gets the chance to return toward its self-centering equilibrium either, and can grow without bound (measured: m-min_m up to 17422 on device 8, versus the lam=12.0 firing threshold). Fixed by applying the SAME decision-gated-learning principle to ph_payload: split _PageHinkley into peek() (non-mutating, used for scoring) and commit() (only called when the event was not flagged, same condition as payload/rate/mahal). This alone resolved devices 8 and 9.",
+  "before_source": "fix2_auc.json (Fix 1+2, same offset-200 calibration)",
+  "acceptance_target": "no device shows 100% of benign AND 100% of attack pinned at the same value (the saturation check)",
+  "devices_with_any_saturated_class": [
+    8,
+    9
+  ],
+  "acceptance_met": false,
+  "residual_finding_devices_3_and_4": "Devices 3 and 4 still saturate after the PH fix, and root-causing them further surfaces a genuine, structural property of decision-gated learning itself, not another isolated bug: once ANY gated component (payload mean, or PH's own state) gets flagged, nothing in the current design lets it recover, because recovery requires exactly the kind of update the gate is now withholding. Device 3 shows a marginal case: PH's cumulative statistic crossed just over lam=12.0 at some point (m-min_m=13.08, not a runaway blowup) and then froze there, since it never gets another chance to update. Device 4 shows a different and more fundamental trigger: its real benign payload feature has a genuine, continuous slow drift in the raw N-BaIoT data itself (measured directly: 1255 to 1375+ over just 300 consecutive rows of real, labelled-benign traffic, still climbing) - and once that drift carries payload's z-score out of the calibrated band, the gate that correctly resists a SUSTAINED ATTACK also, by the same logic, permanently resists tracking SUSTAINED LEGITIMATE DRIFT, because the two look identical to a detector that only sees 'deviation that keeps not going away.' This is the tradeoff the round-6 regression guard was written to catch, not something to patch silently: Fix 1 trades away the ability to adapt to legitimate slow drift in exchange for resisting attack capture, and device 4's real data is a genuine case where that trade has a real cost. Left as-is for this report rather than patched further, since a real fix here (e.g. some kind of bounded recovery/probation path back into learning) is a new design decision, not a continuation of the three fixes as specified.",
+  "results_per_device": [
+    {
+      "device": 1,
+      "per_class": {
+        "gafgyt.combo": {
+          "auc_evidence_device": 0.7954,
+          "auc_persisted_severity": 0.6198,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.junk": {
+          "auc_evidence_device": 0.7954,
+          "auc_persisted_severity": 0.6198,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.scan": {
+          "auc_evidence_device": 0.9092,
+          "auc_persisted_severity": 0.7785,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.tcp": {
+          "auc_evidence_device": 0.8252,
+          "auc_persisted_severity": 0.6351,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.udp": {
+          "auc_evidence_device": 0.7954,
+          "auc_persisted_severity": 0.6398,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.ack": {
+          "auc_evidence_device": 0.8932,
+          "auc_persisted_severity": 0.7909,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.scan": {
+          "auc_evidence_device": 0.7954,
+          "auc_persisted_severity": 0.6346,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.syn": {
+          "auc_evidence_device": 0.7954,
+          "auc_persisted_severity": 0.6266,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.udp": {
+          "auc_evidence_device": 0.9074,
+          "auc_persisted_severity": 0.821,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.udpplain": {
+          "auc_evidence_device": 0.9325,
+          "auc_persisted_severity": 0.8617,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        }
+      },
+      "mean_auc_evidence_device": 0.8444,
+      "mean_auc_persisted_severity": 0.7028,
+      "any_class_saturated": false
+    },
+    {
+      "device": 2,
+      "per_class": {
+        "gafgyt.combo": {
+          "auc_evidence_device": 0.499,
+          "auc_persisted_severity": 0.0041,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.junk": {
+          "auc_evidence_device": 0.499,
+          "auc_persisted_severity": 0.0041,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.scan": {
+          "auc_evidence_device": 0.8364,
+          "auc_persisted_severity": 0.5575,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.tcp": {
+          "auc_evidence_device": 0.7996,
+          "auc_persisted_severity": 0.5487,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.udp": {
+          "auc_evidence_device": 0.7996,
+          "auc_persisted_severity": 0.5523,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.ack": {
+          "auc_evidence_device": 0.6538,
+          "auc_persisted_severity": 0.1336,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.scan": {
+          "auc_evidence_device": 0.7996,
+          "auc_persisted_severity": 0.5464,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.syn": {
+          "auc_evidence_device": 0.499,
+          "auc_persisted_severity": 0.0039,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.udp": {
+          "auc_evidence_device": 0.7996,
+          "auc_persisted_severity": 0.5677,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.udpplain": {
+          "auc_evidence_device": 0.748,
+          "auc_persisted_severity": 0.3735,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        }
+      },
+      "mean_auc_evidence_device": 0.6934,
+      "mean_auc_persisted_severity": 0.3292,
+      "any_class_saturated": false
+    },
+    {
+      "device": 3,
+      "per_class": {
+        "gafgyt.combo": {
+          "auc_evidence_device": 0.9999,
+          "auc_persisted_severity": 0.9471,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.junk": {
+          "auc_evidence_device": 0.9999,
+          "auc_persisted_severity": 0.9471,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.scan": {
+          "auc_evidence_device": 0.9999,
+          "auc_persisted_severity": 0.9472,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.tcp": {
+          "auc_evidence_device": 1.0,
+          "auc_persisted_severity": 0.9485,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.udp": {
+          "auc_evidence_device": 1.0,
+          "auc_persisted_severity": 0.9484,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        }
+      },
+      "mean_auc_evidence_device": 0.9999,
+      "mean_auc_persisted_severity": 0.9477,
+      "any_class_saturated": false
+    },
+    {
+      "device": 4,
+      "per_class": {
+        "gafgyt.combo": {
+          "auc_evidence_device": 0.7837,
+          "auc_persisted_severity": 0.5838,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.junk": {
+          "auc_evidence_device": 0.7837,
+          "auc_persisted_severity": 0.5838,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.scan": {
+          "auc_evidence_device": 0.9156,
+          "auc_persisted_severity": 0.7149,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.tcp": {
+          "auc_evidence_device": 0.9253,
+          "auc_persisted_severity": 0.7293,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.udp": {
+          "auc_evidence_device": 0.8565,
+          "auc_persisted_severity": 0.641,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.ack": {
+          "auc_evidence_device": 0.8862,
+          "auc_persisted_severity": 0.76,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.scan": {
+          "auc_evidence_device": 0.7838,
+          "auc_persisted_severity": 0.5864,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.syn": {
+          "auc_evidence_device": 0.4748,
+          "auc_persisted_severity": 0.0228,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.udp": {
+          "auc_evidence_device": 0.8848,
+          "auc_persisted_severity": 0.7543,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.udpplain": {
+          "auc_evidence_device": 0.879,
+          "auc_persisted_severity": 0.7489,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        }
+      },
+      "mean_auc_evidence_device": 0.8173,
+      "mean_auc_persisted_severity": 0.6125,
+      "any_class_saturated": false
+    },
+    {
+      "device": 5,
+      "per_class": {
+        "gafgyt.combo": {
+          "auc_evidence_device": 0.992,
+          "auc_persisted_severity": 0.992,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.junk": {
+          "auc_evidence_device": 0.992,
+          "auc_persisted_severity": 0.992,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.scan": {
+          "auc_evidence_device": 0.992,
+          "auc_persisted_severity": 0.992,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.tcp": {
+          "auc_evidence_device": 0.992,
+          "auc_persisted_severity": 0.992,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.udp": {
+          "auc_evidence_device": 0.992,
+          "auc_persisted_severity": 0.992,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.ack": {
+          "auc_evidence_device": 0.9922,
+          "auc_persisted_severity": 0.9922,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.scan": {
+          "auc_evidence_device": 0.992,
+          "auc_persisted_severity": 0.992,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.syn": {
+          "auc_evidence_device": 0.992,
+          "auc_persisted_severity": 0.992,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.udp": {
+          "auc_evidence_device": 0.9922,
+          "auc_persisted_severity": 0.9922,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.udpplain": {
+          "auc_evidence_device": 0.9921,
+          "auc_persisted_severity": 0.9921,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        }
+      },
+      "mean_auc_evidence_device": 0.9921,
+      "mean_auc_persisted_severity": 0.9921,
+      "any_class_saturated": false
+    },
+    {
+      "device": 6,
+      "per_class": {
+        "gafgyt.combo": {
+          "auc_evidence_device": 0.2869,
+          "auc_persisted_severity": 0.0221,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.junk": {
+          "auc_evidence_device": 0.2869,
+          "auc_persisted_severity": 0.0221,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.scan": {
+          "auc_evidence_device": 0.725,
+          "auc_persisted_severity": 0.2117,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.tcp": {
+          "auc_evidence_device": 0.3995,
+          "auc_persisted_severity": 0.061,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.udp": {
+          "auc_evidence_device": 0.6584,
+          "auc_persisted_severity": 0.1463,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.ack": {
+          "auc_evidence_device": 0.6769,
+          "auc_persisted_severity": 0.18,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.scan": {
+          "auc_evidence_device": 0.2869,
+          "auc_persisted_severity": 0.0296,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.syn": {
+          "auc_evidence_device": 0.6918,
+          "auc_persisted_severity": 0.2188,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.udp": {
+          "auc_evidence_device": 0.6743,
+          "auc_persisted_severity": 0.1735,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.udpplain": {
+          "auc_evidence_device": 0.675,
+          "auc_persisted_severity": 0.171,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        }
+      },
+      "mean_auc_evidence_device": 0.5362,
+      "mean_auc_persisted_severity": 0.1236,
+      "any_class_saturated": false
+    },
+    {
+      "device": 7,
+      "per_class": {
+        "gafgyt.combo": {
+          "auc_evidence_device": 0.7995,
+          "auc_persisted_severity": 0.6065,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.junk": {
+          "auc_evidence_device": 0.7995,
+          "auc_persisted_severity": 0.6065,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.scan": {
+          "auc_evidence_device": 0.9367,
+          "auc_persisted_severity": 0.7285,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.tcp": {
+          "auc_evidence_device": 0.8005,
+          "auc_persisted_severity": 0.6072,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.udp": {
+          "auc_evidence_device": 0.8653,
+          "auc_persisted_severity": 0.6072,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        }
+      },
+      "mean_auc_evidence_device": 0.8403,
+      "mean_auc_persisted_severity": 0.6312,
+      "any_class_saturated": false
+    },
+    {
+      "device": 8,
+      "per_class": {
+        "gafgyt.combo": {
+          "auc_evidence_device": 0.5,
+          "auc_persisted_severity": 0.0708,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": true
+        },
+        "gafgyt.junk": {
+          "auc_evidence_device": 0.5,
+          "auc_persisted_severity": 0.0708,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": true
+        },
+        "gafgyt.scan": {
+          "auc_evidence_device": 0.8,
+          "auc_persisted_severity": 0.0707,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.tcp": {
+          "auc_evidence_device": 0.6348,
+          "auc_persisted_severity": 0.0723,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.udp": {
+          "auc_evidence_device": 0.8,
+          "auc_persisted_severity": 0.0713,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.ack": {
+          "auc_evidence_device": 0.6675,
+          "auc_persisted_severity": 0.0707,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.scan": {
+          "auc_evidence_device": 0.5,
+          "auc_persisted_severity": 0.071,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": true
+        },
+        "mirai.syn": {
+          "auc_evidence_device": 0.5,
+          "auc_persisted_severity": 0.0708,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": true
+        },
+        "mirai.udp": {
+          "auc_evidence_device": 0.7072,
+          "auc_persisted_severity": 0.074,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.udpplain": {
+          "auc_evidence_device": 0.6622,
+          "auc_persisted_severity": 0.0703,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        }
+      },
+      "mean_auc_evidence_device": 0.6272,
+      "mean_auc_persisted_severity": 0.0713,
+      "any_class_saturated": true
+    },
+    {
+      "device": 9,
+      "per_class": {
+        "gafgyt.combo": {
+          "auc_evidence_device": 0.5,
+          "auc_persisted_severity": 0.0133,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": true
+        },
+        "gafgyt.junk": {
+          "auc_evidence_device": 0.5,
+          "auc_persisted_severity": 0.0133,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": true
+        },
+        "gafgyt.scan": {
+          "auc_evidence_device": 0.8,
+          "auc_persisted_severity": 0.0133,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.tcp": {
+          "auc_evidence_device": 0.7365,
+          "auc_persisted_severity": 0.0135,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "gafgyt.udp": {
+          "auc_evidence_device": 0.7207,
+          "auc_persisted_severity": 0.0137,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.ack": {
+          "auc_evidence_device": 0.7045,
+          "auc_persisted_severity": 0.0107,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.scan": {
+          "auc_evidence_device": 0.5322,
+          "auc_persisted_severity": 0.0132,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.syn": {
+          "auc_evidence_device": 0.5,
+          "auc_persisted_severity": 0.0132,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": true
+        },
+        "mirai.udp": {
+          "auc_evidence_device": 0.7657,
+          "auc_persisted_severity": 0.0147,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        },
+        "mirai.udpplain": {
+          "auc_evidence_device": 0.8,
+          "auc_persisted_severity": 0.0123,
+          "benign_n": 6000,
+          "attack_n": 3000,
+          "saturated_benign_and_attack_pinned_identical": false
+        }
+      },
+      "mean_auc_evidence_device": 0.656,
+      "mean_auc_persisted_severity": 0.0131,
+      "any_class_saturated": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "log": "experiments\\data\\engine\\engine-20261105.jsonl",
+  "note": "loopback, one persistent client, every allowed lab-day event held",
+  "plain_http": {
+    "n": 1040,
+    "median_ms": 2.733,
+    "p95_ms": 4.283,
+    "p99_ms": 5.604,
+    "max_ms": 8.788,
+    "over_50ms": 0
+  },
+  "mutual_tls": {
+    "n": 1040,
+    "median_ms": 3.011,
+    "p95_ms": 3.915,
+    "p99_ms": 5.038,
+    "max_ms": 24.662,
+    "over_50ms": 0
+  }
+}

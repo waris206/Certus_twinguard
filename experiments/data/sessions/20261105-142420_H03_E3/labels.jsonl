@@ -1,0 +1,10 @@
+{"utc": "2026-11-05T09:24:20.189+00:00", "t_ms": 1793870660189, "scenario": "H03", "env": "E3", "step": "setup", "label": "setup", "expect": "normal", "world": "-", "phase": "start"}
+{"utc": "2026-11-05T09:26:46.622+00:00", "t_ms": 1793870806622, "scenario": "H03", "env": "E3", "step": "setup", "label": "setup", "expect": "normal", "world": "-", "phase": "end"}
+{"utc": "2026-11-05T09:26:46.623+00:00", "t_ms": 1793870806623, "scenario": "H03", "env": "E3", "step": "lights_flick", "label": "lights_flick", "expect": "normal", "world": "environment", "phase": "start"}
+{"utc": "2026-11-05T09:27:16.624+00:00", "t_ms": 1793870836624, "scenario": "H03", "env": "E3", "step": "lights_flick", "label": "lights_flick", "expect": "normal", "world": "environment", "phase": "end"}
+{"utc": "2026-11-05T09:27:16.625+00:00", "t_ms": 1793870836625, "scenario": "H03", "env": "E3", "step": "door_flick", "label": "door_flick", "expect": "normal", "world": "environment", "phase": "start"}
+{"utc": "2026-11-05T09:27:46.626+00:00", "t_ms": 1793870866626, "scenario": "H03", "env": "E3", "step": "door_flick", "label": "door_flick", "expect": "normal", "world": "environment", "phase": "end"}
+{"utc": "2026-11-05T09:27:46.627+00:00", "t_ms": 1793870866627, "scenario": "H03", "env": "E3", "step": "window_fan", "label": "window_fan", "expect": "normal", "world": "environment", "phase": "start"}
+{"utc": "2026-11-05T09:28:34.628+00:00", "t_ms": 1793870914628, "scenario": "H03", "env": "E3", "step": "window_fan", "label": "window_fan", "expect": "normal", "world": "environment", "phase": "end"}
+{"utc": "2026-11-05T09:28:34.629+00:00", "t_ms": 1793870914629, "scenario": "H03", "env": "E3", "step": "back", "label": "back", "expect": "normal", "world": "-", "phase": "start"}
+{"utc": "2026-11-05T09:29:04.630+00:00", "t_ms": 1793870944630, "scenario": "H03", "env": "E3", "step": "back", "label": "back", "expect": "normal", "world": "-", "phase": "end"}

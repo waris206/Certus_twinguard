@@ -1,0 +1,36 @@
+
+== packet / both_features   flagged while learning (after warm-up): 86.5%
+   normal session-3: flagged 94.985% of packets, 3.78 false alarms/h
+   normal session-4: flagged 74.322% of packets, 0.97 false alarms/h
+   D1_flood_x20           detected=True  latency=0.0 s  flagged in attack=100.0%
+   D2_oversized_x10       detected=True  latency=0.0 s  flagged in attack=100.0%
+   D3_slow_drift_to_x2    detected=True  latency=0.0 s  flagged in attack=94.3%
+   D4_hijack_beacon       detected=True  latency=0.0 s  flagged in attack=100.0%
+   D5_flood_x2            detected=True  latency=0.0 s  flagged in attack=100.0%
+   D5_flood_x3            detected=True  latency=0.0 s  flagged in attack=100.0%
+   D5_flood_x5            detected=True  latency=0.0 s  flagged in attack=100.0%
+   D5_flood_x10           detected=True  latency=0.0 s  flagged in attack=100.0%
+
+== packet / payload_only   flagged while learning (after warm-up): 82.7%
+   normal session-3: flagged 98.455% of packets, 1.89 false alarms/h
+   normal session-4: flagged 89.927% of packets, 0.97 false alarms/h
+   D1_flood_x20           detected=True  latency=0.0 s  flagged in attack=84.8%
+   D2_oversized_x10       detected=True  latency=0.0 s  flagged in attack=100.0%
+   D3_slow_drift_to_x2    detected=True  latency=0.0 s  flagged in attack=100.0%
+   D4_hijack_beacon       detected=True  latency=0.0 s  flagged in attack=3.3%
+   D5_flood_x2            detected=True  latency=0.0 s  flagged in attack=100.0%
+   D5_flood_x3            detected=True  latency=0.0 s  flagged in attack=100.0%
+   D5_flood_x5            detected=True  latency=0.0 s  flagged in attack=100.0%
+   D5_flood_x10           detected=True  latency=0.0 s  flagged in attack=100.0%
+
+== packet / rate_only   flagged while learning (after warm-up): 66.5%
+   normal session-3: flagged 3.924% of packets, 3.78 false alarms/h
+   normal session-4: flagged 1.311% of packets, 1.95 false alarms/h
+   D1_flood_x20           detected=True  latency=1.1 s  flagged in attack=98.1%
+   D2_oversized_x10       detected=True  latency=75.2 s  flagged in attack=0.0%
+   D3_slow_drift_to_x2    detected=True  latency=75.2 s  flagged in attack=4.6%
+   D4_hijack_beacon       detected=True  latency=14.0 s  flagged in attack=95.3%
+   D5_flood_x2            detected=True  latency=21.4 s  flagged in attack=69.5%
+   D5_flood_x3            detected=True  latency=9.4 s  flagged in attack=84.5%
+   D5_flood_x5            detected=True  latency=5.0 s  flagged in attack=91.6%
+   D5_flood_x10           detected=True  latency=3.0 s  flagged in attack=96.0%

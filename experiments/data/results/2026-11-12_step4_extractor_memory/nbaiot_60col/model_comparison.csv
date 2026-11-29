@@ -1,0 +1,8 @@
+tier,model,features,attack_labels,online,devices,AUC,AUC_worst_device,AUC_first900,episodes_flagged_900,median_rows_to_flag,FPR,DR,DR_at_1pct_FPR,infer_ms_median,infer_ms_p99,model_MB,peak_RSS_MB,fit_s,status
+C,certus_engine_flow,uni (60),no,yes,9,0.646,0.376,0.857,57/80,3.0,0.1001,0.2105,0.141,0.377,1.071,0.06,201.6,3.39,ok
+C,certus_hybrid,uni (60),no,yes,9,0.674,0.468,0.861,24/80,4.0,0.0331,0.1199,0.28,0.616,1.399,0.042,206.6,4.54,ok
+B,isolation_forest,uni (60),no,no,9,0.974,0.943,0.974,73/80,1.0,0.016,0.6899,0.567,6.372,12.729,0.971,198.7,0.17,ok
+B,one_class_svm,uni (60),no,no,9,0.988,0.946,0.988,70/80,0.0,0.051,0.8497,0.667,0.314,0.862,0.04,190.6,0.05,ok
+B,local_outlier_factor,uni (60),no,no,9,0.988,0.953,0.987,76/80,0.0,0.0496,0.8154,0.7,0.871,1.978,3.005,196.9,0.27,ok
+A,autoencoder,uni (60),no,no,9,0.992,0.96,0.991,76/80,0.0,0.0543,0.8311,0.722,0.222,0.681,0.201,187.3,3.59,ok
+A,random_forest,uni (60),yes,no,9,1.0,1.0,1.0,80/80,0.0,0.016,1.0,1.0,5.666,11.314,0.149,217.4,1.74,ok

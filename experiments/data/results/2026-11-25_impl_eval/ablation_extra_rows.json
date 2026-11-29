@@ -1,0 +1,102 @@
+{
+ "override_only": {
+  "household": {
+   "per_seed": [
+    {
+     "tp": 40,
+     "fp": 5,
+     "fn": 6,
+     "tn": 84,
+     "caught": 6,
+     "kinds": 7,
+     "recall": 0.8695652173913043,
+     "fpr": 0.056179775280898875,
+     "f1": 0.8791208791208791
+    },
+    {
+     "tp": 35,
+     "fp": 2,
+     "fn": 11,
+     "tn": 84,
+     "caught": 5,
+     "kinds": 7,
+     "recall": 0.7608695652173914,
+     "fpr": 0.023255813953488372,
+     "f1": 0.8433734939759037
+    },
+    {
+     "tp": 40,
+     "fp": 1,
+     "fn": 6,
+     "tn": 85,
+     "caught": 6,
+     "kinds": 7,
+     "recall": 0.8695652173913043,
+     "fpr": 0.011627906976744186,
+     "f1": 0.9195402298850575
+    },
+    {
+     "tp": 41,
+     "fp": 6,
+     "fn": 5,
+     "tn": 78,
+     "caught": 6,
+     "kinds": 7,
+     "recall": 0.8913043478260869,
+     "fpr": 0.07142857142857142,
+     "f1": 0.8817204301075269
+    },
+    {
+     "tp": 38,
+     "fp": 2,
+     "fn": 8,
+     "tn": 79,
+     "caught": 6,
+     "kinds": 7,
+     "recall": 0.8260869565217391,
+     "fpr": 0.024691358024691357,
+     "f1": 0.8837209302325582
+    }
+   ],
+   "recall_mean": 0.8434782608695652,
+   "recall_sd": 0.05190146254918832,
+   "fpr_mean": 0.037436685132878844,
+   "fpr_sd": 0.025181269143203636,
+   "f1_mean": 0.881495192664385,
+   "f1_sd": 0.026978374545405612,
+   "caught_mean": 5.8,
+   "caught_sd": 0.4472135954999579,
+   "pooled": {
+    "tp": 194,
+    "fp": 16,
+    "fn": 36,
+    "recall": 0.8434782608695652,
+    "f1": 0.8818181818181818
+   }
+  },
+  "lab": {
+   "tp": 9,
+   "fp": 2,
+   "fn": 6,
+   "f1": 0.6923076923076923
+  }
+ },
+ "rule_off": {
+  "lab": {
+   "detected": "9/15",
+   "false_alarms": "2/20",
+   "false_revocations": 2,
+   "f1": 0.692,
+   "per_scenario": {
+    "Remote unlock, home empty and armed": "3/3",
+    "Light sensor covered": "0/2",
+    "Temperature/humidity sensor warmed": "2/2",
+    "Sensor board unplugged": "2/2",
+    "Spoofed 80 C reading": "0/2",
+    "Flame near an unlock": "0/1",
+    "Gas near an unlock": "1/2",
+    "Slow warming": "1/1"
+   }
+  }
+ }
+}

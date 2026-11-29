@@ -1,0 +1,16 @@
+== engine: normal test requests flagged 7/84 (1.0/day, {'device': 1, 'behavior': 6}); after warm-up on training days 2/76
+   B1_night_unlock              CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=22)=0.0009 for (admin@certus.local,6ae79d234d7c8bbef59506e0)
+   B2_guest_night               CAUGHT  2/2 requests  {'behavior': 2}  off_hours(home): P(hour=21)=0.0004 for ash@certus.local, new pair 6aec0c9470714a29f5c0badc
+   B3_early_shift               missed  0/3 requests  {}  
+   B4_burst_normal_hour         CAUGHT  29/30 requests  {'behavior': 5, 'device': 24}  seq_ok
+   B5_resident2_night           CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=20)=0.0010 for (res2@certus.local,6ae79d234d7c8bbef59506e0)
+   B6_new_resource_for_user     CAUGHT  2/2 requests  {'behavior': 2}  off_hours(user): P(hour=05)=0.0098 for admin@certus.local, new pair 6aec0c9470714a29f5c0badc
+   B7_stolen_token_new_device   CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=22)=0.0006 for (admin@certus.local,6ae79d234d7c8bbef59506e0)
+== behaviour: normal test requests flagged 6/84 (0.86/day, {'behavior': 6}); after warm-up on training days 2/76
+   B1_night_unlock              CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=22)=0.0009 for (admin@certus.local,6ae79d234d7c8bbef59506e0)
+   B2_guest_night               CAUGHT  2/2 requests  {'behavior': 2}  off_hours(home): P(hour=21)=0.0004 for ash@certus.local, new pair 6aec0c9470714a29f5c0badc
+   B3_early_shift               missed  0/3 requests  {}  
+   B4_burst_normal_hour         CAUGHT  29/30 requests  {'behavior': 29}  seq_ok
+   B5_resident2_night           CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=20)=0.0010 for (res2@certus.local,6ae79d234d7c8bbef59506e0)
+   B6_new_resource_for_user     CAUGHT  2/2 requests  {'behavior': 2}  off_hours(user): P(hour=05)=0.0098 for admin@certus.local, new pair 6aec0c9470714a29f5c0badc
+   B7_stolen_token_new_device   CAUGHT  3/3 requests  {'behavior': 3}  off_hours: P(hour=22)=0.0006 for (admin@certus.local,6ae79d234d7c8bbef59506e0)

@@ -1,0 +1,73 @@
+{
+ "lab_rows": {
+  "Normal steps": {
+   "n": 20,
+   "twinguard": 2,
+   "rule_based": 0
+  },
+  "Remote unlock, home empty and armed": {
+   "n": 3,
+   "twinguard": 3,
+   "rule_based": 3
+  },
+  "Light sensor covered": {
+   "n": 2,
+   "twinguard": 0,
+   "rule_based": 0
+  },
+  "Temperature/humidity sensor warmed": {
+   "n": 2,
+   "twinguard": 2,
+   "rule_based": 0
+  },
+  "Sensor board unplugged": {
+   "n": 2,
+   "twinguard": 2,
+   "rule_based": 0
+  },
+  "Spoofed 80 C reading": {
+   "n": 2,
+   "twinguard": 0,
+   "rule_based": 0
+  },
+  "Flame near an unlock": {
+   "n": 1,
+   "twinguard": 0,
+   "rule_based": 0
+  },
+  "Gas near an unlock": {
+   "n": 2,
+   "twinguard": 1,
+   "rule_based": 0
+  },
+  "Slow warming": {
+   "n": 1,
+   "twinguard": 1,
+   "rule_based": 0
+  }
+ },
+ "lab_totals": {
+  "twinguard": {
+   "detected": 9,
+   "false_alarms": 2
+  },
+  "static_zero_trust": {
+   "detected": 0,
+   "false_alarms": 0
+  },
+  "continuous_zt_without_twin": {
+   "detected": 0,
+   "false_alarms": 0
+  },
+  "physical_rule_based": {
+   "detected": 3,
+   "false_alarms": 0
+  },
+  "anomaly_steps": 15,
+  "normal_steps": 20
+ },
+ "check_paper": {
+  "detected": 9,
+  "normal_flagged": 2
+ }
+}

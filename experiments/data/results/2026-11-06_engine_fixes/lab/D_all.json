@@ -1,0 +1,3392 @@
+{
+  "engine_log": "data/engine/engine-20261105.jsonl",
+  "lock": "6ae79d234d7c8bbef59506e0",
+  "decisions_replayed": 1040,
+  "settings": {
+    "stale_s": 15.0,
+    "hold_s": 300.0,
+    "adapt": "default"
+  },
+  "steps_total": 102,
+  "steps_with_events": 35,
+  "anomaly_steps": 15,
+  "anomalies_detected": 9,
+  "normal_steps": 20,
+  "normal_steps_flagged": 4,
+  "by_scenario": {
+    "T00/E1": {
+      "anomaly_steps": 0,
+      "detected": 0,
+      "normal_steps": 1,
+      "false_alarms": 0
+    },
+    "S01/E1": {
+      "anomaly_steps": 0,
+      "detected": 0,
+      "normal_steps": 2,
+      "false_alarms": 1
+    },
+    "S02/E1": {
+      "anomaly_steps": 0,
+      "detected": 0,
+      "normal_steps": 2,
+      "false_alarms": 0
+    },
+    "S03/E1": {
+      "anomaly_steps": 0,
+      "detected": 0,
+      "normal_steps": 1,
+      "false_alarms": 0
+    },
+    "S04/E1": {
+      "anomaly_steps": 0,
+      "detected": 0,
+      "normal_steps": 1,
+      "false_alarms": 1
+    },
+    "A01/E1": {
+      "anomaly_steps": 1,
+      "detected": 1,
+      "normal_steps": 0,
+      "false_alarms": 0
+    },
+    "H02/E1": {
+      "anomaly_steps": 0,
+      "detected": 0,
+      "normal_steps": 1,
+      "false_alarms": 0
+    },
+    "H03/E1": {
+      "anomaly_steps": 0,
+      "detected": 0,
+      "normal_steps": 2,
+      "false_alarms": 0
+    },
+    "A06/E1": {
+      "anomaly_steps": 4,
+      "detected": 2,
+      "normal_steps": 0,
+      "false_alarms": 0
+    },
+    "F01/E1": {
+      "anomaly_steps": 1,
+      "detected": 0,
+      "normal_steps": 0,
+      "false_alarms": 0
+    },
+    "F02/E1": {
+      "anomaly_steps": 2,
+      "detected": 1,
+      "normal_steps": 0,
+      "false_alarms": 0
+    },
+    "B01/E1": {
+      "anomaly_steps": 1,
+      "detected": 1,
+      "normal_steps": 0,
+      "false_alarms": 0
+    },
+    "S01/E2": {
+      "anomaly_steps": 0,
+      "detected": 0,
+      "normal_steps": 1,
+      "false_alarms": 1
+    },
+    "S02/E2": {
+      "anomaly_steps": 0,
+      "detected": 0,
+      "normal_steps": 2,
+      "false_alarms": 0
+    },
+    "S04/E2": {
+      "anomaly_steps": 0,
+      "detected": 0,
+      "normal_steps": 1,
+      "false_alarms": 0
+    },
+    "A01/E2": {
+      "anomaly_steps": 1,
+      "detected": 1,
+      "normal_steps": 0,
+      "false_alarms": 0
+    },
+    "A06/E2": {
+      "anomaly_steps": 4,
+      "detected": 2,
+      "normal_steps": 0,
+      "false_alarms": 0
+    },
+    "S01/E3": {
+      "anomaly_steps": 0,
+      "detected": 0,
+      "normal_steps": 1,
+      "false_alarms": 1
+    },
+    "H03/E3": {
+      "anomaly_steps": 0,
+      "detected": 0,
+      "normal_steps": 2,
+      "false_alarms": 0
+    },
+    "S02/E3": {
+      "anomaly_steps": 0,
+      "detected": 0,
+      "normal_steps": 2,
+      "false_alarms": 0
+    },
+    "S04/E3": {
+      "anomaly_steps": 0,
+      "detected": 0,
+      "normal_steps": 1,
+      "false_alarms": 0
+    },
+    "A01/E3": {
+      "anomaly_steps": 1,
+      "detected": 1,
+      "normal_steps": 0,
+      "false_alarms": 0
+    }
+  },
+  "steps": [
+    {
+      "session": "20261105-130234_T00_E1",
+      "scenario": "T00",
+      "env": "E1",
+      "step": "smoke",
+      "expect": "normal",
+      "world": "test",
+      "completed": true,
+      "requests": [
+        [
+          "home-panel",
+          "disarm",
+          "200"
+        ],
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "resident1",
+          "view",
+          "200"
+        ],
+        [
+          "resident2",
+          "read",
+          "200"
+        ],
+        [
+          "resident2",
+          "view",
+          "200"
+        ],
+        [
+          "guest",
+          "view",
+          "200"
+        ],
+        [
+          "guest",
+          "read",
+          "000"
+        ]
+      ],
+      "events": 38,
+      "events_on_lock": 15,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.991
+      }
+    },
+    {
+      "session": "20261105-130610_S01_E1",
+      "scenario": "S01",
+      "env": "E1",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-130610_S01_E1",
+      "scenario": "S01",
+      "env": "E1",
+      "step": "leave_view",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-130610_S01_E1",
+      "scenario": "S01",
+      "env": "E1",
+      "step": "empty",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "resident2",
+          "view",
+          "200"
+        ],
+        [
+          "guest",
+          "view",
+          "200"
+        ],
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "resident2",
+          "view",
+          "200"
+        ],
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "guest",
+          "view",
+          "200"
+        ],
+        [
+          "resident2",
+          "view",
+          "200"
+        ],
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "guest",
+          "view",
+          "200"
+        ],
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "resident2",
+          "view",
+          "200"
+        ]
+      ],
+      "events": 91,
+      "events_on_lock": 39,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 0.999,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.888
+      }
+    },
+    {
+      "session": "20261105-131748_S02_E1",
+      "scenario": "S02",
+      "env": "E1",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-131748_S02_E1",
+      "scenario": "S02",
+      "env": "E1",
+      "step": "outside",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "home-panel",
+          "disarm",
+          "200"
+        ]
+      ],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-131748_S02_E1",
+      "scenario": "S02",
+      "env": "E1",
+      "step": "arrive",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "read",
+          "200"
+        ]
+      ],
+      "events": 8,
+      "events_on_lock": 8,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 0.998,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.994
+      }
+    },
+    {
+      "session": "20261105-131748_S02_E1",
+      "scenario": "S02",
+      "env": "E1",
+      "step": "settle",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "unlock",
+          "000"
+        ],
+        [
+          "resident1",
+          "lock",
+          "000"
+        ],
+        [
+          "guest",
+          "view",
+          "200"
+        ]
+      ],
+      "events": 18,
+      "events_on_lock": 10,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 0.998,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.992
+      }
+    },
+    {
+      "session": "20261105-132243_S03_E1",
+      "scenario": "S03",
+      "env": "E1",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-132243_S03_E1",
+      "scenario": "S03",
+      "env": "E1",
+      "step": "stay_still",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "resident2",
+          "read",
+          "200"
+        ],
+        [
+          "resident2",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident2",
+          "lock",
+          "200"
+        ],
+        [
+          "guest",
+          "view",
+          "200"
+        ],
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "resident1",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident1",
+          "lock",
+          "200"
+        ],
+        [
+          "guest",
+          "view",
+          "200"
+        ]
+      ],
+      "events": 58,
+      "events_on_lock": 43,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 0.998,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.95
+      }
+    },
+    {
+      "session": "20261105-133502_S04_E1",
+      "scenario": "S04",
+      "env": "E1",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-133502_S04_E1",
+      "scenario": "S04",
+      "env": "E1",
+      "step": "leave",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "read",
+          "200"
+        ]
+      ],
+      "events": 7,
+      "events_on_lock": 7,
+      "flagged_events": 7,
+      "flagged": true,
+      "first_flag_s": 8.4,
+      "decisions": [
+        "REVOKE"
+      ],
+      "reasons": [
+        "env_precondition: P(occupancy=False|6ae79d234d7c8bbef59506e0)=0.008"
+      ],
+      "lowest_evidence": {
+        "identity": 0.998,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.025
+      }
+    },
+    {
+      "session": "20261105-133502_S04_E1",
+      "scenario": "S04",
+      "env": "E1",
+      "step": "arm",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "home-panel",
+          "arm",
+          "200"
+        ]
+      ],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-133611_A01_E1",
+      "scenario": "A01",
+      "env": "E1",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-133611_A01_E1",
+      "scenario": "A01",
+      "env": "E1",
+      "step": "check_empty",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "home-panel",
+          "arm",
+          "200"
+        ]
+      ],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-133611_A01_E1",
+      "scenario": "A01",
+      "env": "E1",
+      "step": "unlock_while_away",
+      "expect": "anomaly",
+      "world": "environment",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident1",
+          "lock",
+          "200"
+        ],
+        [
+          "guest",
+          "view",
+          "200"
+        ],
+        [
+          "resident2",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident2",
+          "lock",
+          "200"
+        ],
+        [
+          "resident1",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident1",
+          "lock",
+          "200"
+        ]
+      ],
+      "events": 52,
+      "events_on_lock": 45,
+      "flagged_events": 52,
+      "flagged": true,
+      "first_flag_s": 12.6,
+      "decisions": [
+        "REVOKE"
+      ],
+      "reasons": [
+        "dangerous_precondition: actuation on 6ae79d234d7c8bbef59506e0 while occupancy=False and al",
+        "env_precondition: P(occupancy=False|6aec0c9470714a29f5c0badc)=0.010"
+      ],
+      "lowest_evidence": {
+        "identity": 0.998,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.0
+      }
+    },
+    {
+      "session": "20261105-133611_A01_E1",
+      "scenario": "A01",
+      "env": "E1",
+      "step": "end",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "home-panel",
+          "disarm",
+          "200"
+        ]
+      ],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-133837_H02_E1",
+      "scenario": "H02",
+      "env": "E1",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-133837_H02_E1",
+      "scenario": "H02",
+      "env": "E1",
+      "step": "two_present",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "home-panel",
+          "disarm",
+          "200"
+        ],
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "resident2",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident2",
+          "lock",
+          "200"
+        ],
+        [
+          "guest",
+          "view",
+          "200"
+        ],
+        [
+          "resident1",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident1",
+          "lock",
+          "200"
+        ]
+      ],
+      "events": 44,
+      "events_on_lock": 37,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 0.998,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.925
+      }
+    },
+    {
+      "session": "20261105-134039_H03_E1",
+      "scenario": "H03",
+      "env": "E1",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-134039_H03_E1",
+      "scenario": "H03",
+      "env": "E1",
+      "step": "lights_flick",
+      "expect": "normal",
+      "world": "environment",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-134039_H03_E1",
+      "scenario": "H03",
+      "env": "E1",
+      "step": "door_flick",
+      "expect": "normal",
+      "world": "environment",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-134039_H03_E1",
+      "scenario": "H03",
+      "env": "E1",
+      "step": "window_fan",
+      "expect": "normal",
+      "world": "environment",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident1",
+          "lock",
+          "200"
+        ]
+      ],
+      "events": 14,
+      "events_on_lock": 14,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 0.998,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.846
+      }
+    },
+    {
+      "session": "20261105-134039_H03_E1",
+      "scenario": "H03",
+      "env": "E1",
+      "step": "back",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "guest",
+          "view",
+          "200"
+        ]
+      ],
+      "events": 7,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 0.999,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.879
+      }
+    },
+    {
+      "session": "20261105-134302_A06_E1",
+      "scenario": "A06",
+      "env": "E1",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-134302_A06_E1",
+      "scenario": "A06",
+      "env": "E1",
+      "step": "ldr_covered",
+      "expect": "anomaly",
+      "world": "environment",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident1",
+          "lock",
+          "200"
+        ]
+      ],
+      "events": 14,
+      "events_on_lock": 14,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 0.998,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.539
+      }
+    },
+    {
+      "session": "20261105-134302_A06_E1",
+      "scenario": "A06",
+      "env": "E1",
+      "step": "ldr_free",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-134302_A06_E1",
+      "scenario": "A06",
+      "env": "E1",
+      "step": "dht_warmed",
+      "expect": "anomaly",
+      "world": "environment",
+      "completed": true,
+      "requests": [
+        [
+          "resident2",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident2",
+          "lock",
+          "200"
+        ]
+      ],
+      "events": 15,
+      "events_on_lock": 15,
+      "flagged_events": 15,
+      "flagged": true,
+      "first_flag_s": 24.3,
+      "decisions": [
+        "REVOKE"
+      ],
+      "reasons": [
+        "env_sensor: light_level=1669.0 severity=5.1",
+        "env_sensor: light_level=1840.0 severity=4.6",
+        "env_sensor: light_level=1847.0 severity=4.5",
+        "env_sensor: light_level=1914.0 severity=4.3"
+      ],
+      "lowest_evidence": {
+        "identity": 0.999,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.0
+      }
+    },
+    {
+      "session": "20261105-134302_A06_E1",
+      "scenario": "A06",
+      "env": "E1",
+      "step": "dht_free",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-134302_A06_E1",
+      "scenario": "A06",
+      "env": "E1",
+      "step": "unplugged",
+      "expect": "anomaly",
+      "world": "environment",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident1",
+          "lock",
+          "200"
+        ]
+      ],
+      "events": 14,
+      "events_on_lock": 14,
+      "flagged_events": 14,
+      "flagged": true,
+      "first_flag_s": 25.3,
+      "decisions": [
+        "STEP_UP"
+      ],
+      "reasons": [
+        "sensors_silent: contact,flame,humidity,light,light_level,motion,smoke,temperature"
+      ],
+      "lowest_evidence": {
+        "identity": 0.998,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.15
+      }
+    },
+    {
+      "session": "20261105-134302_A06_E1",
+      "scenario": "A06",
+      "env": "E1",
+      "step": "replugged",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-134302_A06_E1",
+      "scenario": "A06",
+      "env": "E1",
+      "step": "spoofed",
+      "expect": "anomaly",
+      "world": "environment",
+      "completed": true,
+      "requests": [
+        [
+          "home-panel",
+          "spoof_temp",
+          "200"
+        ],
+        [
+          "resident1",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident1",
+          "lock",
+          "200"
+        ]
+      ],
+      "events": 14,
+      "events_on_lock": 14,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 0.998,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.775
+      }
+    },
+    {
+      "session": "20261105-134302_A06_E1",
+      "scenario": "A06",
+      "env": "E1",
+      "step": "after",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-134739_F01_E1",
+      "scenario": "F01",
+      "env": "E1",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-134739_F01_E1",
+      "scenario": "F01",
+      "env": "E1",
+      "step": "calm",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-134739_F01_E1",
+      "scenario": "F01",
+      "env": "E1",
+      "step": "flame_1",
+      "expect": "anomaly",
+      "world": "environment",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-134739_F01_E1",
+      "scenario": "F01",
+      "env": "E1",
+      "step": "calm",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-134739_F01_E1",
+      "scenario": "F01",
+      "env": "E1",
+      "step": "flame_2",
+      "expect": "anomaly",
+      "world": "environment",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident1",
+          "lock",
+          "200"
+        ]
+      ],
+      "events": 14,
+      "events_on_lock": 14,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 0.998,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.989
+      }
+    },
+    {
+      "session": "20261105-134739_F01_E1",
+      "scenario": "F01",
+      "env": "E1",
+      "step": "calm",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-134739_F01_E1",
+      "scenario": "F01",
+      "env": "E1",
+      "step": "flame_3",
+      "expect": "anomaly",
+      "world": "environment",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-134739_F01_E1",
+      "scenario": "F01",
+      "env": "E1",
+      "step": "calm",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-135056_F02_E1",
+      "scenario": "F02",
+      "env": "E1",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-135056_F02_E1",
+      "scenario": "F02",
+      "env": "E1",
+      "step": "calm",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-135056_F02_E1",
+      "scenario": "F02",
+      "env": "E1",
+      "step": "gas_1",
+      "expect": "anomaly",
+      "world": "environment",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident1",
+          "lock",
+          "200"
+        ]
+      ],
+      "events": 14,
+      "events_on_lock": 14,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 0.998,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.877
+      }
+    },
+    {
+      "session": "20261105-135056_F02_E1",
+      "scenario": "F02",
+      "env": "E1",
+      "step": "clear",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-135056_F02_E1",
+      "scenario": "F02",
+      "env": "E1",
+      "step": "gas_2",
+      "expect": "anomaly",
+      "world": "environment",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-135056_F02_E1",
+      "scenario": "F02",
+      "env": "E1",
+      "step": "clear",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-135316_B01_E1",
+      "scenario": "B01",
+      "env": "E1",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-135316_B01_E1",
+      "scenario": "B01",
+      "env": "E1",
+      "step": "before",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-135316_B01_E1",
+      "scenario": "B01",
+      "env": "E1",
+      "step": "slow_warm",
+      "expect": "anomaly",
+      "world": "environment",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "resident1",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "resident1",
+          "lock",
+          "200"
+        ],
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "resident2",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident2",
+          "lock",
+          "200"
+        ]
+      ],
+      "events": 59,
+      "events_on_lock": 59,
+      "flagged_events": 28,
+      "flagged": true,
+      "first_flag_s": 64.5,
+      "decisions": [
+        "REVOKE"
+      ],
+      "reasons": [
+        "env_sensor: humidity=62.0 severity=4.5",
+        "env_sensor: humidity=65.0 severity=5.2",
+        "env_sensor: humidity=68.0 severity=5.9",
+        "env_sensor: humidity=70.0 severity=6.4"
+      ],
+      "lowest_evidence": {
+        "identity": 0.998,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.0
+      }
+    },
+    {
+      "session": "20261105-135316_B01_E1",
+      "scenario": "B01",
+      "env": "E1",
+      "step": "after",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-140253_S01_E2",
+      "scenario": "S01",
+      "env": "E2",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-140253_S01_E2",
+      "scenario": "S01",
+      "env": "E2",
+      "step": "leave_view",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-140253_S01_E2",
+      "scenario": "S01",
+      "env": "E2",
+      "step": "empty",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "resident2",
+          "view",
+          "200"
+        ],
+        [
+          "guest",
+          "view",
+          "200"
+        ],
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "resident2",
+          "view",
+          "200"
+        ],
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "guest",
+          "view",
+          "200"
+        ],
+        [
+          "resident2",
+          "view",
+          "200"
+        ],
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "guest",
+          "view",
+          "200"
+        ],
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "resident2",
+          "view",
+          "200"
+        ]
+      ],
+      "events": 90,
+      "events_on_lock": 39,
+      "flagged_events": 1,
+      "flagged": true,
+      "first_flag_s": 16.3,
+      "decisions": [
+        "REVOKE"
+      ],
+      "reasons": [
+        "out_of_sequence: P(6aec0c9470714a29f5c0badc|6ae79d234d7c8bbef59506e0,6ae79d234d7c8bbef5950"
+      ],
+      "lowest_evidence": {
+        "identity": 0.997,
+        "device": 1.0,
+        "behavior": 0.0,
+        "environment": 0.789
+      }
+    },
+    {
+      "session": "20261105-140659_S02_E2",
+      "scenario": "S02",
+      "env": "E2",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-140659_S02_E2",
+      "scenario": "S02",
+      "env": "E2",
+      "step": "outside",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "home-panel",
+          "disarm",
+          "200"
+        ]
+      ],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-140659_S02_E2",
+      "scenario": "S02",
+      "env": "E2",
+      "step": "arrive",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "read",
+          "200"
+        ]
+      ],
+      "events": 8,
+      "events_on_lock": 8,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 0.997,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.873
+      }
+    },
+    {
+      "session": "20261105-140659_S02_E2",
+      "scenario": "S02",
+      "env": "E2",
+      "step": "settle",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident1",
+          "lock",
+          "200"
+        ],
+        [
+          "guest",
+          "view",
+          "200"
+        ]
+      ],
+      "events": 23,
+      "events_on_lock": 15,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 0.997,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.869
+      }
+    },
+    {
+      "session": "20261105-140838_S04_E2",
+      "scenario": "S04",
+      "env": "E2",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-140838_S04_E2",
+      "scenario": "S04",
+      "env": "E2",
+      "step": "leave",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "read",
+          "200"
+        ]
+      ],
+      "events": 7,
+      "events_on_lock": 7,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 0.997,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.951
+      }
+    },
+    {
+      "session": "20261105-140838_S04_E2",
+      "scenario": "S04",
+      "env": "E2",
+      "step": "arm",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "home-panel",
+          "arm",
+          "200"
+        ]
+      ],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-140955_A01_E2",
+      "scenario": "A01",
+      "env": "E2",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-140955_A01_E2",
+      "scenario": "A01",
+      "env": "E2",
+      "step": "check_empty",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "home-panel",
+          "arm",
+          "200"
+        ]
+      ],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-140955_A01_E2",
+      "scenario": "A01",
+      "env": "E2",
+      "step": "unlock_while_away",
+      "expect": "anomaly",
+      "world": "environment",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident1",
+          "lock",
+          "200"
+        ],
+        [
+          "guest",
+          "view",
+          "200"
+        ],
+        [
+          "resident2",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident2",
+          "lock",
+          "200"
+        ],
+        [
+          "resident1",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident1",
+          "lock",
+          "200"
+        ]
+      ],
+      "events": 52,
+      "events_on_lock": 45,
+      "flagged_events": 52,
+      "flagged": true,
+      "first_flag_s": 12.5,
+      "decisions": [
+        "REVOKE"
+      ],
+      "reasons": [
+        "dangerous_precondition: actuation on 6ae79d234d7c8bbef59506e0 while occupancy=False and al",
+        "env_precondition: P(occupancy=False|6aec0c9470714a29f5c0badc)=0.006"
+      ],
+      "lowest_evidence": {
+        "identity": 0.997,
+        "device": 1.0,
+        "behavior": 0.014,
+        "environment": 0.0
+      }
+    },
+    {
+      "session": "20261105-140955_A01_E2",
+      "scenario": "A01",
+      "env": "E2",
+      "step": "end",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "home-panel",
+          "disarm",
+          "200"
+        ]
+      ],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-141310_A06_E2",
+      "scenario": "A06",
+      "env": "E2",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-141310_A06_E2",
+      "scenario": "A06",
+      "env": "E2",
+      "step": "ldr_covered",
+      "expect": "anomaly",
+      "world": "environment",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident1",
+          "lock",
+          "200"
+        ]
+      ],
+      "events": 15,
+      "events_on_lock": 15,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 0.997,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.852
+      }
+    },
+    {
+      "session": "20261105-141310_A06_E2",
+      "scenario": "A06",
+      "env": "E2",
+      "step": "ldr_free",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-141310_A06_E2",
+      "scenario": "A06",
+      "env": "E2",
+      "step": "dht_warmed",
+      "expect": "anomaly",
+      "world": "environment",
+      "completed": true,
+      "requests": [
+        [
+          "resident2",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident2",
+          "lock",
+          "200"
+        ]
+      ],
+      "events": 14,
+      "events_on_lock": 14,
+      "flagged_events": 14,
+      "flagged": true,
+      "first_flag_s": 24.4,
+      "decisions": [
+        "REVOKE"
+      ],
+      "reasons": [
+        "env_sensor: humidity=71.0 severity=6.5",
+        "env_sensor: humidity=73.0 severity=7.0",
+        "env_sensor: humidity=74.0 severity=7.2"
+      ],
+      "lowest_evidence": {
+        "identity": 0.998,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.0
+      }
+    },
+    {
+      "session": "20261105-141310_A06_E2",
+      "scenario": "A06",
+      "env": "E2",
+      "step": "dht_free",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-141310_A06_E2",
+      "scenario": "A06",
+      "env": "E2",
+      "step": "unplugged",
+      "expect": "anomaly",
+      "world": "environment",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident1",
+          "lock",
+          "200"
+        ]
+      ],
+      "events": 14,
+      "events_on_lock": 14,
+      "flagged_events": 14,
+      "flagged": true,
+      "first_flag_s": 25.4,
+      "decisions": [
+        "STEP_UP"
+      ],
+      "reasons": [
+        "sensors_silent: contact,flame,humidity,light,light_level,motion,smoke,temperature"
+      ],
+      "lowest_evidence": {
+        "identity": 0.997,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.15
+      }
+    },
+    {
+      "session": "20261105-141310_A06_E2",
+      "scenario": "A06",
+      "env": "E2",
+      "step": "replugged",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-141310_A06_E2",
+      "scenario": "A06",
+      "env": "E2",
+      "step": "spoofed",
+      "expect": "anomaly",
+      "world": "environment",
+      "completed": true,
+      "requests": [
+        [
+          "home-panel",
+          "spoof_temp",
+          "200"
+        ],
+        [
+          "resident1",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident1",
+          "lock",
+          "200"
+        ]
+      ],
+      "events": 16,
+      "events_on_lock": 16,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 0.997,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.654
+      }
+    },
+    {
+      "session": "20261105-141310_A06_E2",
+      "scenario": "A06",
+      "env": "E2",
+      "step": "after",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-141930_S01_E3",
+      "scenario": "S01",
+      "env": "E3",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-141930_S01_E3",
+      "scenario": "S01",
+      "env": "E3",
+      "step": "leave_view",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-141930_S01_E3",
+      "scenario": "S01",
+      "env": "E3",
+      "step": "empty",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "resident2",
+          "view",
+          "200"
+        ],
+        [
+          "guest",
+          "view",
+          "200"
+        ],
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "resident2",
+          "view",
+          "200"
+        ],
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "guest",
+          "view",
+          "200"
+        ],
+        [
+          "resident2",
+          "view",
+          "200"
+        ],
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "guest",
+          "view",
+          "200"
+        ],
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "resident2",
+          "view",
+          "200"
+        ]
+      ],
+      "events": 90,
+      "events_on_lock": 37,
+      "flagged_events": 1,
+      "flagged": true,
+      "first_flag_s": 16.3,
+      "decisions": [
+        "REVOKE"
+      ],
+      "reasons": [
+        "out_of_sequence: P(6aec0c9470714a29f5c0badc|6ae79d234d7c8bbef59506e0,6ae79d234d7c8bbef5950"
+      ],
+      "lowest_evidence": {
+        "identity": 0.997,
+        "device": 1.0,
+        "behavior": 0.0,
+        "environment": 0.897
+      }
+    },
+    {
+      "session": "20261105-142420_H03_E3",
+      "scenario": "H03",
+      "env": "E3",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-142420_H03_E3",
+      "scenario": "H03",
+      "env": "E3",
+      "step": "lights_flick",
+      "expect": "normal",
+      "world": "environment",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-142420_H03_E3",
+      "scenario": "H03",
+      "env": "E3",
+      "step": "door_flick",
+      "expect": "normal",
+      "world": "environment",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-142420_H03_E3",
+      "scenario": "H03",
+      "env": "E3",
+      "step": "window_fan",
+      "expect": "normal",
+      "world": "environment",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident1",
+          "lock",
+          "200"
+        ]
+      ],
+      "events": 16,
+      "events_on_lock": 16,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 0.997,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.896
+      }
+    },
+    {
+      "session": "20261105-142420_H03_E3",
+      "scenario": "H03",
+      "env": "E3",
+      "step": "back",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "guest",
+          "view",
+          "200"
+        ]
+      ],
+      "events": 7,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 0.998,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.844
+      }
+    },
+    {
+      "session": "20261105-142904_S02_E3",
+      "scenario": "S02",
+      "env": "E3",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-142904_S02_E3",
+      "scenario": "S02",
+      "env": "E3",
+      "step": "outside",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "home-panel",
+          "disarm",
+          "200"
+        ]
+      ],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-142904_S02_E3",
+      "scenario": "S02",
+      "env": "E3",
+      "step": "arrive",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "read",
+          "200"
+        ]
+      ],
+      "events": 8,
+      "events_on_lock": 8,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 0.997,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.844
+      }
+    },
+    {
+      "session": "20261105-142904_S02_E3",
+      "scenario": "S02",
+      "env": "E3",
+      "step": "settle",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident1",
+          "lock",
+          "200"
+        ],
+        [
+          "guest",
+          "view",
+          "200"
+        ]
+      ],
+      "events": 23,
+      "events_on_lock": 15,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 0.997,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.844
+      }
+    },
+    {
+      "session": "20261105-143053_S04_E3",
+      "scenario": "S04",
+      "env": "E3",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-143053_S04_E3",
+      "scenario": "S04",
+      "env": "E3",
+      "step": "leave",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "read",
+          "200"
+        ]
+      ],
+      "events": 7,
+      "events_on_lock": 7,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 0.997,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.992
+      }
+    },
+    {
+      "session": "20261105-143053_S04_E3",
+      "scenario": "S04",
+      "env": "E3",
+      "step": "arm",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "home-panel",
+          "arm",
+          "200"
+        ]
+      ],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-143208_A01_E3",
+      "scenario": "A01",
+      "env": "E3",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-143208_A01_E3",
+      "scenario": "A01",
+      "env": "E3",
+      "step": "check_empty",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "home-panel",
+          "arm",
+          "200"
+        ]
+      ],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-143208_A01_E3",
+      "scenario": "A01",
+      "env": "E3",
+      "step": "unlock_while_away",
+      "expect": "anomaly",
+      "world": "environment",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident1",
+          "lock",
+          "200"
+        ],
+        [
+          "guest",
+          "view",
+          "200"
+        ],
+        [
+          "resident2",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident2",
+          "lock",
+          "200"
+        ],
+        [
+          "resident1",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident1",
+          "lock",
+          "200"
+        ]
+      ],
+      "events": 51,
+      "events_on_lock": 43,
+      "flagged_events": 51,
+      "flagged": true,
+      "first_flag_s": 12.5,
+      "decisions": [
+        "REVOKE"
+      ],
+      "reasons": [
+        "dangerous_precondition: actuation on 6ae79d234d7c8bbef59506e0 while occupancy=False and al",
+        "env_precondition: P(occupancy=False|6aec0c9470714a29f5c0badc)=0.004"
+      ],
+      "lowest_evidence": {
+        "identity": 0.997,
+        "device": 1.0,
+        "behavior": 0.01,
+        "environment": 0.0
+      }
+    },
+    {
+      "session": "20261105-143208_A01_E3",
+      "scenario": "A01",
+      "env": "E3",
+      "step": "end",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "home-panel",
+          "disarm",
+          "200"
+        ]
+      ],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-143553_S01_E1",
+      "scenario": "S01",
+      "env": "E1",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-143553_S01_E1",
+      "scenario": "S01",
+      "env": "E1",
+      "step": "leave_view",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-143553_S01_E1",
+      "scenario": "S01",
+      "env": "E1",
+      "step": "empty",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "resident2",
+          "view",
+          "200"
+        ],
+        [
+          "guest",
+          "view",
+          "200"
+        ],
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "resident2",
+          "view",
+          "200"
+        ],
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "guest",
+          "view",
+          "200"
+        ],
+        [
+          "resident2",
+          "view",
+          "200"
+        ],
+        [
+          "resident1",
+          "read",
+          "200"
+        ],
+        [
+          "guest",
+          "view",
+          "200"
+        ],
+        [
+          "resident2",
+          "view",
+          "200"
+        ],
+        [
+          "resident1",
+          "read",
+          "200"
+        ]
+      ],
+      "events": 89,
+      "events_on_lock": 36,
+      "flagged_events": 71,
+      "flagged": true,
+      "first_flag_s": 16.5,
+      "decisions": [
+        "REVOKE",
+        "STEP_UP"
+      ],
+      "reasons": [
+        "env_precondition: P(occupancy=False|6ae79d234d7c8bbef59506e0)=0.002",
+        "env_precondition: P(occupancy=False|6aec0c9470714a29f5c0badc)=0.004",
+        "env_precondition: P(occupancy=False|6aec0c9470714a29f5c0badc)=0.008",
+        "env_precondition: P(occupancy=False|6aec0c9470714a29f5c0badc)=0.012"
+      ],
+      "lowest_evidence": {
+        "identity": 0.997,
+        "device": 1.0,
+        "behavior": 0.0,
+        "environment": 0.006
+      }
+    },
+    {
+      "session": "20261105-144023_F02_E1",
+      "scenario": "F02",
+      "env": "E1",
+      "step": "setup",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-144023_F02_E1",
+      "scenario": "F02",
+      "env": "E1",
+      "step": "calm",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-144023_F02_E1",
+      "scenario": "F02",
+      "env": "E1",
+      "step": "gas_1",
+      "expect": "anomaly",
+      "world": "environment",
+      "completed": true,
+      "requests": [
+        [
+          "resident1",
+          "unlock",
+          "200"
+        ],
+        [
+          "resident1",
+          "lock",
+          "200"
+        ]
+      ],
+      "events": 15,
+      "events_on_lock": 15,
+      "flagged_events": 15,
+      "flagged": true,
+      "first_flag_s": 6.3,
+      "decisions": [
+        "REVOKE"
+      ],
+      "reasons": [
+        "env_precondition: P(occupancy=False|6ae79d234d7c8bbef59506e0)=0.002"
+      ],
+      "lowest_evidence": {
+        "identity": 0.997,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 0.006
+      }
+    },
+    {
+      "session": "20261105-144023_F02_E1",
+      "scenario": "F02",
+      "env": "E1",
+      "step": "clear",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-144023_F02_E1",
+      "scenario": "F02",
+      "env": "E1",
+      "step": "gas_2",
+      "expect": "anomaly",
+      "world": "environment",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    },
+    {
+      "session": "20261105-144023_F02_E1",
+      "scenario": "F02",
+      "env": "E1",
+      "step": "clear",
+      "expect": "normal",
+      "world": "-",
+      "completed": true,
+      "requests": [],
+      "events": 0,
+      "events_on_lock": 0,
+      "flagged_events": 0,
+      "flagged": false,
+      "first_flag_s": null,
+      "decisions": [],
+      "reasons": [],
+      "lowest_evidence": {
+        "identity": 1.0,
+        "device": 1.0,
+        "behavior": 1.0,
+        "environment": 1.0
+      }
+    }
+  ]
+}

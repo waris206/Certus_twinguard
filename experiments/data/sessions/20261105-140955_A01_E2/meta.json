@@ -1,0 +1,29 @@
+{
+  "scenario": "A01",
+  "title": "Anomaly: remote unlock while the room is empty and the alarm is armed",
+  "env": "E2",
+  "env_text": "lab, room lights OFF (night-like), window closed",
+  "start_utc": "2026-11-05T09:09:55.286+00:00",
+  "start_ms": 1793869795286,
+  "notes": "",
+  "users": {
+    "resident1": {
+      "email": "admin@certus.local",
+      "device": "sect-demo-client-1"
+    },
+    "resident2": {
+      "email": "res2@certus.local",
+      "device": "sect-demo-client-res2"
+    },
+    "guest": {
+      "email": "ash@certus.local",
+      "device": "sect-demo-client-as"
+    }
+  },
+  "windows_minus_wsl_clock_ms": 32,
+  "time_scale": 0.4,
+  "engine": "observe-only while collecting; judged offline from the recorded inputs",
+  "completed": true,
+  "end_utc": "2026-11-05T09:13:10.823+00:00",
+  "end_ms": 1793869990823
+}

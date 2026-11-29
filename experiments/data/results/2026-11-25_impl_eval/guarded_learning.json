@@ -1,0 +1,1063 @@
+{
+ "train_days": 14,
+ "test_days": 10,
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "poison": {
+  "gated": [
+   {
+    "seed": 1,
+    "days": [
+     {
+      "test_day": 1,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 2,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 3,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 4,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 5,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 6,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 7,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 8,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 9,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 10,
+      "requests": 3,
+      "flagged": 3
+     }
+    ],
+    "normal_test_requests": 133,
+    "normal_test_flagged": 2
+   },
+   {
+    "seed": 2,
+    "days": [
+     {
+      "test_day": 1,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 2,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 3,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 4,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 5,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 6,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 7,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 8,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 9,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 10,
+      "requests": 3,
+      "flagged": 3
+     }
+    ],
+    "normal_test_requests": 121,
+    "normal_test_flagged": 2
+   },
+   {
+    "seed": 3,
+    "days": [
+     {
+      "test_day": 1,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 2,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 3,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 4,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 5,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 6,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 7,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 8,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 9,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 10,
+      "requests": 3,
+      "flagged": 3
+     }
+    ],
+    "normal_test_requests": 120,
+    "normal_test_flagged": 2
+   },
+   {
+    "seed": 4,
+    "days": [
+     {
+      "test_day": 1,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 2,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 3,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 4,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 5,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 6,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 7,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 8,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 9,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 10,
+      "requests": 3,
+      "flagged": 3
+     }
+    ],
+    "normal_test_requests": 128,
+    "normal_test_flagged": 4
+   },
+   {
+    "seed": 5,
+    "days": [
+     {
+      "test_day": 1,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 2,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 3,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 4,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 5,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 6,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 7,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 8,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 9,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 10,
+      "requests": 3,
+      "flagged": 3
+     }
+    ],
+    "normal_test_requests": 118,
+    "normal_test_flagged": 1
+   }
+  ],
+  "ungated": [
+   {
+    "seed": 1,
+    "days": [
+     {
+      "test_day": 1,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 2,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 3,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 4,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 5,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 6,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 7,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 8,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 9,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 10,
+      "requests": 3,
+      "flagged": 0
+     }
+    ],
+    "normal_test_requests": 133,
+    "normal_test_flagged": 0
+   },
+   {
+    "seed": 2,
+    "days": [
+     {
+      "test_day": 1,
+      "requests": 3,
+      "flagged": 2
+     },
+     {
+      "test_day": 2,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 3,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 4,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 5,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 6,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 7,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 8,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 9,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 10,
+      "requests": 3,
+      "flagged": 0
+     }
+    ],
+    "normal_test_requests": 121,
+    "normal_test_flagged": 1
+   },
+   {
+    "seed": 3,
+    "days": [
+     {
+      "test_day": 1,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 2,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 3,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 4,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 5,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 6,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 7,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 8,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 9,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 10,
+      "requests": 3,
+      "flagged": 0
+     }
+    ],
+    "normal_test_requests": 120,
+    "normal_test_flagged": 2
+   },
+   {
+    "seed": 4,
+    "days": [
+     {
+      "test_day": 1,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 2,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 3,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 4,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 5,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 6,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 7,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 8,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 9,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 10,
+      "requests": 3,
+      "flagged": 0
+     }
+    ],
+    "normal_test_requests": 128,
+    "normal_test_flagged": 3
+   },
+   {
+    "seed": 5,
+    "days": [
+     {
+      "test_day": 1,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 2,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 3,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 4,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 5,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 6,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 7,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 8,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 9,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 10,
+      "requests": 3,
+      "flagged": 0
+     }
+    ],
+    "normal_test_requests": 118,
+    "normal_test_flagged": 1
+   }
+  ]
+ },
+ "change": {
+  "gated": [
+   {
+    "seed": 1,
+    "days": [
+     {
+      "test_day": 1,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 2,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 3,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 4,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 5,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 8,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 9,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 10,
+      "requests": 3,
+      "flagged": 3
+     }
+    ],
+    "normal_test_requests": 98,
+    "normal_test_flagged": 4
+   },
+   {
+    "seed": 2,
+    "days": [
+     {
+      "test_day": 1,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 2,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 3,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 4,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 5,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 8,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 9,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 10,
+      "requests": 3,
+      "flagged": 3
+     }
+    ],
+    "normal_test_requests": 98,
+    "normal_test_flagged": 0
+   },
+   {
+    "seed": 3,
+    "days": [
+     {
+      "test_day": 1,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 2,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 3,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 4,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 5,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 8,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 9,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 10,
+      "requests": 3,
+      "flagged": 3
+     }
+    ],
+    "normal_test_requests": 90,
+    "normal_test_flagged": 1
+   },
+   {
+    "seed": 4,
+    "days": [
+     {
+      "test_day": 1,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 2,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 3,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 4,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 5,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 8,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 9,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 10,
+      "requests": 3,
+      "flagged": 3
+     }
+    ],
+    "normal_test_requests": 102,
+    "normal_test_flagged": 2
+   },
+   {
+    "seed": 5,
+    "days": [
+     {
+      "test_day": 1,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 2,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 3,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 4,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 5,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 8,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 9,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 10,
+      "requests": 3,
+      "flagged": 3
+     }
+    ],
+    "normal_test_requests": 100,
+    "normal_test_flagged": 1
+   }
+  ],
+  "ungated": [
+   {
+    "seed": 1,
+    "days": [
+     {
+      "test_day": 1,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 2,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 3,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 4,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 5,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 8,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 9,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 10,
+      "requests": 3,
+      "flagged": 0
+     }
+    ],
+    "normal_test_requests": 98,
+    "normal_test_flagged": 1
+   },
+   {
+    "seed": 2,
+    "days": [
+     {
+      "test_day": 1,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 2,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 3,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 4,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 5,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 8,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 9,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 10,
+      "requests": 3,
+      "flagged": 0
+     }
+    ],
+    "normal_test_requests": 98,
+    "normal_test_flagged": 0
+   },
+   {
+    "seed": 3,
+    "days": [
+     {
+      "test_day": 1,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 2,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 3,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 4,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 5,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 8,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 9,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 10,
+      "requests": 3,
+      "flagged": 0
+     }
+    ],
+    "normal_test_requests": 90,
+    "normal_test_flagged": 0
+   },
+   {
+    "seed": 4,
+    "days": [
+     {
+      "test_day": 1,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 2,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 3,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 4,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 5,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 8,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 9,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 10,
+      "requests": 3,
+      "flagged": 0
+     }
+    ],
+    "normal_test_requests": 102,
+    "normal_test_flagged": 0
+   },
+   {
+    "seed": 5,
+    "days": [
+     {
+      "test_day": 1,
+      "requests": 3,
+      "flagged": 3
+     },
+     {
+      "test_day": 2,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 3,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 4,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 5,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 8,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 9,
+      "requests": 3,
+      "flagged": 0
+     },
+     {
+      "test_day": 10,
+      "requests": 3,
+      "flagged": 0
+     }
+    ],
+    "normal_test_requests": 100,
+    "normal_test_flagged": 1
+   }
+  ]
+ }
+}

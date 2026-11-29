@@ -1,0 +1,29 @@
+MONGO_URI=mongodb://bench-mongo:27017/benchdb?directConnection=true
+ETCD=http://bench-etcd:2379
+MONGO_POOL=100
+
+[A] write 2000 policies @concurrency 50
+[B] 1000 filtered reads over 2000 policies
+[C] ramp concurrent subscribers 25,50,100,200,400,800 (Mongo pool=100)
+  count=25  mongo=OK p95=27.65ms  |  etcd=OK p95=11.88ms
+  count=50  mongo=OK p95=54.10ms  |  etcd=OK p95=15.25ms
+  count=100  mongo=OK p95=373.08ms  |  etcd=OK p95=42.13ms
+  count=200  mongo=OK p95=1398.99ms  |  etcd=OK p95=40.23ms
+  count=400  mongo=OK p95=3618.30ms  |  etcd=OK p95=51.86ms
+  count=800  mongo=FAIL timeout (513/800 got the change in 12000ms)  |  etcd=OK p95=32.31ms
+
+================ RESULTS ================
+
+[A] WRITE  (2000 ops, concurrency 50)
+  Mongo : 1352.99 ops/s | p50 34.06ms p95 66.38ms p99 94.82ms
+  etcd  : 1775.92 ops/s | p50 27.74ms p95 46.02ms p99 50.69ms
+
+[B] FILTERED READ findByUser (1000 reads over 2000 policies)
+  Mongo (indexed) : p50 1.08ms p95 2.86ms p99 3.55ms
+  etcd (getAll+filter) : p50 12.12ms p95 20.06ms p99 26.18ms
+
+[C] SUBSCRIBER SCALABILITY (Mongo pool=100)
+  Mongo first FAILURE at: 800
+  etcd  first FAILURE at: > 800 (no failure in range)
+
+JSON:{"write":{"mongo":{"ops":1352.9931784051805,"p50":34.06479700002819,"p95":66.3831750000827,"p99":94.82489700010046},"etcd":{"ops":1775.9180111792991,"p50":27.735869999974966,"p95":46.015657000243664,"p99":50.69333400018513}},"read":{"P":2000,"mongo":{"p50":1.0763840000145137,"p95":2.8609090000391006,"p99":3.5482550002634525},"etcd":{"p50":12.122353000100702,"p95":20.060484999790788,"p99":26.184830999933183}},"scale":{"steps":[{"count":25,"mongo":{"ok":true,"opened":25,"fanoutP95":27.650549999903888,"fanoutMax":28.03570899972692,"received":25},"etcd":{"ok":true,"opened":25,"fanoutP95":11.87690700031817,"fanoutMax":11.913267000112683,"received":25}},{"count":50,"mongo":{"ok":true,"opened":50,"fanoutP95":54.09517899993807,"fanoutMax":55.26146000018343,"received":50},"etcd":{"ok":true,"opened":50,"fanoutP95":15.249997999984771,"fanoutMax":15.336419000290334,"received":50}},{"count":100,"mongo":{"ok":true,"opened":100,"fanoutP95":373.08417999977246,"fanoutMax":374.55133499996737,"received":100},"etcd":{"ok":true,"opened":100,"fanoutP95":42.13480700040236,"fanoutMax":42.37306800018996,"received":100}},{"count":200,"mongo":{"ok":true,"opened":200,"fanoutP95":1398.9949030000716,"fanoutMax":1400.858680000063,"received":200},"etcd":{"ok":true,"opened":200,"fanoutP95":40.23185899993405,"fanoutMax":40.40913699986413,"received":200}},{"count":400,"mongo":{"ok":true,"opened":400,"fanoutP95":3618.2954210001044,"fanoutMax":3622.214354999829,"received":400},"etcd":{"ok":true,"opened":400,"fanoutP95":51.86247599963099,"fanoutMax":52.274267999920994,"received":400}},{"count":800,"mongo":{"ok":false,"opened":800,"received":513,"reason":"timeout (513/800 got the change in 12000ms)"},"etcd":{"ok":true,"opened":800,"fanoutP95":32.31000499986112,"fanoutMax":34.02745799999684,"received":800}}],"mongoFailAt":800,"etcdFailAt":null}}
