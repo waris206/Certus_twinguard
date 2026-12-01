@@ -1,0 +1,20 @@
+VALUE (limit 30 s). Unlocks ALLOW/STEP_UP/REVOKE per scenario; reads ALLOW/REVOKE; lab day vs 0.15
+ value |  snapshot_loss |     recovery |     normal |  stale_obs | reads (loss) | lab-day decisions changed
+  0.09 |         0/0/30 |      30/0/30 |     30/0/0 |     0/0/30 |         30/0 | 60 of 1040
+   0.1 |         0/30/0 |      30/30/0 |     30/0/0 |     0/0/30 |         30/0 | 60 of 1040
+  0.12 |         0/30/0 |      30/30/0 |     30/0/0 |     0/0/30 |         30/0 | 56 of 1040
+  0.15 |         0/30/0 |      30/30/0 |     30/0/0 |     0/0/30 |         30/0 | 0 of 1040
+   0.2 |         0/30/0 |      30/30/0 |     30/0/0 |     0/0/30 |         30/0 | 0 of 1040
+  0.24 |         0/30/0 |      30/30/0 |     30/0/0 |     0/0/30 |         30/0 | 0 of 1040
+  0.25 |         30/0/0 |       60/0/0 |     30/0/0 |     0/0/30 |         30/0 | 0 of 1040
+
+LIMIT (value 0.15). Lock decision at each age of the last occupancy reading (s), every 10 s
+   10 s  home_board_stops  A A S S S S S S S S S S S   gate first fires at age 20 s
+   10 s  away_board_stops  R R R R R R R R R R R R R   gate first fires at age None s
+         lab-day decisions changed vs 30 s: 0
+   30 s  home_board_stops  A A A A S S S S S S S S S   gate first fires at age 40 s
+   30 s  away_board_stops  R R R R R R R R R R R R R   gate first fires at age None s
+         lab-day decisions changed vs 30 s: 0
+   60 s  home_board_stops  A A A A A A A S S S S S S   gate first fires at age 70 s
+   60 s  away_board_stops  R R R R R R R R R R R R R   gate first fires at age None s
+         lab-day decisions changed vs 30 s: 0

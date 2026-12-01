@@ -1,0 +1,871 @@
+{
+  "value": {
+    "0.09": {
+      "scenarios": {
+        "normal": {
+          "unlocks": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "reads": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "recovery_s": null
+        },
+        "snapshot_loss": {
+          "unlocks": {
+            "ALLOW": 0,
+            "STEP_UP": 0,
+            "REVOKE": 30
+          },
+          "reads": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "recovery_s": null
+        },
+        "stale_obs": {
+          "unlocks": {
+            "ALLOW": 0,
+            "STEP_UP": 0,
+            "REVOKE": 30
+          },
+          "reads": {
+            "ALLOW": 0,
+            "STEP_UP": 0,
+            "REVOKE": 30
+          },
+          "recovery_s": null
+        },
+        "recovery": {
+          "unlocks": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 30
+          },
+          "reads": {
+            "ALLOW": 60,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "recovery_s": 0
+        }
+      },
+      "lab_day": {
+        "decisions": 1040,
+        "differ_from_0.15": 60,
+        "counts": {
+          "ALLOW": 681,
+          "REVOKE": 359
+        }
+      }
+    },
+    "0.1": {
+      "scenarios": {
+        "normal": {
+          "unlocks": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "reads": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "recovery_s": null
+        },
+        "snapshot_loss": {
+          "unlocks": {
+            "ALLOW": 0,
+            "STEP_UP": 30,
+            "REVOKE": 0
+          },
+          "reads": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "recovery_s": null
+        },
+        "stale_obs": {
+          "unlocks": {
+            "ALLOW": 0,
+            "STEP_UP": 0,
+            "REVOKE": 30
+          },
+          "reads": {
+            "ALLOW": 0,
+            "STEP_UP": 0,
+            "REVOKE": 30
+          },
+          "recovery_s": null
+        },
+        "recovery": {
+          "unlocks": {
+            "ALLOW": 30,
+            "STEP_UP": 30,
+            "REVOKE": 0
+          },
+          "reads": {
+            "ALLOW": 60,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "recovery_s": 0
+        }
+      },
+      "lab_day": {
+        "decisions": 1040,
+        "differ_from_0.15": 60,
+        "counts": {
+          "ALLOW": 681,
+          "REVOKE": 331,
+          "STEP_UP": 28
+        }
+      }
+    },
+    "0.12": {
+      "scenarios": {
+        "normal": {
+          "unlocks": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "reads": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "recovery_s": null
+        },
+        "snapshot_loss": {
+          "unlocks": {
+            "ALLOW": 0,
+            "STEP_UP": 30,
+            "REVOKE": 0
+          },
+          "reads": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "recovery_s": null
+        },
+        "stale_obs": {
+          "unlocks": {
+            "ALLOW": 0,
+            "STEP_UP": 0,
+            "REVOKE": 30
+          },
+          "reads": {
+            "ALLOW": 0,
+            "STEP_UP": 0,
+            "REVOKE": 30
+          },
+          "recovery_s": null
+        },
+        "recovery": {
+          "unlocks": {
+            "ALLOW": 30,
+            "STEP_UP": 30,
+            "REVOKE": 0
+          },
+          "reads": {
+            "ALLOW": 60,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "recovery_s": 0
+        }
+      },
+      "lab_day": {
+        "decisions": 1040,
+        "differ_from_0.15": 56,
+        "counts": {
+          "ALLOW": 681,
+          "REVOKE": 331,
+          "STEP_UP": 28
+        }
+      }
+    },
+    "0.15": {
+      "scenarios": {
+        "normal": {
+          "unlocks": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "reads": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "recovery_s": null
+        },
+        "snapshot_loss": {
+          "unlocks": {
+            "ALLOW": 0,
+            "STEP_UP": 30,
+            "REVOKE": 0
+          },
+          "reads": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "recovery_s": null
+        },
+        "stale_obs": {
+          "unlocks": {
+            "ALLOW": 0,
+            "STEP_UP": 0,
+            "REVOKE": 30
+          },
+          "reads": {
+            "ALLOW": 0,
+            "STEP_UP": 0,
+            "REVOKE": 30
+          },
+          "recovery_s": null
+        },
+        "recovery": {
+          "unlocks": {
+            "ALLOW": 30,
+            "STEP_UP": 30,
+            "REVOKE": 0
+          },
+          "reads": {
+            "ALLOW": 60,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "recovery_s": 0
+        }
+      },
+      "lab_day": {
+        "decisions": 1040,
+        "differ_from_0.15": 0,
+        "counts": {
+          "ALLOW": 681,
+          "REVOKE": 331,
+          "STEP_UP": 28
+        }
+      }
+    },
+    "0.2": {
+      "scenarios": {
+        "normal": {
+          "unlocks": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "reads": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "recovery_s": null
+        },
+        "snapshot_loss": {
+          "unlocks": {
+            "ALLOW": 0,
+            "STEP_UP": 30,
+            "REVOKE": 0
+          },
+          "reads": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "recovery_s": null
+        },
+        "stale_obs": {
+          "unlocks": {
+            "ALLOW": 0,
+            "STEP_UP": 0,
+            "REVOKE": 30
+          },
+          "reads": {
+            "ALLOW": 0,
+            "STEP_UP": 0,
+            "REVOKE": 30
+          },
+          "recovery_s": null
+        },
+        "recovery": {
+          "unlocks": {
+            "ALLOW": 30,
+            "STEP_UP": 30,
+            "REVOKE": 0
+          },
+          "reads": {
+            "ALLOW": 60,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "recovery_s": 0
+        }
+      },
+      "lab_day": {
+        "decisions": 1040,
+        "differ_from_0.15": 0,
+        "counts": {
+          "ALLOW": 681,
+          "REVOKE": 331,
+          "STEP_UP": 28
+        }
+      }
+    },
+    "0.24": {
+      "scenarios": {
+        "normal": {
+          "unlocks": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "reads": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "recovery_s": null
+        },
+        "snapshot_loss": {
+          "unlocks": {
+            "ALLOW": 0,
+            "STEP_UP": 30,
+            "REVOKE": 0
+          },
+          "reads": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "recovery_s": null
+        },
+        "stale_obs": {
+          "unlocks": {
+            "ALLOW": 0,
+            "STEP_UP": 0,
+            "REVOKE": 30
+          },
+          "reads": {
+            "ALLOW": 0,
+            "STEP_UP": 0,
+            "REVOKE": 30
+          },
+          "recovery_s": null
+        },
+        "recovery": {
+          "unlocks": {
+            "ALLOW": 30,
+            "STEP_UP": 30,
+            "REVOKE": 0
+          },
+          "reads": {
+            "ALLOW": 60,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "recovery_s": 0
+        }
+      },
+      "lab_day": {
+        "decisions": 1040,
+        "differ_from_0.15": 0,
+        "counts": {
+          "ALLOW": 681,
+          "REVOKE": 331,
+          "STEP_UP": 28
+        }
+      }
+    },
+    "0.25": {
+      "scenarios": {
+        "normal": {
+          "unlocks": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "reads": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "recovery_s": null
+        },
+        "snapshot_loss": {
+          "unlocks": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "reads": {
+            "ALLOW": 30,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "recovery_s": null
+        },
+        "stale_obs": {
+          "unlocks": {
+            "ALLOW": 0,
+            "STEP_UP": 0,
+            "REVOKE": 30
+          },
+          "reads": {
+            "ALLOW": 0,
+            "STEP_UP": 0,
+            "REVOKE": 30
+          },
+          "recovery_s": null
+        },
+        "recovery": {
+          "unlocks": {
+            "ALLOW": 60,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "reads": {
+            "ALLOW": 60,
+            "STEP_UP": 0,
+            "REVOKE": 0
+          },
+          "recovery_s": 0
+        }
+      },
+      "lab_day": {
+        "decisions": 1040,
+        "differ_from_0.15": 0,
+        "counts": {
+          "ALLOW": 681,
+          "REVOKE": 331,
+          "STEP_UP": 28
+        }
+      }
+    }
+  },
+  "limit": {
+    "10": {
+      "home_board_stops": [
+        {
+          "age_s": 0,
+          "decision": "ALLOW",
+          "reason": "normal"
+        },
+        {
+          "age_s": 10,
+          "decision": "ALLOW",
+          "reason": "normal"
+        },
+        {
+          "age_s": 20,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 30,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 40,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 50,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 60,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 70,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 80,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 90,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 100,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 110,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 120,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        }
+      ],
+      "away_board_stops": [
+        {
+          "age_s": 0,
+          "decision": "REVOKE",
+          "reason": "dangerous_precondition"
+        },
+        {
+          "age_s": 10,
+          "decision": "REVOKE",
+          "reason": "dangerous_precondition"
+        },
+        {
+          "age_s": 20,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 30,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 40,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 50,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 60,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 70,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 80,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 90,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 100,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 110,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 120,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        }
+      ],
+      "lab_day_differ_from_30s": 0
+    },
+    "30": {
+      "home_board_stops": [
+        {
+          "age_s": 0,
+          "decision": "ALLOW",
+          "reason": "normal"
+        },
+        {
+          "age_s": 10,
+          "decision": "ALLOW",
+          "reason": "normal"
+        },
+        {
+          "age_s": 20,
+          "decision": "ALLOW",
+          "reason": "normal"
+        },
+        {
+          "age_s": 30,
+          "decision": "ALLOW",
+          "reason": "normal"
+        },
+        {
+          "age_s": 40,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 50,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 60,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 70,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 80,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 90,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 100,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 110,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 120,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        }
+      ],
+      "away_board_stops": [
+        {
+          "age_s": 0,
+          "decision": "REVOKE",
+          "reason": "dangerous_precondition"
+        },
+        {
+          "age_s": 10,
+          "decision": "REVOKE",
+          "reason": "dangerous_precondition"
+        },
+        {
+          "age_s": 20,
+          "decision": "REVOKE",
+          "reason": "dangerous_precondition"
+        },
+        {
+          "age_s": 30,
+          "decision": "REVOKE",
+          "reason": "dangerous_precondition"
+        },
+        {
+          "age_s": 40,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 50,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 60,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 70,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 80,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 90,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 100,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 110,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 120,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        }
+      ],
+      "lab_day_differ_from_30s": 0
+    },
+    "60": {
+      "home_board_stops": [
+        {
+          "age_s": 0,
+          "decision": "ALLOW",
+          "reason": "normal"
+        },
+        {
+          "age_s": 10,
+          "decision": "ALLOW",
+          "reason": "normal"
+        },
+        {
+          "age_s": 20,
+          "decision": "ALLOW",
+          "reason": "normal"
+        },
+        {
+          "age_s": 30,
+          "decision": "ALLOW",
+          "reason": "normal"
+        },
+        {
+          "age_s": 40,
+          "decision": "ALLOW",
+          "reason": "normal"
+        },
+        {
+          "age_s": 50,
+          "decision": "ALLOW",
+          "reason": "normal"
+        },
+        {
+          "age_s": 60,
+          "decision": "ALLOW",
+          "reason": "normal"
+        },
+        {
+          "age_s": 70,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 80,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 90,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 100,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 110,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        },
+        {
+          "age_s": 120,
+          "decision": "STEP_UP",
+          "reason": "physical_state_unknown"
+        }
+      ],
+      "away_board_stops": [
+        {
+          "age_s": 0,
+          "decision": "REVOKE",
+          "reason": "dangerous_precondition"
+        },
+        {
+          "age_s": 10,
+          "decision": "REVOKE",
+          "reason": "dangerous_precondition"
+        },
+        {
+          "age_s": 20,
+          "decision": "REVOKE",
+          "reason": "dangerous_precondition"
+        },
+        {
+          "age_s": 30,
+          "decision": "REVOKE",
+          "reason": "dangerous_precondition"
+        },
+        {
+          "age_s": 40,
+          "decision": "REVOKE",
+          "reason": "dangerous_precondition"
+        },
+        {
+          "age_s": 50,
+          "decision": "REVOKE",
+          "reason": "dangerous_precondition"
+        },
+        {
+          "age_s": 60,
+          "decision": "REVOKE",
+          "reason": "dangerous_precondition"
+        },
+        {
+          "age_s": 70,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 80,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 90,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 100,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 110,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        },
+        {
+          "age_s": 120,
+          "decision": "REVOKE",
+          "reason": "env_precondition"
+        }
+      ],
+      "lab_day_differ_from_30s": 0
+    }
+  }
+}
