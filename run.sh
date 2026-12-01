@@ -20,6 +20,8 @@
 #   bash run.sh ping        ICMP to the twin through the tunnel
 #   bash run.sh policy-off  delete the resident's policy (traffic is dropped)
 #   bash run.sh policy-on   create it again
+#   bash run.sh segment on|off  one twin address and resource per operation class (lock, alarm, light,
+#                           status reads); off = the single front-door-lock resource of the paper
 #   bash run.sh feed        live MQTT feed inside the home (second terminal)
 #   bash run.sh sensors COM7  the real ESP32 over USB -> the twin (own terminal; COM port from Device Manager)
 #   bash run.sh engine      engine counters and its latest decisions from the audit log
@@ -402,6 +404,50 @@ cmd_policy_on() {
   ok "policy $(ensure_policy "$CTE_UNLOCK_RESOURCES") in place"
   home_view
 }
+
+# Operation-scoped resources: the twin gets one address per class of operation (its op_scope.py serves
+# only that class on each), and each address is its own console resource. The lock's commands are then
+# held and judged as unlocks, while status reads and light commands are not. "off" restores the paper's
+# layout: one resource, front-door-lock at 172.28.0.10.
+SEG_ENDPOINTS="172.28.0.21=lock,172.28.0.22=alarm,172.28.0.23=light,172.28.0.24=read"
+SEG_RESOURCES="door-lock-actuate:172.28.0.21:true alarm-actuate:172.28.0.22:true light-actuate:172.28.0.23:false twin-status-read:172.28.0.24:false"
+cmd_segment() {
+  case "${1:-}" in on|off) ;; *) die "usage: bash run.sh segment on|off" ;; esac
+  login
+  local pol net legacy view keep="" lock="" spec name addr hold id
+  pol=$(policy_id); [ -n "$pol" ] || die "no policy $POL_NAME yet: bash run.sh setup"
+  legacy=$(res_id "$RES_NAME"); view=$(res_id "$VIEW_NAME")
+  if [ "$1" = on ]; then
+    say "Operation-scoped resources on the twin"
+    net=$(api "$CONSOLE/api/network" | jget "next((n['_id'] for n in d.get('networks',[]) if n['name']=='$NET_NAME'), '')")
+    for spec in $SEG_RESOURCES; do
+      IFS=: read -r name addr hold <<<"$spec"
+      id=$(res_id "$name")
+      [ -n "$id" ] || id=$(api -X POST -d "{\"name\":\"$name\",\"address\":\"$addr\",\"alias\":\"\",\"networkId\":\"$net\",\"tcpStatus\":\"custom\",\"udpStatus\":\"blocked\",\"icmpStatus\":\"blocked\",\"tcpPorts\":[\"8000\"],\"udpPorts\":[],\"hold\":$hold}" "$CONSOLE/api/resource" | jget 'd["resource"]["_id"]')
+      [ -n "$id" ] || die "could not create resource $name"
+      note "  resource  $name  $id  ($addr, TCP 8000, held: $hold)"
+      keep="$keep $id"; [ "$name" = door-lock-actuate ] && lock=$id
+    done
+    set_env TWIN_OP_ENDPOINTS "$SEG_ENDPOINTS"; set_env CTE_UNLOCK_RESOURCES "$lock"
+  else
+    say "One resource for the twin again ($RES_NAME, $TWIN)"
+    [ -n "$legacy" ] || die "resource $RES_NAME not found"
+    keep="$legacy"; set_env TWIN_OP_ENDPOINTS ""; set_env CTE_UNLOCK_RESOURCES "$legacy"
+  fi
+  # The resident's policy names exactly these (and the 3D view): with segments on, 172.28.0.10 is no
+  # longer reachable remotely, so nobody can go round the scoped addresses through it.
+  api "$CONSOLE/api/policy" | python3 -c "
+import json, sys
+p = next(p for p in json.load(sys.stdin)['policies'] if p['_id'] == '$pol')
+p['resourceIds'] = [r for r in '$keep $view'.split() if r]
+print(json.dumps({k: p.get(k, '') for k in ('name', 'description', 'type', 'ids', 'resourceIds')}))" > "$DEMO/.pol.json"
+  api -o /dev/null -X PUT -d @"$DEMO/.pol.json" "$CONSOLE/api/policy/$pol"; rm -f "$DEMO/.pol.json"
+  note "  policy    $POL_NAME  now:$keep ${view:+$view (3D view)}"
+  dc up -d backend cte >/dev/null || die "twin or engine did not restart"
+  note "  twin restarted: its state is new, so set home/away (and the alarm) before testing"
+  cmd_reconnect
+}
+
 sensor() {  # sensor <type> <value>: one reading on the broker, signed when the twin has SENSOR_HMAC_KEY
   dc exec -T backend sh -c 'mosquitto_pub -t home/sensor/data -m "$(python -m backend.sensor_auth sign "$0" "$1")"' "$1" "$2"
 }
@@ -867,10 +913,11 @@ case "${1:-}" in
   policy-off|policy-on|docker-client) "cmd_${1//-/_}" ;;
   sensors) shift; cmd_sensors "$@" ;;
   secure) shift; cmd_secure "$@" ;;
+  segment) shift; cmd_segment "$@" ;;
   as) shift; cmd_as "$@" ;;
   devices) cmd_devices ;;
   collect) shift; cmd_collect "$@" ;;
   compare) shift; cmd_compare "$@" ;;
   dc) shift; docker compose --profile connector --profile client --profile ui "$@" ;;
-  *) sed -n '2,40p' "$ROOT/run.sh" ;;   # not "$0": run.sh works from infra/
+  *) sed -n '2,43p' "$ROOT/run.sh" ;;   # not "$0": run.sh works from infra/
 esac

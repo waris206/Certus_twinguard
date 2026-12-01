@@ -1,4 +1,5 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
+from backend.api import op_scope
 from backend.models.schemas import SensorInput, SignedSensorInput, DeviceCommand
 from backend.controller.logic import (
     handle_sensor_data,
@@ -25,7 +26,11 @@ def sensor_auth_stats():
     return VERIFIER.stats()
 
 @router.post("/command")
-def send_device_command(data: DeviceCommand):
+def send_device_command(data: DeviceCommand, request: Request):
+    # On an operation-scoped address only that address's device may be commanded (op_scope.py).
+    denied = op_scope.check_device(op_scope.local_ip(request), data.device)
+    if denied:
+        raise HTTPException(status_code=denied[0], detail=denied[1])
     return handle_device_command(data)
 
 @router.get("/sensors")

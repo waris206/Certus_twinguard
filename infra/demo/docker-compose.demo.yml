@@ -44,6 +44,9 @@ services:
       # Experiments with real sensors: set both in infra/.env (README.md). 0 = off.
       SENSOR_STALE_S: ${SENSOR_STALE_S:-0}
       OCCUPANCY_HOLD_S: ${OCCUPANCY_HOLD_S:-0}
+      # Operation-scoped addresses (bash run.sh segment on): empty = the twin has only 172.28.0.10.
+      TWIN_OP_ENDPOINTS: ${TWIN_OP_ENDPOINTS:-}
+    cap_add: [NET_ADMIN]   # to add the TWIN_OP_ENDPOINTS addresses to its own interface
 
   # The 3D digital twin (3D-Model/): the visual half of the twin, at its own address so that it
   # is its own resource ("home-view") with its own policies: someone may view the home without
