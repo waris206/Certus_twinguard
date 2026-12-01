@@ -159,6 +159,23 @@ curl -s --cacert pki/out/ca.crt --cert pki/out/operator.crt --key pki/out/operat
 
 The ESP32 bridge needs the same key: `export SENSOR_HMAC_KEY=<value in infra/.env>` before step 6.
 
+### Operation-scoped endpoints (optional)
+
+`bash run.sh segment on` gives the twin one extra address per class of operation and registers each as
+its own resource, so the lock's commands are held and judged as unlocks while status reads are not:
+
+| Resource | Address | Serves | Held |
+|---|---|---|---|
+| `door-lock-actuate` | 172.28.0.21:8000 | `POST /api/command` for `lock` only (in `CTE_UNLOCK_RESOURCES`) | yes |
+| `alarm-actuate` | 172.28.0.22:8000 | `POST /api/command` for `alarm` only | yes |
+| `light-actuate` | 172.28.0.23:8000 | `POST /api/command` for `light` only | no |
+| `twin-status-read` | 172.28.0.24:8000 | `GET /`, `/api/sensors`, `/api/devices` | no |
+
+The twin answers anything else on these addresses with 403, and the resident's policy no longer lists
+`front-door-lock`, so 172.28.0.10 is reachable only inside the home. The twin restarts, so set the state
+(step 6) before testing. `bash run.sh segment off` restores the single resource used in the paper. The
+live scripts take `LOCK_ADDR=172.28.0.21 READ_ADDR=172.28.0.24 LOCK_RES=door-lock-actuate`.
+
 ## 9. Live measurements
 
 Secure mode on, the client container signed in, and the ESP32 streaming (or `BOARD=0` for published

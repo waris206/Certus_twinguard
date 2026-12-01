@@ -8,7 +8,9 @@
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; cd "$ROOT"
 . "$ROOT/experiments/lib.sh"
-N="${N:-30}"; GAP="${GAP:-2}"; TWIN=172.28.0.10
+N="${N:-30}"; GAP="${GAP:-2}"
+# The lock and a status read, through the tunnel. With bash run.sh segment on: LOCK_ADDR=172.28.0.21 READ_ADDR=172.28.0.24
+LOCK_ADDR="${LOCK_ADDR:-172.28.0.10}"; READ_ADDR="${READ_ADDR:-$LOCK_ADDR}"
 OUT_FILE="${OUT_FILE:-$ROOT/experiments/data/results/$(date +%Y-%m-%d)_legit_trials/legit_trials.json}"
 mkdir -p "$(dirname "$OUT_FILE")"; TMP="$(mktemp -d)"; HELPER=""
 finish() { standin_stop; [ -n "$HELPER" ] && docker rm -f "$HELPER" >/dev/null 2>&1; rm -rf "$TMP"; }
@@ -20,7 +22,7 @@ helper() {
   HELPER="legit-$$"; docker run -d --name "$HELPER" --network "container:$cid" --entrypoint sleep curlimages/curl 86400 >/dev/null
 }
 tun() { docker exec "$HELPER" curl -s -o /dev/null -m 6 --interface secttun -w '%{http_code} %{time_total}' "$@"; }
-wait_tunnel() { for _ in $(seq 1 60); do helper >/dev/null 2>&1 && [ "$(tun "http://$TWIN:8000/api/sensors" | cut -d' ' -f1)" = 200 ] && return 0; sleep 2; done; return 1; }
+wait_tunnel() { for _ in $(seq 1 60); do helper >/dev/null 2>&1 && [ "$(tun "http://$READ_ADDR:8000/api/sensors" | cut -d' ' -f1)" = 200 ] && return 0; sleep 2; done; return 1; }
 decisions_since() {   # non-ALLOW decisions logged since $1 (ISO time); ALLOW is never logged
   dc exec -T mongo mongosh --quiet sect --eval \
     "db.auditlogs.find({action:'cte.decision', createdAt:{\$gte:new Date('$1')}}).toArray().map(a=>a.message.split(' ')[0]+' '+(a.message.split('reason=')[1]||'').slice(0,90)).join(' | ')" 2>/dev/null | tail -1
@@ -31,7 +33,7 @@ echo "== $N legitimate unlocks: resident home, alarm disarmed (lock held: $hold)
 for i in $(seq 1 "$N"); do
   home >/dev/null 2>&1; sleep 3
   t0=$(date -u +%Y-%m-%dT%H:%M:%S.%3NZ)
-  r=$(tun -X POST -H 'Content-Type: application/json' -d '{"device":"lock","action":"unlock"}' "http://$TWIN:8000/api/command")
+  r=$(tun -X POST -H 'Content-Type: application/json' -d '{"device":"lock","action":"unlock"}' "http://$LOCK_ADDR:8000/api/command")
   sleep 2
   d=$(decisions_since "$t0")
   printf '%s\t%s\t%s\n' "$i" "$r" "${d:-none}" >> "$TMP/t.tsv"

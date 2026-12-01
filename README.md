@@ -51,6 +51,7 @@ bash run.sh docker-client   # client container, signed in
 bash run.sh e2e             # checks every hop of the architecture, with evidence
 bash run.sh secure on       # mutual TLS and signed sensor readings (the mode of the paper's live results)
 bash run.sh status          # each service: up or down, and the fix
+bash run.sh segment on     # optional: one twin address and resource per operation class (off = as in the paper)
 bash run.sh stop            # stop everything, data kept
 ```
 
@@ -64,11 +65,11 @@ gateway and client, sensor input, verification, secure mode and the live measure
 
 | Component | Command | Tests |
 |---|---|---|
-| Trust engine | `cd continuous-trust-engine && pip install -r requirements.txt scikit-learn river && python -m pytest -q` (Linux or WSL; the TLS tests need `bash`, `openssl`) | 109 |
+| Trust engine | `cd continuous-trust-engine && pip install -r requirements.txt scikit-learn river && python -m pytest -q` (Linux or WSL; the TLS tests need `bash`, `openssl`) | 116 |
 | Connector | `cd sect/connector && cargo test` (Linux or WSL) | 34 |
 | Client | `cd sect/client && cargo test` (Linux or WSL) | 3 |
 | Controller machine ports, mutual TLS | `cd sect/controller && npm ci && npm run build:server && bash ../../infra/pki/make_home_ca.sh /tmp/pki && bash ../../infra/pki/make_home_ca.sh /tmp/pki_foreign && node tests/mtls.itest.cjs /tmp/pki /tmp/pki_foreign` | 11 checks |
-| Digital twin, signed readings | `cd digital-twin/backend && pip install -r requirements.txt && python -m pytest -q tests` | 9 |
+| Digital twin, signed readings, operation-scoped addresses | `cd digital-twin/backend && pip install -r requirements.txt && python -m pytest -q tests` | 14 |
 | 3D twin | `cd 3D-Model && npm ci && npm test` | 48 |
 
 Replay and tamper rejection: the Connector's `proof_replay_window_rejects_duplicates` and
