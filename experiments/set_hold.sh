@@ -7,7 +7,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 want="${1:?usage: set_hold.sh on|off}"
-LOCK_RES="${LOCK_RES:-front-door-lock}"   # with bash run.sh segment on: LOCK_RES=door-lock-actuate
+. "$ROOT/experiments/lib.sh"   # LOCK_RES: front-door-lock, or door-lock-actuate with bash run.sh segment on
 case "$want" in on) flag=true ;; off) flag=false ;; *) echo "usage: set_hold.sh on|off"; exit 1 ;; esac
 CONSOLE=http://localhost:3000; ADMIN_FILE="$ROOT/infra/demo/.demo_admin"; JAR="$(mktemp)"
 trap 'rm -f "$JAR"' EXIT
@@ -27,5 +27,4 @@ api -X PUT -d "$body" "$CONSOLE/api/resource" >/dev/null
 now=$(api "$CONSOLE/api/resource" | jget "next(x.get('hold', False) for x in d['resources'] if x['name']=='$LOCK_RES')")
 echo "$LOCK_RES hold = $now"
 [ "$now" = "$( [ "$flag" = true ] && echo True || echo False )" ] || { echo "hold not changed"; exit 1; }
-. "$ROOT/experiments/lib.sh"
 reconnect 2>&1 | tail -1

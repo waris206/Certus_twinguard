@@ -8,7 +8,7 @@
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; cd "$ROOT"
 . "$ROOT/experiments/lib.sh"
-N="${N:-300}"; GAP="${GAP:-0.2}"; TWIN=172.28.0.10
+N="${N:-300}"; GAP="${GAP:-0.2}"   # address: READ_ADDR (experiments/lib.sh)
 OUT_FILE="${OUT_FILE:-$ROOT/experiments/data/results/latency_samples.json}"; mkdir -p "$(dirname "$OUT_FILE")"
 TMP="$(mktemp -d)"; HELPER=""
 log() { echo "[$(date +%H:%M:%S)] $*"; }
@@ -31,7 +31,7 @@ helper() {
   for _ in $(seq 1 30); do tun | grep -q '^200' && return 0; sleep 1; done
   echo "no answer through the tunnel"; exit 1
 }
-tun() { docker exec "$HELPER" curl -s -o /dev/null -m 6 --interface secttun -w '%{http_code} %{time_total}\n' "http://$TWIN:8000/api/sensors"; }
+tun() { docker exec "$HELPER" curl -s -o /dev/null -m 6 --interface secttun -w '%{http_code} %{time_total}\n' "http://$READ_ADDR:8000/api/sensors"; }
 series() { helper; for _ in $(seq 1 "$N"); do tun >> "$TMP/$1.txt"; sleep "$GAP"; done; log "$1: $(grep -c '^200' "$TMP/$1.txt")/$N answered"; }
 
 log "in the home ($N requests)"

@@ -4,6 +4,15 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEMO="$ROOT/infra/demo"
 [ -f "$ROOT/infra/.env" ] && { set -a; . "$ROOT/infra/.env"; set +a; }
 export COMPOSE_PROJECT_NAME=certus
+# The twin's addresses through the tunnel. With bash run.sh segment on (TWIN_OP_ENDPOINTS in infra/.env)
+# the lock's commands, light commands and status reads each have their own; a value set by hand wins.
+if [ -n "${TWIN_OP_ENDPOINTS:-}" ]; then
+  LOCK_ADDR="${LOCK_ADDR:-172.28.0.21}"; LIGHT_ADDR="${LIGHT_ADDR:-172.28.0.23}"; READ_ADDR="${READ_ADDR:-172.28.0.24}"
+  LOCK_RES="${LOCK_RES:-door-lock-actuate}"
+else
+  LOCK_ADDR="${LOCK_ADDR:-172.28.0.10}"; LIGHT_ADDR="${LIGHT_ADDR:-$LOCK_ADDR}"; READ_ADDR="${READ_ADDR:-$LOCK_ADDR}"
+  LOCK_RES="${LOCK_RES:-front-door-lock}"
+fi
 CONSOLE=http://localhost:3000
 ADMIN_FILE="$DEMO/.demo_admin"        # line 1: admin e-mail, line 2: password (git-ignored)
 JAR="$DEMO/.cookies"

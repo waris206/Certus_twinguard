@@ -21,7 +21,7 @@ set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 . "$ROOT/experiments/lib.sh"
-N="${N:-200}"; GAP="${GAP:-0.2}"; N_OFF="${N_OFF:-$N}"; TWIN=172.28.0.10
+N="${N:-200}"; GAP="${GAP:-0.2}"; N_OFF="${N_OFF:-$N}"   # addresses: LOCK_ADDR, READ_ADDR (experiments/lib.sh)
 OUT_FILE="${OUT_FILE:-$ROOT/experiments/data/results/tunnel_latency.json}"; mkdir -p "$(dirname "$OUT_FILE")"
 TMP="$(mktemp -d)"
 ENGINE_STOPPED=0
@@ -56,7 +56,7 @@ else
   ucurl() { docker exec "$HELPER" curl "$@"; }   # curl's own timing excludes docker exec
 fi
 tun() { ucurl -s -o /dev/null -m 6 --interface secttun -w '%{http_code} %{time_total}\n' "$@"; }
-tun "http://$TWIN:8000/api/sensors" | grep -q '^200' || { echo "no answer through the tunnel; check docker compose ps"; exit 1; }
+tun "http://$READ_ADDR:8000/api/sensors" | grep -q '^200' || { echo "no answer through the tunnel; check docker compose ps"; exit 1; }
 
 echo "== 1/3 in the home: the twin answering inside its own container ($N requests)"
 docker exec certus-backend-1 python -c '
@@ -67,12 +67,12 @@ for _ in range(int(sys.argv[1])):
 summary "$TMP/local.txt"
 
 echo "== 2/3 through the tunnel, engine running ($N requests, ${GAP}s apart, about $((N * 2 / 5 + N / 4)) s)"
-for i in $(seq 1 "$N"); do tun "http://$TWIN:8000/api/sensors" >> "$TMP/tunnel.txt"; sleep "$GAP"; done
+for i in $(seq 1 "$N"); do tun "http://$READ_ADDR:8000/api/sensors" >> "$TMP/tunnel.txt"; sleep "$GAP"; done
 summary "$TMP/tunnel.txt"
 
 echo "== 3/3 through the tunnel, engine stopped (it is started again afterwards, even on Ctrl+C)"
 ENGINE_STOPPED=1; dc stop cte >/dev/null 2>&1
-for i in $(seq 1 "$N_OFF"); do tun "http://$TWIN:8000/api/sensors" >> "$TMP/tunnel_no_engine.txt"; sleep "$GAP"; done
+for i in $(seq 1 "$N_OFF"); do tun "http://$READ_ADDR:8000/api/sensors" >> "$TMP/tunnel_no_engine.txt"; sleep "$GAP"; done
 dc start cte >/dev/null 2>&1; ENGINE_STOPPED=0
 summary "$TMP/tunnel_no_engine.txt"
 
@@ -84,7 +84,7 @@ if [ "${1:-}" = "--revoke" ]; then
   for i in $(seq 1 100); do
     ts=$(date +%s.%N)
     r=$(ucurl -s -o /dev/null -m 3 --interface secttun -w '%{http_code} %{time_total}' -X POST \
-        -H 'Content-Type: application/json' -d '{"device":"lock","action":"unlock"}' "http://$TWIN:8000/api/command")
+        -H 'Content-Type: application/json' -d '{"device":"lock","action":"unlock"}' "http://$LOCK_ADDR:8000/api/command")
     echo "$ts $r" >> "$TMP/attack.txt"
     case "$r" in 200*) sleep 0.1 ;; *) break ;; esac
   done

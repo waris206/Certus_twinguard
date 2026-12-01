@@ -25,8 +25,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 . "$ROOT/experiments/lib.sh"
 N="${N:-30}"; GAP="${GAP:-5}"; BOARD="${BOARD:-1}"
-# The lock and a status read, through the tunnel. With bash run.sh segment on: LOCK_ADDR=172.28.0.21 READ_ADDR=172.28.0.24
-LOCK_ADDR="${LOCK_ADDR:-172.28.0.10}"; READ_ADDR="${READ_ADDR:-$LOCK_ADDR}"
+# The lock and a status read through the tunnel: LOCK_ADDR, READ_ADDR from experiments/lib.sh
+# (172.28.0.10, or .21 and .24 with bash run.sh segment on)
 OUT_FILE="${OUT_FILE:-$ROOT/experiments/data/results/$(date +%Y-%m-%d)_hold_trials/hold_trials.json}"
 mkdir -p "$(dirname "$OUT_FILE")"
 TMP="$(mktemp -d)"; HELPER=""

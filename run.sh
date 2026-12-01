@@ -76,6 +76,9 @@ ADMIN_FILE="$DEMO/.demo_admin"           # console admin for this machine (git-i
 touch "$CONN_ENV"
 CONSOLE=http://localhost:3000
 TWIN=172.28.0.10                         # the twin API and the lock: resource front-door-lock, TCP 8000
+# With bash run.sh segment on (TWIN_OP_ENDPOINTS set) each class of operation has its own twin address.
+if [ -n "${TWIN_OP_ENDPOINTS:-}" ]; then LOCK_ADDR=172.28.0.21 LIGHT_ADDR=172.28.0.23 READ_ADDR=172.28.0.24
+else LOCK_ADDR=$TWIN LIGHT_ADDR=$TWIN READ_ADDR=$TWIN; fi
 VIEW=172.28.0.11; VIEW_NAME=home-view    # the 3D twin: its own resource, TCP 8090
 PKI="$ROOT/infra/pki/out"
 ENGINE="http://localhost:$SECT_CTE_PORT"
@@ -329,7 +332,7 @@ cmd_client() {
   (cd "$ROOT/sect/client" && CARGO_TARGET_DIR="$target" cargo build --release) || die "cargo build failed (Rust: https://rustup.rs)"
   say "Starting the client as root (it creates the secttun interface)"
   note "  open the printed http://localhost:3000/profile?challenge=... link in the browser and sign in as $(admin 1)"
-  note "  then, in another terminal: ping -I secttun $TWIN   or   bash run.sh request"
+  note "  then, in another terminal: ping -I secttun $READ_ADDR   or   bash run.sh request"
   # SECT_SERVER=<address> points the client at a console and relay on another machine (cloud VM)
   local ws="ws://127.0.0.1:3001/ws" console="localhost:3000" relay="127.0.0.1:4242"
   [ -n "${SECT_SERVER:-}" ] && { ws="ws://$SECT_SERVER:3001/ws"; console="$SECT_SERVER:3000"; relay="$SECT_SERVER:4242"; }
@@ -372,9 +375,9 @@ tunnel() {
 }
 cmd_ping() {
   say "ICMP to the twin through the tunnel"
-  if host_client; then ping -c 4 -W 2 -I secttun "$TWIN"
+  if host_client; then ping -c 4 -W 2 -I secttun "$READ_ADDR"
   else local cid; cid=$(client_container) || exit 1
-    docker run --rm --network "container:$cid" alpine ping -c 4 -W 2 -I secttun "$TWIN"; fi
+    docker run --rm --network "container:$cid" alpine ping -c 4 -W 2 -I secttun "$READ_ADDR"; fi
 }
 
 policy_id() {  # the first API call after a quiet period can come back empty, so retry
@@ -385,9 +388,10 @@ policy_id() {  # the first API call after a quiet period can come back empty, so
     sleep 2
   done
 }
-ensure_policy() {  # ensure_policy <resource id>  -> prints the policy id
-  local pol; pol=$(policy_id)
-  [ -n "$pol" ] || pol=$(api -X POST -d "{\"name\":\"$POL_NAME\",\"description\":\"Resident may open the front door\",\"type\":\"user\",\"ids\":[\"$(admin 1)\"],\"resourceIds\":[\"$1\"]}" "$CONSOLE/api/policy" | jget 'd["policy"]["_id"]')
+ensure_policy() {  # ensure_policy <resource id>...  -> prints the policy id
+  local pol ids; pol=$(policy_id)
+  ids=$(printf '"%s",' "$@"); ids="[${ids%,}]"
+  [ -n "$pol" ] || pol=$(api -X POST -d "{\"name\":\"$POL_NAME\",\"description\":\"Resident may open the front door\",\"type\":\"user\",\"ids\":[\"$(admin 1)\"],\"resourceIds\":$ids}" "$CONSOLE/api/policy" | jget 'd["policy"]["_id"]')
   echo "$pol"
 }
 cmd_policy_off() {
@@ -401,7 +405,10 @@ cmd_policy_off() {
 cmd_policy_on() {
   say "Create policy $POL_NAME again"
   login
-  ok "policy $(ensure_policy "$CTE_UNLOCK_RESOURCES") in place"
+  local ids="$CTE_UNLOCK_RESOURCES"
+  [ -n "${TWIN_OP_ENDPOINTS:-}" ] && ids=$(seg_ids)     # segmented: every scoped resource, not only the lock
+  # shellcheck disable=SC2086  # one argument per resource id
+  ok "policy $(ensure_policy $ids) in place"
   home_view
 }
 
@@ -410,39 +417,49 @@ cmd_policy_on() {
 # held and judged as unlocks, while status reads and light commands are not. "off" restores the paper's
 # layout: one resource, front-door-lock at 172.28.0.10.
 SEG_ENDPOINTS="172.28.0.21=lock,172.28.0.22=alarm,172.28.0.23=light,172.28.0.24=read"
-SEG_RESOURCES="door-lock-actuate:172.28.0.21:true alarm-actuate:172.28.0.22:true light-actuate:172.28.0.23:false twin-status-read:172.28.0.24:false"
+# name:address:held:ICMP (ping goes to the status address)
+SEG_RESOURCES="door-lock-actuate:172.28.0.21:true:blocked alarm-actuate:172.28.0.22:true:blocked light-actuate:172.28.0.23:false:blocked twin-status-read:172.28.0.24:false:allowed"
+seg_ids() { local spec; for spec in $SEG_RESOURCES; do res_id "${spec%%:*}"; done | tr '\n' ' '; }
 cmd_segment() {
   case "${1:-}" in on|off) ;; *) die "usage: bash run.sh segment on|off" ;; esac
   login
-  local pol net legacy view keep="" lock="" spec name addr hold id
+  local pol net legacy keep="" lock="" from to spec name addr hold icmp id body
   pol=$(policy_id); [ -n "$pol" ] || die "no policy $POL_NAME yet: bash run.sh setup"
-  legacy=$(res_id "$RES_NAME"); view=$(res_id "$VIEW_NAME")
+  legacy=$(res_id "$RES_NAME")
   if [ "$1" = on ]; then
     say "Operation-scoped resources on the twin"
     net=$(api "$CONSOLE/api/network" | jget "next((n['_id'] for n in d.get('networks',[]) if n['name']=='$NET_NAME'), '')")
     for spec in $SEG_RESOURCES; do
-      IFS=: read -r name addr hold <<<"$spec"
+      IFS=: read -r name addr hold icmp <<<"$spec"
       id=$(res_id "$name")
-      [ -n "$id" ] || id=$(api -X POST -d "{\"name\":\"$name\",\"address\":\"$addr\",\"alias\":\"\",\"networkId\":\"$net\",\"tcpStatus\":\"custom\",\"udpStatus\":\"blocked\",\"icmpStatus\":\"blocked\",\"tcpPorts\":[\"8000\"],\"udpPorts\":[],\"hold\":$hold}" "$CONSOLE/api/resource" | jget 'd["resource"]["_id"]')
+      [ -n "$id" ] || id=$(api -X POST -d "{\"name\":\"$name\",\"address\":\"$addr\",\"alias\":\"\",\"networkId\":\"$net\",\"tcpStatus\":\"custom\",\"udpStatus\":\"blocked\",\"icmpStatus\":\"$icmp\",\"tcpPorts\":[\"8000\"],\"udpPorts\":[],\"hold\":$hold}" "$CONSOLE/api/resource" | jget 'd["resource"]["_id"]')
       [ -n "$id" ] || die "could not create resource $name"
       note "  resource  $name  $id  ($addr, TCP 8000, held: $hold)"
       keep="$keep $id"; [ "$name" = door-lock-actuate ] && lock=$id
     done
     set_env TWIN_OP_ENDPOINTS "$SEG_ENDPOINTS"; set_env CTE_UNLOCK_RESOURCES "$lock"
+    from="$legacy"; to="$keep"
   else
     say "One resource for the twin again ($RES_NAME, $TWIN)"
     [ -n "$legacy" ] || die "resource $RES_NAME not found"
-    keep="$legacy"; set_env TWIN_OP_ENDPOINTS ""; set_env CTE_UNLOCK_RESOURCES "$legacy"
+    set_env TWIN_OP_ENDPOINTS ""; set_env CTE_UNLOCK_RESOURCES "$legacy"
+    from="$(seg_ids)"; to="$legacy"
   fi
-  # The resident's policy names exactly these (and the 3D view): with segments on, 172.28.0.10 is no
-  # longer reachable remotely, so nobody can go round the scoped addresses through it.
+  # Every policy that names the twin moves with it: with segments on no account keeps a way round the
+  # scoped addresses through 172.28.0.10, and with them off none keeps addresses that no longer serve.
   api "$CONSOLE/api/policy" | python3 -c "
 import json, sys
-p = next(p for p in json.load(sys.stdin)['policies'] if p['_id'] == '$pol')
-p['resourceIds'] = [r for r in '$keep $view'.split() if r]
-print(json.dumps({k: p.get(k, '') for k in ('name', 'description', 'type', 'ids', 'resourceIds')}))" > "$DEMO/.pol.json"
-  api -o /dev/null -X PUT -d @"$DEMO/.pol.json" "$CONSOLE/api/policy/$pol"; rm -f "$DEMO/.pol.json"
-  note "  policy    $POL_NAME  now:$keep ${view:+$view (3D view)}"
+src, dst = set('$from'.split()), '$to'.split()
+for p in json.load(sys.stdin)['policies']:
+    rids = [str(r) for r in p.get('resourceIds', [])]
+    if not src & set(rids):
+        continue
+    p['resourceIds'] = [r for r in rids if r not in src] + [r for r in dst if r not in rids]
+    print(p['_id'], json.dumps({k: p.get(k, '') for k in ('name', 'description', 'type', 'ids', 'resourceIds')}))" |
+  while read -r id body; do
+    api -o /dev/null -X PUT -d "$body" "$CONSOLE/api/policy/$id"
+    note "  policy    $(echo "$body" | jget 'd["name"]')  now names the $( [ "$1" = on ] && echo scoped resources || echo "$RES_NAME resource")"
+  done
   dc up -d backend cte >/dev/null || die "twin or engine did not restart"
   note "  twin restarted: its state is new, so set home/away (and the alarm) before testing"
   cmd_reconnect
@@ -467,7 +484,7 @@ cmd_away() { say "Nobody home: no motion, alarm armed"; sensor motion 0; panel a
 
 cmd_request() {
   say "Remote user reads the twin through the tunnel"
-  local out; out=$(tunnel -w ' HTTP %{http_code} in %{time_total}s' "http://$TWIN:8000/") || true
+  local out; out=$(tunnel -w ' HTTP %{http_code} in %{time_total}s' "http://$READ_ADDR:8000/") || true
   [[ "$out" == *"HTTP 200"* ]] && ok "$out" || bad "no answer: dropped at the gateway"
 }
 
@@ -476,7 +493,7 @@ cmd_open() {
   local out
   for i in 1 2 3; do
     out=$(tunnel -o /dev/null -w 'HTTP %{http_code}' -X POST -H 'Content-Type: application/json' \
-          -d '{"device":"lock","action":"unlock"}' "http://$TWIN:8000/api/command") || true
+          -d '{"device":"lock","action":"unlock"}' "http://$LOCK_ADDR:8000/api/command") || true
     [[ "$out" == "HTTP 200" ]] && ok "attempt $i: HTTP 200, the unlock command reached the twin" \
                                || bad "attempt $i: no answer, dropped at the gateway"
     sleep 2
@@ -486,7 +503,7 @@ cmd_open() {
 
 cmd_blocked() {
   say "Port 9000 on the same resource: the policy allows only 8000"
-  local out; out=$(tunnel -o /dev/null -w 'HTTP %{http_code}' "http://$TWIN:9000/") || true
+  local out; out=$(tunnel -o /dev/null -w 'HTTP %{http_code}' "http://$LOCK_ADDR:9000/") || true
   [[ "$out" == "HTTP 000" || -z "$out" ]] && ok "dropped at the gateway, as expected" || bad "unexpected: $out"
 }
 
@@ -535,18 +552,18 @@ cmd_e2e() {
   CTE_CONTROLLER_URL= dc up -d --force-recreate cte >/dev/null 2>&1; sleep 8
 
   say "1. Client -> relay -> gateway (PEP) -> twin, over the end-to-end encrypted session"
-  out=$(tunnel -w ' HTTP %{http_code}' "http://$TWIN:8000/") || true
+  out=$(tunnel -w ' HTTP %{http_code}' "http://$READ_ADDR:8000/") || true
   note "  $out"; [[ "$out" == *"HTTP 200"* ]]; check $? "the twin answers through the tunnel"
   if host_client; then note "  WSL client: its terminal shows 'E2E_RESPONSE signature verified' (the relay only forwards ciphertext)"
   else out=$(dc logs client 2>&1 | grep -c "E2E_RESPONSE signature verified"); [ "$out" -gt 0 ]; check $? "client verified the gateway's signed E2E handshake (relay only forwards ciphertext)"; fi
 
   say "2. PEP enforces the policy per packet"
-  code=$(tunnel -o /dev/null -w '%{http_code}' "http://$TWIN:9000/") || true
+  code=$(tunnel -o /dev/null -w '%{http_code}' "http://$LOCK_ADDR:9000/") || true
   [[ "$code" == 000 || -z "$code" ]]; check $? "port 9000 on the same resource is dropped (policy allows 8000 only)"
 
   say "3. Telemetry emitter: the gateway reports each session event to the engine"
   n0=$(ecurl "$ENGINE/stats" | jget 'd["events_ingested"]')
-  tunnel -o /dev/null "http://$TWIN:8000/api/sensors" || true; sleep 2
+  tunnel -o /dev/null "http://$READ_ADDR:8000/api/sensors" || true; sleep 2
   n1=$(ecurl "$ENGINE/stats" | jget 'd["events_ingested"]')
   note "  engine events: $n0 -> $n1"; [ "$n1" -gt "$n0" ]; check $? "the request reached the engine as telemetry"
 
@@ -554,7 +571,7 @@ cmd_e2e() {
   (dc exec -T backend timeout 8 mosquitto_sub -C 1 -t home/device/control > "$DEMO/.e2e_mqtt" 2>&1 &)
   sleep 2
   code=$(tunnel -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' \
-         -d '{"device":"light","action":"on"}' "http://$TWIN:8000/api/command") || true
+         -d '{"device":"light","action":"on"}' "http://$LIGHT_ADDR:8000/api/command") || true
   sleep 3; out=$(cat "$DEMO/.e2e_mqtt" 2>/dev/null); rm -f "$DEMO/.e2e_mqtt"
   note "  HTTP $code, MQTT: $out"; [ "$out" = "light:on" ]; check $? "the command came out on the broker"
   note "  (the ESP32 firmware does not read commands, so it stops at the broker)"
@@ -580,10 +597,10 @@ cmd_e2e() {
 
   say "7. Console policy change -> etcd -> gateway, and the audit log"
   cmd_policy_off >/dev/null; sleep 5
-  code=$(tunnel -o /dev/null -w '%{http_code}' "http://$TWIN:8000/") || true
+  code=$(tunnel -o /dev/null -w '%{http_code}' "http://$READ_ADDR:8000/") || true
   [[ "$code" == 000 || -z "$code" ]]; check $? "policy deleted: the next request is dropped"
   cmd_policy_on >/dev/null; sleep 5
-  code=$(tunnel -o /dev/null -w '%{http_code}' "http://$TWIN:8000/") || true
+  code=$(tunnel -o /dev/null -w '%{http_code}' "http://$READ_ADDR:8000/") || true
   [ "$code" = 200 ]; check $? "policy created again: the next request passes"
   out=$(dc exec -T mongo mongosh --quiet sect --eval 'db.auditlogs.find({action:/^policy\./}).sort({_id:-1}).limit(3).toArray().map(a=>a.action).join(" ")')
   note "  audit: $out"; [[ "$out" == *policy.create* && "$out" == *policy.delete* ]]; check $? "both changes are in the audit log"
@@ -597,10 +614,10 @@ cmd_e2e() {
   occ=$(ecurl "$ENGINE/debug/state" | jget 'd["state"]["occupancy"]')
   note "  ESP32 PIR says occupancy=$occ (keep away from the PIR for this step)"
   for _ in 1 2 3; do tunnel -o /dev/null -X POST -H 'Content-Type: application/json' \
-      -d '{"device":"lock","action":"unlock"}' "http://$TWIN:8000/api/command" || true; sleep 2; done
+      -d '{"device":"lock","action":"unlock"}' "http://$LOCK_ADDR:8000/api/command" || true; sleep 2; done
   out=$(dc exec -T mongo mongosh --quiet sect --eval "printjson(db.devices.findOne({deviceId:'$dev'}).isRevoked)")
   note "  MongoDB isRevoked: $out"; [ "$out" = true ]; check $? "the engine's REVOKE is stored in MongoDB"
-  code=$(tunnel -o /dev/null -w '%{http_code}' "http://$TWIN:8000/") || true
+  code=$(tunnel -o /dev/null -w '%{http_code}' "http://$READ_ADDR:8000/") || true
   [[ "$code" == 000 || -z "$code" ]]; check $? "the next request is dropped at the gateway"
   out=$(dc exec -T mongo mongosh --quiet sect --eval 'db.auditlogs.find({action:"cte.decision"}).sort({_id:-1}).limit(1).toArray().map(a=>a.createdAt.toISOString().slice(11,19)+" "+a.message.replace(/ device=.* reason=/," reason: ")).join("")')
   note "  audit: $out"; [[ "$out" == *REVOKE* ]]; check $? "the decision and its reason are in the audit log"
@@ -616,7 +633,7 @@ cmd_e2e() {
     printf "  Restart the WSL client now (Ctrl+C, bash run.sh client), sign in, then press Enter here "; read -r _
   else dc restart client >/dev/null 2>&1; cmd_docker_client >/dev/null 2>&1; fi
   sleep 3
-  code=$(tunnel -o /dev/null -w '%{http_code}' "http://$TWIN:8000/") || true
+  code=$(tunnel -o /dev/null -w '%{http_code}' "http://$READ_ADDR:8000/") || true
   [ "$code" = 200 ]; check $? "after a fresh sign-in the client reaches the twin again"
 
   say "Result: $pass passed, $fail failed"
@@ -677,8 +694,8 @@ cmd_as() {
     if [ "$code" = 200 ]; then ok "  ALLOWED  $1"; else bad "  BLOCKED  $1  (no answer)"; fi
   }
   try "3D twin, view the home   ($VIEW_NAME, $VIEW:8090)" "http://$VIEW:8090/healthz"
-  try "twin API and lock        ($RES_NAME, $TWIN:8000)" "http://$TWIN:8000/api/sensors"
-  try "another port on the twin ($TWIN:9000)" "http://$TWIN:9000/"
+  try "twin API, status read  ($READ_ADDR:8000)" "http://$READ_ADDR:8000/api/sensors"
+  try "another port on the twin ($LOCK_ADDR:9000)" "http://$LOCK_ADDR:9000/"
   if curl -s -D - -o /dev/null -b "$jar" "$CONSOLE/policies" | grep -qi "x-middleware-rewrite: /denied"; then
     ok "  REFUSED  the console's admin pages (only managers and admins)"
   else note "  the console's admin pages are open to this account (manager or admin)"; fi
@@ -764,9 +781,9 @@ cmd_users() {
   via() { docker run --rm --network "container:$1" curlimages/curl -s -m 6 -o /dev/null -w '%{http_code}' \
             --interface secttun "$2" 2>/dev/null || true; }      # via <client container> <url>
   show() {
-    rl=$(tunnel -o /dev/null -w '%{http_code}' "http://$TWIN:8000/api/sensors" || true)
+    rl=$(tunnel -o /dev/null -w '%{http_code}' "http://$READ_ADDR:8000/api/sensors" || true)
     rv=$(tunnel -o /dev/null -w '%{http_code}' "http://$VIEW:8090/healthz" || true)
-    gl=$(via $GC "http://$TWIN:8000/api/sensors"); gv=$(via $GC "http://$VIEW:8090/healthz")
+    gl=$(via $GC "http://$READ_ADDR:8000/api/sensors"); gv=$(via $GC "http://$VIEW:8090/healthz")
     note "  resident: lock $rl  view $rv      guest: lock $gl  view $gv      (000 = dropped at the gateway)"
   }
   local t0; t0=$(date -u +%Y-%m-%dT%H:%M:%S.000Z)

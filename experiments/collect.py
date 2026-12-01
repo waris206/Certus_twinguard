@@ -33,6 +33,20 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "experiments" / "data" / "sessions"
 
 TWIN, VIEW = "172.28.0.10", "172.28.0.11"
+
+
+def _segmented() -> bool:
+    """bash run.sh segment on writes TWIN_OP_ENDPOINTS to infra/.env: one twin address per operation."""
+    env = ROOT / "infra" / ".env"
+    lines = env.read_text(encoding="utf-8").splitlines() if env.exists() else []
+    value = next((l.split("=", 1)[1] for l in lines if l.startswith("TWIN_OP_ENDPOINTS=")), "")
+    return bool(os.environ.get("TWIN_OP_ENDPOINTS", value).strip())
+
+
+if _segmented():
+    LOCK_ADDR, LIGHT_ADDR, READ_ADDR = "172.28.0.21", "172.28.0.23", "172.28.0.24"
+else:
+    LOCK_ADDR = LIGHT_ADDR = READ_ADDR = TWIN
 # Who uses the home remotely, and from which device (one client container per person, docs/RUN.md step 5).
 USERS = {
     "resident1": ("admin@certus.local", "certus-client-1"),   # lock + 3D view
@@ -41,10 +55,10 @@ USERS = {
 }
 ACTIONS = {  # name -> (method, url, json body)
     "view": ("GET", f"http://{VIEW}:8090/api/devices", None),
-    "read": ("GET", f"http://{TWIN}:8000/api/sensors", None),
-    "unlock": ("POST", f"http://{TWIN}:8000/api/command", '{"device":"lock","action":"unlock"}'),
-    "lock": ("POST", f"http://{TWIN}:8000/api/command", '{"device":"lock","action":"lock"}'),
-    "light_on": ("POST", f"http://{TWIN}:8000/api/command", '{"device":"light","action":"on"}'),
+    "read": ("GET", f"http://{READ_ADDR}:8000/api/sensors", None),
+    "unlock": ("POST", f"http://{LOCK_ADDR}:8000/api/command", '{"device":"lock","action":"unlock"}'),
+    "lock": ("POST", f"http://{LOCK_ADDR}:8000/api/command", '{"device":"lock","action":"lock"}'),
+    "light_on": ("POST", f"http://{LIGHT_ADDR}:8000/api/command", '{"device":"light","action":"on"}'),
 }
 ENVS = {
     "E1": "lab, room lights ON, window closed, fan/AC as usual",
