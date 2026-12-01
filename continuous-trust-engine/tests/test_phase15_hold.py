@@ -25,6 +25,9 @@ def _app():
 
 def test_decide_allows_an_ordinary_held_packet():
     client, _ = _app()
+    # the resident is home and the alarm disarmed: without a known state a lock packet is stepped up
+    client.post("/state", json={"ts": 1751701966, "sensors": {"motion": 1}, "occupancy": True,
+                                "alarm_armed": False})
     r = client.post("/decide", json={"event": _event(1751701967)})
     assert r.status_code == 200
     assert r.json()["decision"] == "ALLOW"   # every world is still warming up: neutral

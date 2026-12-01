@@ -37,7 +37,8 @@ def _run(readings, sensor="temperature"):
     env = EnvironmentEvidence(state_provider=lambda: state["snap"])
     out = []
     for i, x in enumerate(readings):
-        state["snap"] = DeviceStateSnapshot(ts=i, sensors={sensor: x}, occupancy=True)
+        # alarm_armed known: on the lock, unknown physical state is floored (validity gate)
+        state["snap"] = DeviceStateSnapshot(ts=i, sensors={sensor: x}, occupancy=True, alarm_armed=False)
         out.append(env.process(_tup(1_700_000_000 + i * 60)).value)
     return out
 

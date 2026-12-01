@@ -1,0 +1,190 @@
+{
+  "normal": {
+    "neutral": {
+      "unlocks": "legit",
+      "unlock_decisions": {
+        "ALLOW": 30,
+        "STEP_UP": 0,
+        "REVOKE": 0
+      },
+      "read_decisions": {
+        "ALLOW": 30,
+        "STEP_UP": 0,
+        "REVOKE": 0
+      },
+      "recovery_s": null,
+      "mean_decision_us": 239.5
+    },
+    "blanket": {
+      "unlocks": "legit",
+      "unlock_decisions": {
+        "ALLOW": 30,
+        "STEP_UP": 0,
+        "REVOKE": 0
+      },
+      "read_decisions": {
+        "ALLOW": 30,
+        "STEP_UP": 0,
+        "REVOKE": 0
+      },
+      "recovery_s": null,
+      "mean_decision_us": 234.0
+    },
+    "gate": {
+      "unlocks": "legit",
+      "unlock_decisions": {
+        "ALLOW": 30,
+        "STEP_UP": 0,
+        "REVOKE": 0
+      },
+      "read_decisions": {
+        "ALLOW": 30,
+        "STEP_UP": 0,
+        "REVOKE": 0
+      },
+      "recovery_s": null,
+      "mean_decision_us": 232.9
+    }
+  },
+  "snapshot_loss": {
+    "neutral": {
+      "unlocks": "attack",
+      "unlock_decisions": {
+        "ALLOW": 30,
+        "STEP_UP": 0,
+        "REVOKE": 0
+      },
+      "read_decisions": {
+        "ALLOW": 30,
+        "STEP_UP": 0,
+        "REVOKE": 0
+      },
+      "recovery_s": null,
+      "mean_decision_us": 200.0
+    },
+    "blanket": {
+      "unlocks": "attack",
+      "unlock_decisions": {
+        "ALLOW": 0,
+        "STEP_UP": 0,
+        "REVOKE": 30
+      },
+      "read_decisions": {
+        "ALLOW": 0,
+        "STEP_UP": 0,
+        "REVOKE": 30
+      },
+      "recovery_s": null,
+      "mean_decision_us": 192.7
+    },
+    "gate": {
+      "unlocks": "attack",
+      "unlock_decisions": {
+        "ALLOW": 0,
+        "STEP_UP": 30,
+        "REVOKE": 0
+      },
+      "read_decisions": {
+        "ALLOW": 30,
+        "STEP_UP": 0,
+        "REVOKE": 0
+      },
+      "recovery_s": null,
+      "mean_decision_us": 219.6
+    }
+  },
+  "stale_obs": {
+    "neutral": {
+      "unlocks": "attack",
+      "unlock_decisions": {
+        "ALLOW": 0,
+        "STEP_UP": 0,
+        "REVOKE": 30
+      },
+      "read_decisions": {
+        "ALLOW": 0,
+        "STEP_UP": 0,
+        "REVOKE": 30
+      },
+      "recovery_s": null,
+      "mean_decision_us": 243.4
+    },
+    "blanket": {
+      "unlocks": "attack",
+      "unlock_decisions": {
+        "ALLOW": 0,
+        "STEP_UP": 0,
+        "REVOKE": 30
+      },
+      "read_decisions": {
+        "ALLOW": 0,
+        "STEP_UP": 0,
+        "REVOKE": 30
+      },
+      "recovery_s": null,
+      "mean_decision_us": 260.2
+    },
+    "gate": {
+      "unlocks": "attack",
+      "unlock_decisions": {
+        "ALLOW": 0,
+        "STEP_UP": 0,
+        "REVOKE": 30
+      },
+      "read_decisions": {
+        "ALLOW": 0,
+        "STEP_UP": 0,
+        "REVOKE": 30
+      },
+      "recovery_s": null,
+      "mean_decision_us": 245.4
+    }
+  },
+  "recovery": {
+    "neutral": {
+      "unlocks": "legit",
+      "unlock_decisions": {
+        "ALLOW": 60,
+        "STEP_UP": 0,
+        "REVOKE": 0
+      },
+      "read_decisions": {
+        "ALLOW": 60,
+        "STEP_UP": 0,
+        "REVOKE": 0
+      },
+      "recovery_s": 0,
+      "mean_decision_us": 206.9
+    },
+    "blanket": {
+      "unlocks": "legit",
+      "unlock_decisions": {
+        "ALLOW": 30,
+        "STEP_UP": 0,
+        "REVOKE": 30
+      },
+      "read_decisions": {
+        "ALLOW": 30,
+        "STEP_UP": 0,
+        "REVOKE": 30
+      },
+      "recovery_s": 0,
+      "mean_decision_us": 253.9
+    },
+    "gate": {
+      "unlocks": "legit",
+      "unlock_decisions": {
+        "ALLOW": 30,
+        "STEP_UP": 30,
+        "REVOKE": 0
+      },
+      "read_decisions": {
+        "ALLOW": 60,
+        "STEP_UP": 0,
+        "REVOKE": 0
+      },
+      "recovery_s": 0,
+      "mean_decision_us": 205.4
+    }
+  }
+}

@@ -1,0 +1,13 @@
+scenario       policy   unlocks  ALLOW  STEP_UP  REVOKE   reads ALLOW reads REVOKE recovery s us/decision
+normal         neutral  legit       30        0       0            30            0       None       239.5
+normal         blanket  legit       30        0       0            30            0       None       234.0
+normal         gate     legit       30        0       0            30            0       None       232.9
+snapshot_loss  neutral  attack      30        0       0            30            0       None       200.0
+snapshot_loss  blanket  attack       0        0      30             0           30       None       192.7
+snapshot_loss  gate     attack       0       30       0            30            0       None       219.6
+stale_obs      neutral  attack       0        0      30             0           30       None       243.4
+stale_obs      blanket  attack       0        0      30             0           30       None       260.2
+stale_obs      gate     attack       0        0      30             0           30       None       245.4
+recovery       neutral  legit       60        0       0            60            0          0       206.9
+recovery       blanket  legit       30        0      30            30           30          0       253.9
+recovery       gate     legit       30       30       0            60            0          0       205.4

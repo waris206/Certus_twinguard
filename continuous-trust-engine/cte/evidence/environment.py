@@ -46,6 +46,7 @@ signals, so one lying sensor cannot be averaged away by healthy ones.
 
 from __future__ import annotations
 
+import os
 from collections import deque
 from typing import Callable
 
@@ -87,6 +88,16 @@ CATEGORICAL_MIN_OBS = 12
 # none is supplied; "r_frontlock" is the canonical example resource_id used
 # throughout this codebase's tests and docs.
 DEFAULT_UNLOCK_RESOURCES = {"r_frontlock"}
+
+# Validity gate for the lock resources (the same `unlock_resources`). The safety rule needs two facts,
+# who is home and whether the alarm is armed. When either is missing, or the occupancy observation is
+# older than OBS_MAX_AGE_S (the snapshot itself is republished every second, so its own age says nothing
+# about the observation), the state is Unknown, and Unknown on a lock must not end in ALLOW: the evidence
+# is floored at UNKNOWN_EVIDENCE, which asks for proof (step-up) without revoking. Other resources need no
+# physical context and are unaffected. The floor is applied after the learned part has run, so what the
+# world learns from each event is the same as without the gate.
+UNKNOWN_EVIDENCE = 0.15
+OBS_MAX_AGE_S = float(os.environ.get("CTE_STATE_MAX_AGE_S", "30") or 30)
 
 # Continuous-sensor scale guards. A physical signal's own spread is unknown up
 # front, so the z-denominator is floored at a fraction of its own level (REL)
@@ -358,21 +369,45 @@ class EnvironmentEvidence:
                 reason = f"env_sensor: {name}={raw} severity={sev:.1f}"
         return worst, reason
 
+    def _unknown(self, ev: UniversalEventTuple, state: DeviceStateSnapshot | None) -> str | None:
+        """Why a lock resource's physical context is Unknown (see UNKNOWN_EVIDENCE), or None when it
+        is known and fresh, or the resource is not a lock."""
+        if ev.target.resource_id not in self.unlock_resources:
+            return None
+        if state is None:
+            return "no fresh twin snapshot"
+        if state.occupancy is None:
+            return "occupancy unknown"
+        if state.occupancy_ts is not None and ev.ts - state.occupancy_ts > OBS_MAX_AGE_S:
+            return f"occupancy observed {ev.ts - state.occupancy_ts:.0f} s ago"
+        if state.alarm_armed is None:
+            return "alarm state unknown"
+        return None
+
+    @staticmethod
+    def _floor(e: Evidence, unknown: str | None) -> Evidence:
+        if unknown is None or e.value <= UNKNOWN_EVIDENCE:
+            return e
+        return Evidence(UNKNOWN_EVIDENCE, f"physical_state_unknown: {unknown}", ready=True)
+
     def process(self, ev: UniversalEventTuple) -> Evidence:
         if ev.event_type != "actuation":
             return Evidence(1.0, "not-an-actuation", ready=True)
         state = self.state_provider()
         if state is None:
-            return Evidence(1.0, "no-state-feed", ready=True)  # cannot judge → neutral
+            # cannot judge → neutral, except on a lock (validity gate)
+            return self._floor(Evidence(1.0, "no-state-feed", ready=True), self._unknown(ev, None))
         # Advance the continuous trackers on this snapshot before judging against
         # them, so the offline harnesses behave exactly as they did when scoring
         # and learning both happened inside _score_continuous.
         self.observe_state(state)
 
         res = ev.target.resource_id
+        unknown = self._unknown(ev, state)
 
-        # Hard override — checked first, bypasses learning/cold-start entirely.
-        if (res in self.unlock_resources
+        # Hard override — checked first, bypasses learning/cold-start entirely. Not on a stale
+        # occupancy observation: that state is Unknown, which asks for proof instead.
+        if (res in self.unlock_resources and unknown is None
                 and state.occupancy is False
                 and state.alarm_armed is True):
             return Evidence(
@@ -437,9 +472,10 @@ class EnvironmentEvidence:
             # categorical priors are not ready, but a warmed-up continuous sensor
             # (or a silent one) is still real evidence and must not be thrown away.
             if cont_val < 1.0:
-                return Evidence(cont_val, cont_reason, ready=True)
-            return Evidence(1.0, f"cold_start: {n}/{self.min_obs} obs for {res}", ready=False)
+                return self._floor(Evidence(cont_val, cont_reason, ready=True), unknown)
+            return self._floor(Evidence(1.0, f"cold_start: {n}/{self.min_obs} obs for {res}", ready=False),
+                               unknown)
 
         if cont_val < worst:
             worst, worst_reason = cont_val, cont_reason
-        return Evidence(worst, worst_reason if worst < 0.5 else "env_normal", ready=True)
+        return self._floor(Evidence(worst, worst_reason if worst < 0.5 else "env_normal", ready=True), unknown)

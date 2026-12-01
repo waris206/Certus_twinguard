@@ -108,6 +108,12 @@ class DeviceStateSnapshot(BaseModel):
         default=None, description="is someone home (derived from motion); None = unknown"
     )
     alarm_armed: bool | None = Field(default=None, description="alarm state, None = unknown")
+    # When the twin last received each reading (wall clock, seconds). Optional: snapshots recorded
+    # before these existed parse unchanged and are judged as before.
+    sensor_ts: dict[str, float] | None = Field(
+        default=None, description="per sensor, when its last reading arrived at the twin")
+    occupancy_ts: float | None = Field(
+        default=None, description="when the reading occupancy was derived from (motion) arrived")
 
 
 class EvidenceBreakdown(BaseModel):

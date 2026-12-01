@@ -48,7 +48,7 @@ def _env_seconds(name):
 
 
 def build_snapshot(sensor_state, device_state=None, sensor_seen=None, last_motion=None, now=None,
-                   stale_s=0.0, hold_s=0.0):
+                   stale_s=0.0, hold_s=0.0, sensor_ts=None):
     """The DeviceStateSnapshot sent to the engine.
 
     stale_s > 0 (SENSOR_STALE_S): a sensor that has not reported for that long is left out, so
@@ -73,12 +73,18 @@ def build_snapshot(sensor_state, device_state=None, sensor_seen=None, last_motio
                 and last_motion is not None and now is not None):
             occupancy = now - last_motion <= hold_s
 
-    return {
+    snap = {
         "ts": int(time.time()),
         "sensors": sensors,
         "occupancy": occupancy,
         "alarm_armed": alarm_armed,
     }
+    # sensor_ts (wall clock, when each reading arrived): lets the engine judge the age of each
+    # observation, since this snapshot is republished every second whether anything new arrived or not.
+    if sensor_ts is not None:
+        snap["sensor_ts"] = {k: sensor_ts[k] for k in sensors if k in sensor_ts}
+        snap["occupancy_ts"] = sensor_ts.get("motion") if occupancy is not None else None
+    return snap
 
 
 def _tls_kwargs():
@@ -94,7 +100,7 @@ def _tls_kwargs():
 
 
 # Pushes the home's real physical state to the Continuous Trust Engine
-def publish_state(sensor_state, device_state=None, sensor_seen=None, last_motion=None):
+def publish_state(sensor_state, device_state=None, sensor_seen=None, last_motion=None, sensor_ts=None):
     cte_url = os.environ.get("CTE_URL")
     if not cte_url:
         return
@@ -103,7 +109,8 @@ def publish_state(sensor_state, device_state=None, sensor_seen=None, last_motion
         return
 
     payload = build_snapshot(sensor_state, device_state, sensor_seen, last_motion, now=time.monotonic(),
-                             stale_s=_env_seconds("SENSOR_STALE_S"), hold_s=_env_seconds("OCCUPANCY_HOLD_S"))
+                             stale_s=_env_seconds("SENSOR_STALE_S"), hold_s=_env_seconds("OCCUPANCY_HOLD_S"),
+                             sensor_ts=sensor_ts)
 
     # Imported here, not at the top, so build_snapshot stays importable without it (the offline
     # replay, experiments/eval_env.py, runs in the engine's image, which has no requests).
