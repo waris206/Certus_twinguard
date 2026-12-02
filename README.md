@@ -52,6 +52,7 @@ bash run.sh e2e             # checks every hop of the architecture, with evidenc
 bash run.sh secure on       # mutual TLS and signed sensor readings (the mode of the paper's live results)
 bash run.sh status          # each service: up or down, and the fix
 bash run.sh segment on     # optional: one twin address and resource per operation class (off = as in the paper)
+bash run.sh firmware COM5  # optional: the board seals its readings (Ascon-AEAD128); then sensors COM5 --auth-mode ascon
 bash run.sh stop            # stop everything, data kept
 ```
 
@@ -69,7 +70,7 @@ gateway and client, sensor input, verification, secure mode and the live measure
 | Connector | `cd sect/connector && cargo test` (Linux or WSL) | 34 |
 | Client | `cd sect/client && cargo test` (Linux or WSL) | 3 |
 | Controller machine ports, mutual TLS | `cd sect/controller && npm ci && npm run build:server && bash ../../infra/pki/make_home_ca.sh /tmp/pki && bash ../../infra/pki/make_home_ca.sh /tmp/pki_foreign && node tests/mtls.itest.cjs /tmp/pki /tmp/pki_foreign` | 11 checks |
-| Digital twin, signed readings, operation-scoped addresses | `cd digital-twin/backend && pip install -r requirements.txt && python -m pytest -q tests` | 14 |
+| Digital twin, signed and sealed readings, operation-scoped addresses | `cd digital-twin/backend && pip install -r requirements.txt && python -m pytest -q tests` | 19 |
 | 3D twin | `cd 3D-Model && npm ci && npm test` | 48 |
 
 Replay and tamper rejection: the Connector's `proof_replay_window_rejects_duplicates` and

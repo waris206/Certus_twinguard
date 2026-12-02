@@ -1,0 +1,49 @@
+{
+  "board": {
+    "kat": "kat 3/3 ok (Ascon-AEAD128, NIST SP 800-232 test vectors)",
+    "boot_timing_run": {
+      "n": 1000.0,
+      "pt": 60.0,
+      "ad": 30.0,
+      "enc_us": 36.14,
+      "dec_us": 36.99,
+      "enc_bytes_per_s": 1660118.0,
+      "cpu_mhz": 240.0
+    },
+    "enc_us_per_line": {
+      "n": 26,
+      "median": 49.0,
+      "max": 52
+    }
+  },
+  "host": {
+    "lines": 26,
+    "opened": 26,
+    "verify_us_median": 667.0,
+    "verify_us_max": 1569.9
+  },
+  "serial": {
+    "lines_per_s": 0.491,
+    "bytes_per_s": 88.9,
+    "bytes_per_line": 181,
+    "link_bytes_per_s": 11520.0,
+    "link_lines_per_s_max": 63.6
+  },
+  "refused": {
+    "ciphertext_bit": "26/26",
+    "tag_bit": "26/26",
+    "counter_changed": "26/26",
+    "board_changed": "26/26",
+    "replayed": "26/26"
+  },
+  "sample_reading": {
+    "light": 1,
+    "light_level": 3555,
+    "contact": 1,
+    "flame": 0,
+    "smoke": 0,
+    "motion": 1,
+    "temperature": 21.0,
+    "humidity": 63.0
+  }
+}

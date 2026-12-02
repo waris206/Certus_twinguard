@@ -176,6 +176,23 @@ The twin answers anything else on these addresses with 403, and the resident's p
 (step 6) before testing. `bash run.sh segment off` restores the single resource used in the paper. The
 live scripts take `LOCK_ADDR=172.28.0.21 READ_ADDR=172.28.0.24 LOCK_RES=door-lock-actuate`.
 
+### Sealed sensor readings on the board (optional)
+
+The ESP32 can seal each reading line itself with Ascon-AEAD128 (NIST SP 800-232), so the USB link and the
+bridge host only forward ciphertext and the twin verifies it (tag, board id, replay). Needs `arduino-cli`
+with the `esp32:esp32` core and the `DHT sensor library`; on WSL point `ARDUINO_CLI` at the Windows
+`arduino-cli.exe`, since only Windows sees the COM port. Back up the board's flash first
+(`esptool --port COM5 read-flash 0 0x400000 backup.bin`).
+
+```bash
+ARDUINO_CLI=/mnt/<drive>/<path>/arduino-cli.exe bash run.sh firmware COM5   # key in infra/.env, build, flash, twin restarted
+bash run.sh sensors COM5 --auth-mode ascon                                  # sealed lines -> MQTT home/sensor/ascon
+python experiments/bench_ascon_serial.py --port COM5 --seconds 60 --out <out.json>   # bridge stopped
+```
+
+The firmware (`firmware/esp32_ascon_sensors`) uses the lab wiring: LED GPIO 16 (button 15), light sensor 32,
+door 5, flame 18, gas 14, PIR 12, DHT11 23. It checks three official test vectors at boot.
+
 ## 9. Live measurements
 
 Secure mode on, the client container signed in, and the ESP32 streaming (or `BOARD=0` for published

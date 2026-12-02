@@ -245,7 +245,10 @@ def main(argv=None):
     global SIGNER
     from backend.sensor_auth import Signer
     SIGNER = Signer.from_env()
-    print(f"Readings are {'signed as ' + SIGNER.board if SIGNER else 'NOT signed (SENSOR_HMAC_KEY unset)'}")
+    if args.auth_mode == "ascon":
+        print("Readings are sealed on the board (Ascon-AEAD128) and forwarded unread; the twin verifies them")
+    else:
+        print(f"Readings are {'signed as ' + SIGNER.board if SIGNER else 'NOT signed (SENSOR_HMAC_KEY unset)'}")
     sink = {"mqtt": lambda: MqttSink(args.mqtt_host, args.mqtt_port),
             "stdout": lambda: StdoutSink(data_out),
             "http": lambda: HttpSink(args.twin),

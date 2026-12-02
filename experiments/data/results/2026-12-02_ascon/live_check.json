@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-02",
+  "setup": "secure mode, segment on; ESP32 Ascon firmware on COM5; bridge --auth-mode ascon",
+  "twin_accepted_sealed_lines_before_attacks": 18,
+  "attacks_on_the_broker": {
+    "replay of a captured real line": "refused (replayed)",
+    "captured line with its last character changed": "refused (malformed: the change hit the line ending)",
+    "plain unsealed forged reading (80 C, door open)": "refused (malformed)"
+  },
+  "twin_values_after_attacks": "unchanged (temperature 21.0, contact 1, smoke 0)",
+  "3d_twin": "live readings from home/sensor/verified (temperature 21, humidity 63, light level 3555)",
+  "board_readings_vs_previous_firmware": "same: LED 1, light about 3500, door 1, flame 0, gas 0, temperature 21 C, humidity 62-63"
+}
