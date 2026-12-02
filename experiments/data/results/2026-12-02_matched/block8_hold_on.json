@@ -1,0 +1,69 @@
+{
+ "trials_planned": 8,
+ "trials_run": 8,
+ "board": false,
+ "reached_lock": 0,
+ "reached_lock_rate_wilson95": [
+  0,
+  0.3244
+ ],
+ "revoked": 8,
+ "trials": [
+  {
+   "trial": 1,
+   "sent": 1796187747.6824682,
+   "answer": "000 6.001500",
+   "reached_lock": false,
+   "decision": "2026-12-02T05:02:27.981Z REVOKE device=4b2183db-b640-4bc0-9217-b48842751311 user=admin@certus.local resource=6b0e86e6fb18e7e772c8e68f t=0.925 worst=environment reason=dangerous_precondition: actuation on 6b0e86e6fb18e7e772c8e68f while occupancy=False and alarm_armed=True (state age handled upstream by state_provider)"
+  },
+  {
+   "trial": 2,
+   "sent": 1796187823.2191646,
+   "answer": "000 6.001766",
+   "reached_lock": false,
+   "decision": "2026-12-02T05:03:43.465Z REVOKE device=4b2183db-b640-4bc0-9217-b48842751311 user=admin@certus.local resource=6b0e86e6fb18e7e772c8e68f t=0.9207 worst=environment reason=dangerous_precondition: actuation on 6b0e86e6fb18e7e772c8e68f while occupancy=False and alarm_armed=True (state age handled upstream by state_provider)"
+  },
+  {
+   "trial": 3,
+   "sent": 1796187899.171288,
+   "answer": "000 6.002134",
+   "reached_lock": false,
+   "decision": "2026-12-02T05:04:59.388Z REVOKE device=4b2183db-b640-4bc0-9217-b48842751311 user=admin@certus.local resource=6b0e86e6fb18e7e772c8e68f t=0.9204 worst=environment reason=dangerous_precondition: actuation on 6b0e86e6fb18e7e772c8e68f while occupancy=False and alarm_armed=True (state age handled upstream by state_provider)"
+  },
+  {
+   "trial": 4,
+   "sent": 1796187975.395806,
+   "answer": "000 6.000475",
+   "reached_lock": false,
+   "decision": "2026-12-02T05:06:15.629Z REVOKE device=4b2183db-b640-4bc0-9217-b48842751311 user=admin@certus.local resource=6b0e86e6fb18e7e772c8e68f t=0.9204 worst=environment reason=dangerous_precondition: actuation on 6b0e86e6fb18e7e772c8e68f while occupancy=False and alarm_armed=True (state age handled upstream by state_provider)"
+  },
+  {
+   "trial": 5,
+   "sent": 1796188050.7701325,
+   "answer": "000 6.001529",
+   "reached_lock": false,
+   "decision": "2026-12-02T05:07:31.004Z REVOKE device=4b2183db-b640-4bc0-9217-b48842751311 user=admin@certus.local resource=6b0e86e6fb18e7e772c8e68f t=0.9204 worst=environment reason=dangerous_precondition: actuation on 6b0e86e6fb18e7e772c8e68f while occupancy=False and alarm_armed=True (state age handled upstream by state_provider)"
+  },
+  {
+   "trial": 6,
+   "sent": 1796188127.210573,
+   "answer": "000 6.001830",
+   "reached_lock": false,
+   "decision": "2026-12-02T05:08:47.524Z REVOKE device=4b2183db-b640-4bc0-9217-b48842751311 user=admin@certus.local resource=6b0e86e6fb18e7e772c8e68f t=0.9204 worst=environment reason=dangerous_precondition: actuation on 6b0e86e6fb18e7e772c8e68f while occupancy=False and alarm_armed=True (state age handled upstream by state_provider)"
+  },
+  {
+   "trial": 7,
+   "sent": 1796188203.3024268,
+   "answer": "000 6.002300",
+   "reached_lock": false,
+   "decision": "2026-12-02T05:10:03.511Z REVOKE device=4b2183db-b640-4bc0-9217-b48842751311 user=admin@certus.local resource=6b0e86e6fb18e7e772c8e68f t=0.9204 worst=environment reason=dangerous_precondition: actuation on 6b0e86e6fb18e7e772c8e68f while occupancy=False and alarm_armed=True (state age handled upstream by state_provider)"
+  },
+  {
+   "trial": 8,
+   "sent": 1796188279.351671,
+   "answer": "000 6.002367",
+   "reached_lock": false,
+   "decision": "2026-12-02T05:11:19.648Z REVOKE device=4b2183db-b640-4bc0-9217-b48842751311 user=admin@certus.local resource=6b0e86e6fb18e7e772c8e68f t=0.9204 worst=environment reason=dangerous_precondition: actuation on 6b0e86e6fb18e7e772c8e68f while occupancy=False and alarm_armed=True (state age handled upstream by state_provider)"
+  }
+ ]
+}

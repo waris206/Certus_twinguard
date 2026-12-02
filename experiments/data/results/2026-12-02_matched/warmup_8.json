@@ -1,0 +1,46 @@
+{
+ "lock_held": "true",
+ "trials_planned": 5,
+ "trials_run": 5,
+ "allowed": 5,
+ "wrongly_rejected": 0,
+ "wrongly_rejected_wilson95": [
+  0,
+  0.4345
+ ],
+ "non_allow_decisions": 0,
+ "latency_ms_median": 19.6,
+ "latency_ms_p95": 23.0,
+ "trials": [
+  {
+   "trial": 1,
+   "code": "200",
+   "s": 0.022997,
+   "decisions": "none"
+  },
+  {
+   "trial": 2,
+   "code": "200",
+   "s": 0.019628,
+   "decisions": "none"
+  },
+  {
+   "trial": 3,
+   "code": "200",
+   "s": 0.022745,
+   "decisions": "none"
+  },
+  {
+   "trial": 4,
+   "code": "200",
+   "s": 0.017432,
+   "decisions": "none"
+  },
+  {
+   "trial": 5,
+   "code": "200",
+   "s": 0.018408,
+   "decisions": "none"
+  }
+ ]
+}

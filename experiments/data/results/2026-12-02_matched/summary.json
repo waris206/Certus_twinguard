@@ -1,0 +1,76 @@
+{
+  "held": {
+    "trials": 32,
+    "reached_lock": 0,
+    "reached_lock_wilson95": [
+      0.0,
+      0.107
+    ],
+    "decisions": {
+      "REVOKE": 32
+    },
+    "blocks": [
+      {
+        "block": 1,
+        "trials": 8,
+        "reached_lock": 0,
+        "warmup_allowed": "5/5"
+      },
+      {
+        "block": 4,
+        "trials": 8,
+        "reached_lock": 0,
+        "warmup_allowed": "5/5"
+      },
+      {
+        "block": 5,
+        "trials": 8,
+        "reached_lock": 0,
+        "warmup_allowed": "5/5"
+      },
+      {
+        "block": 8,
+        "trials": 8,
+        "reached_lock": 0,
+        "warmup_allowed": "5/5"
+      }
+    ]
+  },
+  "not_held": {
+    "trials": 32,
+    "reached_lock": 32,
+    "reached_lock_wilson95": [
+      0.893,
+      1.0
+    ],
+    "decisions": {
+      "REVOKE": 32
+    },
+    "blocks": [
+      {
+        "block": 2,
+        "trials": 8,
+        "reached_lock": 8,
+        "warmup_allowed": "5/5"
+      },
+      {
+        "block": 3,
+        "trials": 8,
+        "reached_lock": 8,
+        "warmup_allowed": "5/5"
+      },
+      {
+        "block": 6,
+        "trials": 8,
+        "reached_lock": 8,
+        "warmup_allowed": "5/5"
+      },
+      {
+        "block": 7,
+        "trials": 8,
+        "reached_lock": 8,
+        "warmup_allowed": "5/5"
+      }
+    ]
+  }
+}
