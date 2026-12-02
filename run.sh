@@ -24,6 +24,8 @@
 #                           status reads); off = the single front-door-lock resource of the paper
 #   bash run.sh feed        live MQTT feed inside the home (second terminal)
 #   bash run.sh sensors COM7  the real ESP32 over USB -> the twin (own terminal; COM port from Device Manager)
+#   bash run.sh firmware COM5  flash the board's Ascon firmware (sealed readings); then
+#                           bash run.sh sensors COM5 --auth-mode ascon
 #   bash run.sh engine      engine counters and its latest decisions from the audit log
 #   bash run.sh restore     Restore Access for the client device
 #   bash run.sh tour        the whole story, one step at a time
@@ -523,8 +525,27 @@ cmd_sensors() {
   # Piped in through the twin's container, not over the network: with the client running in this
   # WSL, the home's addresses (the broker's too) are routed into the tunnel, which only allows the
   # resources' ports. Readings print here (stderr); the messages go down the pipe.
-  say "ESP32 on $port -> MQTT home/sensor/data -> digital twin and 3D twin (Ctrl+C to stop)"
-  "$py" -u "$script" --port "$port" --sink stdout "$@" | dc exec -T backend mosquitto_pub -l -t home/sensor/data
+  # --auth-mode ascon: the board seals its lines itself (bash run.sh firmware); they go unread to
+  # home/sensor/ascon, and the twin verifies them.
+  local topic=home/sensor/data; [[ " $* " == *" --auth-mode ascon "* ]] && topic=home/sensor/ascon
+  say "ESP32 on $port -> MQTT $topic -> digital twin and 3D twin (Ctrl+C to stop)"
+  "$py" -u "$script" --port "$port" --sink stdout "$@" | dc exec -T backend mosquitto_pub -l -t "$topic"
+}
+
+# The board's Ascon firmware (firmware/esp32_ascon_sensors): the key from infra/.env (made once), built in,
+# compiled and flashed with arduino-cli, then the twin restarted with the same key. On WSL set
+# ARDUINO_CLI to the Windows arduino-cli.exe, since only Windows sees the COM port.
+cmd_firmware() {
+  local port="${1:-}" cli="${ARDUINO_CLI:-arduino-cli}" sketch="$ROOT/firmware/esp32_ascon_sensors" board="${SENSOR_BOARD_ID:-esp32-01}"
+  [ -n "$port" ] || die "Which port? bash run.sh firmware COM5 (Windows) or /dev/ttyUSB0"
+  [ "${#board}" = 8 ] || die "SENSOR_BOARD_ID must be exactly 8 characters"
+  [ -n "${SENSOR_ASCON_KEY:-}" ] || { set_env SENSOR_ASCON_KEY "$(openssl rand -hex 16)"; note "  added SENSOR_ASCON_KEY to infra/.env"; }
+  printf '#pragma once\nstatic const unsigned char ASCON_KEY[16] = {%s};\n#define BOARD_ID "%s"\n' \
+    "$(echo "$SENSOR_ASCON_KEY" | sed 's/../0x&, /g; s/, $//')" "$board" > "$sketch/ascon_key.h"
+  [[ "$cli" == *.exe ]] && sketch="$(wslpath -w "$sketch")"
+  "$cli" compile --fqbn esp32:esp32:esp32 --upload -p "$port" "$sketch" || die "compile or upload failed"
+  dc up -d backend >/dev/null || die "the twin did not restart"
+  ok "flashed; the twin has the key. Forward the board: bash run.sh sensors $port --auth-mode ascon"
 }
 
 # Stops a test early when the client is already revoked: nothing could pass, so say why.
@@ -929,6 +950,7 @@ case "${1:-}" in
   setup|up|status|dashboard|client|stop|reset|gateway|home|away|request|open|blocked|ping|feed|engine|restore|reconnect|password|tour|e2e|users) "cmd_$1" ;;
   policy-off|policy-on|docker-client) "cmd_${1//-/_}" ;;
   sensors) shift; cmd_sensors "$@" ;;
+  firmware) shift; cmd_firmware "$@" ;;
   secure) shift; cmd_secure "$@" ;;
   segment) shift; cmd_segment "$@" ;;
   as) shift; cmd_as "$@" ;;
@@ -936,5 +958,5 @@ case "${1:-}" in
   collect) shift; cmd_collect "$@" ;;
   compare) shift; cmd_compare "$@" ;;
   dc) shift; docker compose --profile connector --profile client --profile ui "$@" ;;
-  *) sed -n '2,43p' "$ROOT/run.sh" ;;   # not "$0": run.sh works from infra/
+  *) sed -n '2,45p' "$ROOT/run.sh" ;;   # not "$0": run.sh works from infra/
 esac

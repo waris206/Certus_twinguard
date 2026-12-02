@@ -57,3 +57,6 @@ experiments/data/nbaiot/
 
 # home PKI (infra/pki/make_home_ca.sh): private keys, never committed
 infra/pki/out/
+
+# The sensor board's Ascon key (bash run.sh firmware writes it from infra/.env)
+firmware/esp32_ascon_sensors/ascon_key.h

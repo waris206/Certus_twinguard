@@ -1,0 +1,6 @@
+// Copied to ascon_key.h (git-ignored) by `bash run.sh firmware <port>`, with the key from SENSOR_ASCON_KEY
+// in infra/.env, which the digital twin uses to verify the board's lines. Never commit a real key.
+#pragma once
+static const unsigned char ASCON_KEY[16] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                                            0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+#define BOARD_ID "esp32-01"   // exactly 8 characters: the first half of every nonce

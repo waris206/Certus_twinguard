@@ -16,6 +16,11 @@ Ways to reach the twin:
                  addresses, the broker's included.
   --sink http    POST each reading to the twin's /api/sensor.
 
+--auth-mode ascon: the board seals each line itself (firmware/esp32_ascon_sensors, Ascon-AEAD128), and the
+bridge forwards the sealed lines unread to MQTT home/sensor/ascon, where the twin verifies them
+(backend/ascon_auth.py); the board's '#' diagnostic lines are printed, not forwarded. The default,
+--auth-mode hmac, parses the plain lines and signs each reading here (backend/sensor_auth.py).
+
 With --record DIR every received line is also written, with the host's clock, to a session
 folder, together with the labels you type while it runs. See README.md.
 
@@ -35,7 +40,6 @@ import json
 import os
 import platform
 import queue
-import re
 import sys
 import threading
 import time
@@ -45,83 +49,16 @@ from pathlib import Path
 
 import serial  # pyserial
 
+from backend.sensor_line import parse_line, readings_to_forward
+
 # The firmware prints every 2 s; a longer silence than this is counted as missing data.
 GAP_MS = 4500
-# Recorded but not sent: a unit conversion of "temperature", which would give the engine a
-# second, perfectly correlated stream to learn.
-NOT_FORWARDED = {"temperatureF"}
 
 
 def utc_now() -> tuple[int, str]:
     ns = time.time_ns()
     return ns // 1_000_000, datetime.fromtimestamp(ns / 1e9, timezone.utc).isoformat(timespec="milliseconds")
 
-
-# The ESP32 firmware prints one human-readable line per second, e.g.
-#   light:  1   Photoresistor  2380  Door Sensor  0 Flame Sensor: 0  TEMP  = 24.00 C   Temp 75.20
-#   humidity  = 51.00 Smoke Sensor  0     PIR State  Motion
-# (all on one line). Each field below is (key sent to the twin, pattern, converter).
-_NUM = r"(-?\d+(?:\.\d+)?|nan|NAN|ovf|inf)"
-LAB_SKETCH_FIELDS = [
-    ("light", r"light:\s*(\d+)", int),
-    ("light_level", r"Photoresistor\s+(\d+)", int),
-    ("contact", r"Door Sensor\s+(\d+)", int),
-    ("flame", r"Flame Sensor:\s*(\d+)", int),
-    ("temperature", r"TEMP\s*=\s*" + _NUM, float),
-    ("temperatureF", r"C\s+Temp\s+" + _NUM, float),
-    ("humidity", r"humidity\s*=\s*" + _NUM, float),
-    ("smoke", r"Smoke Sensor\s+(\d+)", int),
-    ("motion", r"PIR State\s+(Motion|NO)", lambda s: 1 if s == "Motion" else 0),
-]
-
-
-# The firmware flashed on the board (seen on COM7, 4 Nov 2026), every 2 s:
-#   LED:1 Light:3439 Door:1 Flame:0 Gas:0 PIR:1 T:22.5C H:48%
-FLASHED_FIELDS = [
-    ("light", r"LED:\s*(\d+)", int),
-    ("light_level", r"Light:\s*(\d+)", int),
-    ("contact", r"Door:\s*(\d+)", int),
-    ("flame", r"Flame:\s*(\d+)", int),
-    ("smoke", r"Gas:\s*(\d+)", int),
-    ("motion", r"PIR:\s*(\d+)", int),
-    ("temperature", r"\bT:\s*" + _NUM, float),
-    ("humidity", r"\bH:\s*" + _NUM, float),
-]
-# (anchor words that mark the format, its fields)
-FORMATS = [(("LED:", "PIR:"), FLASHED_FIELDS), (("Photoresistor", "PIR State"), LAB_SKETCH_FIELDS)]
-
-
-def _lab_value(conv, text):
-    value = conv(text) if conv is not float else float(text) if text.lower() not in ("nan", "ovf", "inf") else None
-    return None if isinstance(value, float) and value != value else value  # nan -> None (failed DHT read)
-
-
-def parse_line(line: str) -> dict | None:
-    """A board line -> dict of readings, or None if it is not a reading at all.
-
-    Raises ValueError when a reading line is cut short or garbled.
-    """
-    for anchors, fields in FORMATS:
-        if all(a in line for a in anchors):
-            data = {}
-            for key, pattern, conv in fields:
-                m = re.search(pattern, line)
-                if not m:
-                    raise ValueError(f"reading line without {key}")
-                data[key] = _lab_value(conv, m.group(1))
-            return data
-    return None
-
-
-def readings_to_forward(data: dict) -> dict[str, float]:
-    """The sensor values the twin should get: numbers only, no bookkeeping, no nulls."""
-    out = {}
-    for key, value in data.items():
-        if key in NOT_FORWARDED or value is None or isinstance(value, bool):
-            continue
-        if isinstance(value, (int, float)):
-            out[key] = float(value)
-    return out
 
 
 class Recorder:
@@ -226,6 +163,9 @@ class MqttSink:
         for key, value in readings.items():
             self.client.publish(self.TOPIC, json.dumps(message(key, value, iso)))
 
+    def send_sealed(self, line: str):
+        self.client.publish("home/sensor/ascon", line)
+
 
 class StdoutSink:
     """The same messages as MqttSink, one JSON line each, for `mosquitto_pub -l` to publish."""
@@ -236,6 +176,10 @@ class StdoutSink:
     def send(self, readings: dict[str, float], iso: str):
         for key, value in readings.items():
             self.out.write(json.dumps(message(key, value, iso)) + "\n")
+        self.out.flush()
+
+    def send_sealed(self, line: str):   # piped into: mosquitto_pub -l -t home/sensor/ascon
+        self.out.write(line + "\n")
         self.out.flush()
 
 
@@ -289,7 +233,11 @@ def main(argv=None):
     p.add_argument("--operator", default="", help="who ran the session (pseudonymous id)")
     p.add_argument("--notes", default="", help="conditions: lighting, window, fan, people present ...")
     p.add_argument("--quiet", action="store_true", help="do not print every message")
+    p.add_argument("--auth-mode", choices=["hmac", "ascon"], default="hmac",
+                   help="hmac: sign each reading here; ascon: forward the board's sealed lines unread")
     args = p.parse_args(argv)
+    if args.auth_mode == "ascon" and args.sink not in ("mqtt", "stdout"):
+        p.error("--auth-mode ascon needs --sink mqtt or --sink stdout")
 
     data_out = sys.stdout
     if args.sink == "stdout":
@@ -346,6 +294,14 @@ def main(argv=None):
             host_ms, iso = utc_now()
             mono_ms = time.monotonic_ns() // 1_000_000
             line = raw_bytes.decode("utf-8", errors="replace").strip()
+            if args.auth_mode == "ascon":
+                if line.startswith("ASCON1 "):
+                    sink.send_sealed(line)
+                    if not args.quiet:
+                        print(f"{iso} sealed line forwarded ({len(line)} characters)")
+                elif line.startswith("#") and not args.quiet:
+                    print(f"board {line}")
+                continue
             try:
                 data = parse_line(line)
             except ValueError as e:

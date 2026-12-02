@@ -46,6 +46,8 @@ services:
       OCCUPANCY_HOLD_S: ${OCCUPANCY_HOLD_S:-0}
       # Operation-scoped addresses (bash run.sh segment on): empty = the twin has only 172.28.0.10.
       TWIN_OP_ENDPOINTS: ${TWIN_OP_ENDPOINTS:-}
+      # Sealed readings from the board (bash run.sh firmware): the key the twin verifies them with.
+      SENSOR_ASCON_KEY: ${SENSOR_ASCON_KEY:-}
     cap_add: [NET_ADMIN]   # to add the TWIN_OP_ENDPOINTS addresses to its own interface
 
   # The 3D digital twin (3D-Model/): the visual half of the twin, at its own address so that it
@@ -70,6 +72,8 @@ services:
       TWIN_INGEST_TOKEN: ${TWIN_INGEST_TOKEN:-}
       TWIN_ADMISSION: ${TWIN_ADMISSION:-auto}
       MQTT_URL: mqtt://172.28.0.10:1883
+      # home/sensor/verified: the readings the twin decrypted from the board's sealed lines
+      MQTT_TOPICS: home/sensor/data,home/devices/+/state,home/sensor/verified
       CTE_URL: http://172.28.0.50:9000
       CTE_PUBLISH_STATE: "0"
     volumes:
