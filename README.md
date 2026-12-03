@@ -46,10 +46,10 @@ cd Certus_twinguard
 
 ```bash
 bash run.sh setup           # keys, images, admin account, demo home (first time, 10 to 20 minutes)
-bash run.sh gateway         # after pasting the connector tokens from the console
+bash run.sh gateway         # only if you paste new connector tokens from the console
 bash run.sh docker-client   # client container, signed in
 bash run.sh e2e             # checks every hop of the architecture, with evidence
-bash run.sh secure on       # mutual TLS and signed sensor readings (the mode of the paper's live results)
+bash run.sh secure on       # mutual TLS and signed readings (the paper's live mode); apply with: bash run.sh up
 bash run.sh status          # each service: up or down, and the fix
 bash run.sh segment on     # optional: one twin address and resource per operation class (off = as in the paper)
 bash run.sh firmware COM5  # optional: the board seals its readings (Ascon-AEAD128); then sensors COM5 --auth-mode ascon
@@ -78,6 +78,9 @@ Replay and tamper rejection: the Connector's `proof_replay_window_rejects_duplic
 
 ## Evaluation
 
+[`ARTIFACT.md`](ARTIFACT.md) maps each result of the paper, and each later extension, to its command and
+results folder.
+
 From the repository root with `PYTHONPATH=continuous-trust-engine`; each script writes one JSON file.
 
 | Result in the paper | Command |
@@ -98,8 +101,10 @@ From the repository root with `PYTHONPATH=continuous-trust-engine`; each script 
 | Live enforcement and latency | `docs/RUN.md`, step 9 |
 
 Result folders name the engine by its commit in the development history (`428f7db`, `4d00d7a`). The
-engine and gateway in this repository are that code unchanged, plus the ablation-only switch
-`CTE_UNGATED=1` (off unless set), used only by `guarded_learning.py`.
+gateway in this repository is that code unchanged. The engine adds the ablation-only switch `CTE_UNGATED=1`
+(off unless set, used only by `guarded_learning.py`) and, after those runs, the validity gate on lock
+resources (`docs/EXPLANATION.md`, section 4), which changes no recorded laboratory-day, household or camera
+result.
 
 Expected (final paper): laboratory day 9 of 15 anomalies, 2 of 20 false alarms (AUC 0.825), and 9 of 15
 with the safety rule off; household 29 of 35 misuses, 16 of 426 normal requests flagged (AUC 0.931);
